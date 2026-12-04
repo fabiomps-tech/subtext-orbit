@@ -5,26 +5,15 @@ from __future__ import annotations
 import argparse
 import sys
 
-from src.audio_gen import generate_narration
-from src.catalog import refresh_catalog_and_build_site
-from src.channel_setup import run_channel_setup
-from src.cloud_runner import run_cloud_publish
 from src.config import (
     CHANNEL_NICHE,
-    GEMINI_API_KEY,
     ELEVENLABS_API_KEY,
+    GEMINI_API_KEY,
     MUSIC_DIR,
     ensure_base_dirs,
     get_font_path,
     validate_dependencies,
 )
-from src.daily_report import run_daily_report
-from src.ingest import init_project
-from src.orchestrator import STAGE_ORDER, list_queue, reset_queue_item, run_batch
-from src.packager import build_youtube_package
-from src.renderer import render_project_video
-from src.script_gen import generate_script
-from src.uploader import export_oauth_env, upload_unlisted
 
 
 def cmd_doctor(_args: argparse.Namespace) -> int:
@@ -68,11 +57,15 @@ def _require_core_deps() -> None:
 
 
 def cmd_setup_channel(args: argparse.Namespace) -> int:
+    from src.channel_setup import run_channel_setup
+
     run_channel_setup(auto=args.auto, choice=args.choice, check_only=args.check_only)
     return 0
 
 
 def cmd_init(args: argparse.Namespace) -> int:
+    from src.ingest import init_project
+
     if not args.skip_download:
         _require_core_deps()
     init_project(
@@ -92,11 +85,17 @@ def cmd_init(args: argparse.Namespace) -> int:
 
 
 def cmd_script(args: argparse.Namespace) -> int:
+    from src.script_gen import generate_script
+
     generate_script(slug=args.slug, model=args.model, force=args.force)
     return 0
 
 
 def cmd_render(args: argparse.Namespace) -> int:
+    from src.audio_gen import generate_narration
+    from src.packager import build_youtube_package
+    from src.renderer import render_project_video
+
     _require_core_deps()
     if not args.skip_audio:
         generate_narration(slug=args.slug, engine=args.tts_engine)
@@ -106,6 +105,8 @@ def cmd_render(args: argparse.Namespace) -> int:
 
 
 def cmd_upload_unlisted(args: argparse.Namespace) -> int:
+    from src.uploader import upload_unlisted
+
     upload_unlisted(
         slug=args.slug,
         title_index=args.title_index,
@@ -115,6 +116,8 @@ def cmd_upload_unlisted(args: argparse.Namespace) -> int:
 
 
 def cmd_batch(args: argparse.Namespace) -> int:
+    from src.orchestrator import run_batch
+
     if not args.dry_run:
         _require_core_deps()
     report = run_batch(
@@ -135,6 +138,8 @@ def cmd_batch(args: argparse.Namespace) -> int:
 
 
 def cmd_queue(args: argparse.Namespace) -> int:
+    from src.orchestrator import list_queue, reset_queue_item
+
     if args.queue_action == "list":
         list_queue(queue_path=args.queue)
         return 0
@@ -145,11 +150,15 @@ def cmd_queue(args: argparse.Namespace) -> int:
 
 
 def cmd_build_site(args: argparse.Namespace) -> int:
+    from src.catalog import refresh_catalog_and_build_site
+
     refresh_catalog_and_build_site(queue_path=args.queue)
     return 0
 
 
 def cmd_cloud_publish(args: argparse.Namespace) -> int:
+    from src.cloud_runner import run_cloud_publish
+
     if not args.dry_run:
         deps = validate_dependencies()
         if not (deps["ffmpeg"]["ok"] and deps["ffprobe"]["ok"]):
@@ -159,16 +168,21 @@ def cmd_cloud_publish(args: argparse.Namespace) -> int:
 
 
 def cmd_daily_report(args: argparse.Namespace) -> int:
+    from src.daily_report import run_daily_report
+
     run_daily_report(dry_run=args.dry_run)
     return 0
 
 
 def cmd_auth_export(args: argparse.Namespace) -> int:
+    from src.uploader import export_oauth_env
+
     export_oauth_env(client_secrets=args.client_secrets)
     return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
+    STAGE_ORDER = ["init", "script", "render", "upload-unlisted"]
     parser = argparse.ArgumentParser(
         prog="scifi-dark-pipeline",
         description="Automated dark YouTube channel pipeline for underrated & mind-bending sci-fi essays.",

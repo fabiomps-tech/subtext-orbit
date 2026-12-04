@@ -13,6 +13,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from .config import (
+    BASE_DIR,
     BRANDING_DIR,
     CHANNEL_NICHE,
     SITE_DIR,
@@ -22,8 +23,18 @@ from .config import (
     ensure_base_dirs,
     slugify,
 )
-from .orchestrator import DEFAULT_QUEUE_PATH, load_queue, save_queue
 from .state import load_published, load_social_log
+
+DEFAULT_QUEUE_PATH = BASE_DIR / "queue.json"
+
+
+def _load_queue_items(queue_path: Path | str | None) -> tuple[Path, list[dict[str, Any]]]:
+    p = Path(queue_path) if queue_path else DEFAULT_QUEUE_PATH
+    if not p.is_absolute():
+        p = BASE_DIR / p
+    if not p.exists():
+        raise FileNotFoundError(f"Queue file not found: {p}")
+    return p, json.loads(p.read_text(encoding="utf-8"))
 
 BRT_TZ = timezone(timedelta(hours=-3))
 TMDB_API_BASE = "https://api.themoviedb.org/3"
@@ -104,9 +115,9 @@ def _enrich_queue_with_tmdb(items: list[dict[str, Any]]) -> bool:
 def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE_PATH) -> Path:
     """Enrich queue via official TMDb API (if configured) and build static GitHub Pages site in site/."""
     ensure_base_dirs()
-    items = load_queue(queue_path)
+    resolved_q, items = _load_queue_items(queue_path)
     if _enrich_queue_with_tmdb(items):
-        save_queue(queue_path, items)
+        resolved_q.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     published_data = load_published()
     published_items = published_data.get("items", [])
