@@ -21,7 +21,12 @@
     "watch_url": "https://www.youtube.com/watch?v=l4lvOdTVd64",
     "studio_url": "https://studio.youtube.com/video/l4lvOdTVd64/edit",
     "last_error": null,
-    "updated_at": "2026-12-04T02:54:41+00:00"
+    "updated_at": "2026-12-04T02:54:41+00:00",
+    "tmdb_id": 220289,
+    "overview": "Four couples gather for dinner the night a mysterious and powerful comet passes overhead.",
+    "tmdb_rating": 7.2,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/cvGE73s935bXEAVt2W0zADPPegG.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/ezUtb9m5DeLwL2gxi4gktzNCvQv.jpg"
   },
   {
     "slug": "moon",
@@ -40,7 +45,12 @@
       "Sam Rockwell differentiates two versions of the same man purely through posture and tempo."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 17431,
+    "overview": "With only three weeks left in his three-year contract, Sam Bell is eager to return to Earth. Stationed alone at a Moon-based facility with his computer assistant GERTY, an unexpected accident sets off a series of unsettling events that shake his isolation.",
+    "tmdb_rating": 7.6,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/mvUAo9ACgmLpS4Ofc2IwD4n7WCt.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/35IU0Mq0zFsN1mYwDGts5mKc77n.jpg"
   },
   {
     "slug": "primer",
@@ -59,7 +69,12 @@
       "Its 77-minute runtime hides at least nine overlapping timelines."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 14337,
+    "overview": "A group of fledgling inventors discover a complex method to manipulate reality. At first, they successfully game the stock market with it, but the consequences of the invention start to catch up with them.",
+    "tmdb_rating": 6.7,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/blSQbKAreIqcu2AWGDNjR8k3fAy.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/xEoq2WmDzpzxhkHEsmOYOg6BPg6.jpg"
   },
   {
     "slug": "predestination",
@@ -78,7 +93,12 @@
       "The causal loop asks whether free will can exist inside a self-creating timeline."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 206487,
+    "overview": "Predestination chronicles the life of a Temporal Agent sent on an intricate series of time-travel journeys designed to prevent future killers from committing their crimes. Now, on his final assignment, the Agent must stop the one criminal that has eluded him throughout time and prevent a devastating attack in which thousands of lives will be lost.",
+    "tmdb_rating": 7.4,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/cvq9cRMDJIGzNpHaPVGFftqPcLj.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/38Xr1JnV1ZcLQ55zmdSp6n475cZ.jpg"
   },
   {
     "slug": "upgrade",
@@ -97,6 +117,11 @@
       "Delivers one of the bleakest, sharpest endings in 2010s sci-fi."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 500664,
+    "overview": "A brutal mugging leaves Grey Trace paralyzed in the hospital and his beloved wife dead. A billionaire inventor soon offers Trace a cure — an artificial intelligence implant called STEM that will enhance his body. Now able to walk, Grey finds that he also has superhuman strength and agility — skills he uses to seek revenge against the thugs who destroyed his life.",
+    "tmdb_rating": 7.5,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/oiPUcD1IIZrYGTSIpvTmd3dRmPo.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/woLGROUdPWdBnLVFKYdGD3kFkPY.jpg"
   }
 ]
