@@ -1,0 +1,149 @@
+{
+  "channel_name": "Subtext Orbit",
+  "handle": "@subtextorbit",
+  "handle_slug": "subtextorbit",
+  "monogram": "SO",
+  "niche": "Underrated & Mind-Bending Sci-Fi",
+  "tagline": "UNDERRATED & MIND-BENDING SCI-FI // VIDEO ESSAYS",
+  "angle": "Uncovering the hidden philosophical and structural subtext of forgotten sci-fi.",
+  "about_description": "Welcome to Subtext Orbit — deep-dive video essays on Underrated & Mind-Bending Sci-Fi.\n\nEvery week, we spotlight overlooked sci-fi gems, cerebral time-loop puzzles, claustrophobic space thrillers, and forgotten speculative films that deserved a much bigger audience.\n\nWhat to expect in every breakdown:\n- Spoiler-free premise & context on why the film flew under the radar\n- Visual breakdowns of the core scientific concept, paradox, or worldbuilding\n- Craft analysis: direction, tension, pacing, and atmosphere\n- Our signature Sci-Fi Scorecard (Concept, Mind-Bend Factor, Pacing, Rewatch Value)\n\nNo fluff. No clickbait spoilers. Just smart cinema worth your time.\n\nFair Use Notice: All film excerpts used on this channel are short, muted visual references paired with original analytical commentary, motion graphics, and structural breakdowns.",
+  "channel_keywords": [
+    "underrated sci-fi movies",
+    "mind-bending sci-fi thrillers",
+    "overlooked science fiction",
+    "sci-fi movie analysis",
+    "hidden gem sci-fi",
+    "cerebral sci-fi films",
+    "time loop movies explained",
+    "dystopian sci-fi breakdown",
+    "space isolation thrillers",
+    "smart sci-fi recommendations",
+    "forgotten sci-fi movies",
+    "sci-fi concept breakdown",
+    "speculative fiction cinema",
+    "sci-fi video essay",
+    "subtext orbit"
+  ],
+  "palette": {
+    "bg_dark": "#0B0F17",
+    "panel_bg": "#111827",
+    "grid_line": "#1E293B",
+    "accent_cyan": "#38BDF8",
+    "accent_amber": "#F59E0B",
+    "text_primary": "#F1F5F9",
+    "text_muted": "#94A3B8"
+  },
+  "handle_check_results": [
+    {
+      "index": 1,
+      "name": "Parallax Cut",
+      "handle": "@parallaxcut",
+      "handle_slug": "parallaxcut",
+      "monogram": "PC",
+      "angle": "Sharp visual essays dissecting overlooked sci-fi cinema from a deeper angle.",
+      "status": "taken",
+      "http_status": 200,
+      "url": "https://www.youtube.com/@parallaxcut"
+    },
+    {
+      "index": 2,
+      "name": "Subtext Orbit",
+      "handle": "@subtextorbit",
+      "handle_slug": "subtextorbit",
+      "monogram": "SO",
+      "angle": "Uncovering the hidden philosophical and structural subtext of forgotten sci-fi.",
+      "status": "available",
+      "http_status": 404,
+      "url": "https://www.youtube.com/@subtextorbit"
+    },
+    {
+      "index": 3,
+      "name": "Fracture Reel",
+      "handle": "@fracturereel",
+      "handle_slug": "fracturereel",
+      "monogram": "FR",
+      "angle": "Deep-cut breakdowns of fractured timelines, mind-bending thrillers, and hidden gems.",
+      "status": "taken",
+      "http_status": 200,
+      "url": "https://www.youtube.com/@fracturereel"
+    },
+    {
+      "index": 4,
+      "name": "Quiet Dystopia",
+      "handle": "@quietdystopia",
+      "handle_slug": "quietdystopia",
+      "monogram": "QD",
+      "angle": "Exploring atmospheric, slow-burn dystopian and speculative thrillers you missed.",
+      "status": "taken",
+      "http_status": 200,
+      "url": "https://www.youtube.com/@quietdystopia"
+    },
+    {
+      "index": 5,
+      "name": "Null Aperture",
+      "handle": "@nullaperture",
+      "handle_slug": "nullaperture",
+      "monogram": "NA",
+      "angle": "Analyzing high-concept sci-fi mysteries, isolation thrillers, and hard speculative ideas.",
+      "status": "available",
+      "http_status": 404,
+      "url": "https://www.youtube.com/@nullaperture"
+    },
+    {
+      "index": 6,
+      "name": "Signal Meridian",
+      "handle": "@signalmeridian",
+      "handle_slug": "signalmeridian",
+      "monogram": "SM",
+      "angle": "Tracking underrated futuristic thrillers and dissecting why their concepts endure.",
+      "status": "taken",
+      "http_status": 200,
+      "url": "https://www.youtube.com/@signalmeridian"
+    },
+    {
+      "index": 7,
+      "name": "Darklight Archive",
+      "handle": "@darklightarchive",
+      "handle_slug": "darklightarchive",
+      "monogram": "DA",
+      "angle": "A curated video archive of buried, cerebral, and mind-bending sci-fi films.",
+      "status": "taken",
+      "http_status": 200,
+      "url": "https://www.youtube.com/@darklightarchive"
+    },
+    {
+      "index": 8,
+      "name": "Event Meridian",
+      "handle": "@eventmeridian",
+      "handle_slug": "eventmeridian",
+      "monogram": "EM",
+      "angle": "Breaking down high-concept time loops, cosmic mysteries, and speculative thrillers.",
+      "status": "available",
+      "http_status": 404,
+      "url": "https://www.youtube.com/@eventmeridian"
+    },
+    {
+      "index": 9,
+      "name": "Drift Protocol",
+      "handle": "@driftprotocol",
+      "handle_slug": "driftprotocol",
+      "monogram": "DP",
+      "angle": "Analytical breakdowns of cerebral sci-fi worlds, tension, and speculative craft.",
+      "status": "taken",
+      "http_status": 200,
+      "url": "https://www.youtube.com/@driftprotocol"
+    },
+    {
+      "index": 10,
+      "name": "Cold Frame Sci-Fi",
+      "handle": "@coldframescifi",
+      "handle_slug": "coldframescifi",
+      "monogram": "CF",
+      "angle": "Minimalist, spoiler-conscious video essays on underrated sci-fi cinema.",
+      "status": "available",
+      "http_status": 404,
+      "url": "https://www.youtube.com/@coldframescifi"
+    }
+  ],
+  "generated_at": "2026-12-03T22:11:52.586092+00:00"
+}

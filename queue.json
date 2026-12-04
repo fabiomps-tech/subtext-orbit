@@ -1,0 +1,97 @@
+[
+  {
+    "slug": "coherence",
+    "movie_title": "Coherence",
+    "year": 2013,
+    "director": "James Ward Byrkit",
+    "studio": "Oscilloscope Laboratories",
+    "trailer_url": "",
+    "sci_fi_subgenre": "quantum reality thriller",
+    "why_overlooked": "Produced on a $50k micro-budget with limited festival and arthouse theatrical distribution.",
+    "my_thesis": "Coherence proves high-concept multiverse dread works better with one living room and razor-sharp dialogue than $200M CGI.",
+    "my_notes": [
+      "Shot over five nights in the director's own house with improvised natural reactions.",
+      "Uses colored glowsticks as an intuitive visual state machine for branching realities.",
+      "Builds social paranoia long before any character names the quantum decoherence rule.",
+      "Every small continuity detail in the first 15 minutes pays off as a clue later."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "moon",
+    "movie_title": "Moon",
+    "year": 2009,
+    "director": "Duncan Jones",
+    "studio": "Sony Pictures Classics",
+    "trailer_url": "",
+    "sci_fi_subgenre": "space isolation thriller",
+    "why_overlooked": "Released quietly as an indie character study the same summer as loud blockbuster sci-fi tentpoles.",
+    "my_thesis": "Moon turns corporate exploitation in deep space into an intimate psychological mystery anchored by miniatures and one extraordinary dual performance.",
+    "my_notes": [
+      "Tactile model-work and analog base interiors make the lunar facility feel lived-in and claustrophobic.",
+      "GERTY subverts the evil-AI trope by remaining genuinely empathetic despite corporate programming.",
+      "The film reveals its central twist early so the real tension comes from emotional acceptance.",
+      "Sam Rockwell differentiates two versions of the same man purely through posture and tempo."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "primer",
+    "movie_title": "Primer",
+    "year": 2004,
+    "director": "Shane Carruth",
+    "studio": "ThinkFilm",
+    "trailer_url": "",
+    "sci_fi_subgenre": "hard time travel puzzle",
+    "why_overlooked": "Made for $7,000 with dense engineering dialogue that refuses to hold the audience's hand.",
+    "my_thesis": "Primer treats time travel like dangerous garage engineering rather than heroic adventure, making its paranoia feel terrifyingly plausible.",
+    "my_notes": [
+      "The discovery happens inside a suburban garage over spreadsheets and humming coils.",
+      "Characters speak in realistic overlapping technical shorthand instead of exposition dumps.",
+      "Failsafe loops turn trust between best friends into a cold game-theory trap.",
+      "Its 77-minute runtime hides at least nine overlapping timelines."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "predestination",
+    "movie_title": "Predestination",
+    "year": 2014,
+    "director": "The Spierig Brothers",
+    "studio": "Stage 6 Films",
+    "trailer_url": "",
+    "sci_fi_subgenre": "time loop noir",
+    "why_overlooked": "Bypassed a wide US theatrical run and was misread by casual viewers as a generic action thriller.",
+    "my_thesis": "Predestination uses a quiet barroom confession to pull off one of cinema's boldest closed-loop identity paradoxes.",
+    "my_notes": [
+      "The entire middle act is an intimate two-person conversation in a 1970s bar.",
+      "Balances pulp noir aesthetics with deep empathy for an impossible existential trap.",
+      "Sarah Snook carries the emotional weight long before the sci-fi mechanics lock into place.",
+      "The causal loop asks whether free will can exist inside a self-creating timeline."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "upgrade",
+    "movie_title": "Upgrade",
+    "year": 2018,
+    "director": "Leigh Whannell",
+    "studio": "Blumhouse / OTL Releasing",
+    "trailer_url": "",
+    "sci_fi_subgenre": "cyberpunk AI thriller",
+    "why_overlooked": "Modest mid-budget release overshadowed by Venom despite sharing a remarkably similar premise executed far sharper.",
+    "my_thesis": "Upgrade fuses kinetic low-budget practical camera choreography with a chilling cyberpunk warning about surrendering bodily autonomy to an algorithm.",
+    "my_notes": [
+      "Camera locked to Logan Marshall-Green's torso makes STEM's robotic combat feel eerie and inhuman.",
+      "Contrast between analog muscle cars and hyper-clinical automation defines its near-future world.",
+      "STEM's politeness hides a terrifyingly rational long-term objective.",
+      "Delivers one of the bleakest, sharpest endings in 2010s sci-fi."
+    ],
+    "enabled": true,
+    "status": "pending"
+  }
+]

@@ -1,0 +1,102 @@
+name: Render & Publish Media
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Optional specific movie slug from queue.json"
+        required: false
+        default: ""
+  schedule:
+    - cron: "23 14,20 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-media
+  cancel-in-progress: false
+
+jobs:
+  render_and_publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and DejaVu fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Render and publish 1 queued video via official APIs
+        env:
+          YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
+          YT_DAILY_LIMIT: ${{ vars.YT_DAILY_LIMIT }}
+          YT_PRIVACY_STATUS: ${{ vars.YT_PRIVACY_STATUS }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          if [ -n "${{ github.event.inputs.slug }}" ]; then
+            python main.py cloud-publish --slug "${{ github.event.inputs.slug }}"
+          else
+            python main.py cloud-publish
+          fi
+
+      - name: Push generated card/metadata artifacts to orphan media branch
+        run: |
+          if [ -d media_out ] && [ "$(ls -A media_out)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            TMP_MEDIA=$(mktemp -d)
+            cp -r media_out/* "$TMP_MEDIA"/
+            if git ls-remote --exit-code --heads origin media >/dev/null 2>&1; then
+              git fetch origin media
+              git checkout -B media origin/media
+            else
+              git checkout --orphan media
+              git rm -rf . >/dev/null 2>&1 || true
+            fi
+            cp -r "$TMP_MEDIA"/* .
+            git add .
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(media): store generated cards and metadata"
+              git push origin media
+            fi
+            git checkout main
+          else
+            echo "No media_out artifacts to archive."
+          fi
+
+      - name: Commit state files back to main (file-by-file if present)
+        if: always()
+        run: |
+          git checkout main || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/published.json data/social_log.json queue.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): update published and social logs"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No state changes to commit."
+          fi

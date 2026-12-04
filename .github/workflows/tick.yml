@@ -1,0 +1,37 @@
+name: Tick Orchestrator
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Route workflows by current UTC hour
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          HOUR=$((10#$(date -u +%H)))
+          echo "Current UTC hour: $HOUR"
+
+          if (( HOUR % 3 == 0 )); then
+            echo "Dispatching update_catalog.yml..."
+            gh workflow run update_catalog.yml --repo "$GH_REPO" --ref main
+          fi
+
+          if [[ "$HOUR" -eq 14 || "$HOUR" -eq 20 ]]; then
+            echo "Dispatching render_media.yml..."
+            gh workflow run render_media.yml --repo "$GH_REPO" --ref main
+          fi
+
+          if [[ "$HOUR" -eq 2 ]]; then
+            echo "Dispatching daily_report.yml..."
+            gh workflow run daily_report.yml --repo "$GH_REPO" --ref main
+          fi
