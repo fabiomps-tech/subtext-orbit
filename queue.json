@@ -45,12 +45,17 @@
       "Sam Rockwell differentiates two versions of the same man purely through posture and tempo."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 17431,
     "overview": "With only three weeks left in his three-year contract, Sam Bell is eager to return to Earth. Stationed alone at a Moon-based facility with his computer assistant GERTY, an unexpected accident sets off a series of unsettling events that shake his isolation.",
     "tmdb_rating": 7.6,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/mvUAo9ACgmLpS4Ofc2IwD4n7WCt.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/35IU0Mq0zFsN1mYwDGts5mKc77n.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/35IU0Mq0zFsN1mYwDGts5mKc77n.jpg",
+    "video_id": "ZvS-XgM-h4Y",
+    "watch_url": "https://www.youtube.com/watch?v=ZvS-XgM-h4Y",
+    "studio_url": "https://studio.youtube.com/video/ZvS-XgM-h4Y/edit",
+    "last_error": null,
+    "updated_at": "2026-12-04T14:02:44.520773+00:00"
   },
   {
     "slug": "primer",
