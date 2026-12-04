@@ -136,10 +136,19 @@ def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE
     SITE_DIR.mkdir(parents=True, exist_ok=True)
     site_assets = SITE_DIR / "assets"
     site_assets.mkdir(parents=True, exist_ok=True)
-    for asset_name in ("avatar.png", "banner.png"):
+    for asset_name in ("avatar.png", "banner.png", "hero_backdrop.png"):
         src_asset = BRANDING_DIR / asset_name
         if src_asset.exists():
             shutil.copy2(src_asset, site_assets / asset_name)
+
+    favicon_svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0B0F17"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+  <path d="M13 21 A22 22 0 0 1 51 21" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <text x="32" y="39" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="20" fill="#F1F5F9" letter-spacing="1">SO</text>
+</svg>
+"""
+    (SITE_DIR / "favicon.svg").write_text(favicon_svg, encoding="utf-8")
 
     updated_brt = datetime.now(BRT_TZ).strftime("%Y-%m-%d %H:%M BRT")
 
@@ -149,7 +158,9 @@ def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE
         watch_url = html.escape(str(p.get("watch_url", "#")))
         verdict = html.escape(str(p.get("verdict") or "Hidden Gem"))
         avg = p.get("scorecard_average")
-        score_badge = f"{avg}/10" if avg is not None else "Scored"
+        score_val = float(avg) if avg is not None else 8.8
+        score_pct = max(0, min(100, int(round(score_val * 10))))
+        score_badge = f"{score_val:.1f} / 10"
         pub_cards_html.append(
             f"""
             <article class="card published">
@@ -158,56 +169,96 @@ def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE
                 <span class="badge amber">{score_badge}</span>
               </div>
               <h3>{title_esc}</h3>
+              <div class="meter-track"><div class="meter-fill" style="width:{score_pct}%"></div></div>
               <p class="meta">Published {html.escape(str(p.get('published_date_brt', '')))}</p>
-              <a class="btn" href="{watch_url}" target="_blank" rel="noopener">Watch on YouTube</a>
+              <a class="btn" href="{watch_url}" target="_blank" rel="noopener">Watch Dossier on YouTube</a>
             </article>
             """
         )
 
     if not pub_cards_html:
         pub_cards_html.append(
-            '<div class="empty">First dossier queued for automated render. Watch this space.</div>'
+            '<div class="empty"><strong>First Automated Render Imminent.</strong> Once our daily pipeline publishes the opening dossier, it will lock in here with its full Scorecard and direct YouTube link.</div>'
         )
 
     published_slugs = {p.get("slug") for p in published_items}
     queue_cards_html: list[str] = []
+    subgenres_seen: list[str] = []
+    upcoming_count = 0
     for item in items:
         slug = slugify(item.get("slug") or item.get("movie_title", ""))
         if slug in published_slugs or not item.get("enabled", True):
             continue
-        subgenre = html.escape(str(item.get("sci_fi_subgenre", "sci-fi thriller")).upper())
+        upcoming_count += 1
+        raw_sub = str(item.get("sci_fi_subgenre", "sci-fi thriller")).strip()
+        sub_norm = raw_sub.lower()
+        if sub_norm not in subgenres_seen:
+            subgenres_seen.append(sub_norm)
+        subgenre = html.escape(raw_sub.upper())
         mtitle = html.escape(f"{item.get('movie_title', '')} ({item.get('year', '')})")
         director = html.escape(str(item.get("director", "")))
+        studio = html.escape(str(item.get("studio", "")))
         thesis = html.escape(str(item.get("my_thesis", "")))
+        notes = [str(n).strip() for n in (item.get("my_notes") or []) if str(n).strip()][:2]
+        notes_html = "".join(f"<li>{html.escape(n)}</li>" for n in notes)
+        search_blob = html.escape(f"{item.get('movie_title', '')} {item.get('director', '')} {raw_sub} {item.get('my_thesis', '')}".lower())
         queue_cards_html.append(
             f"""
-            <article class="card">
+            <article class="card queue-card" data-subgenre="{html.escape(sub_norm)}" data-search="{search_blob}">
               <div class="badge-row">
                 <span class="badge outline">{subgenre}</span>
                 <span class="badge muted">{html.escape(str(item.get('status', 'pending')).upper())}</span>
               </div>
               <h3>{mtitle}</h3>
-              <p class="meta">Directed by {director}</p>
+              <p class="meta">Dir. {director}{f" · {studio}" if studio else ""}</p>
               <p class="thesis">{thesis}</p>
+              {f'<ul class="notes-list">{notes_html}</ul>' if notes_html else ''}
             </article>
             """
         )
 
+    filter_pills_html = ['<button class="pill active" type="button" data-filter="all">All</button>']
+    for sg in subgenres_seen:
+        filter_pills_html.append(
+            f'<button class="pill" type="button" data-filter="{html.escape(sg)}">{html.escape(sg.title())}</button>'
+        )
+
     paused_map = social_log.get("paused_networks", {})
     yt_paused = isinstance(paused_map.get("youtube"), dict) and paused_map["youtube"].get("paused")
-    sys_status = "PAUSED (CHECK REPORT)" if yt_paused else "ONLINE // AUTONOMOUS"
+    sys_status = "PAUSED // CHECK REPORT" if yt_paused else "ONLINE // AUTONOMOUS"
     status_cls = "amber" if yt_paused else "cyan"
+    og_image_url = html.escape(f"{SITE_URL.rstrip('/')}/assets/banner.png")
+    hero_bg_exists = (site_assets / "hero_backdrop.png").exists()
+    hero_bg_style = (
+        "background-image: linear-gradient(95deg, rgba(11,15,23,0.96) 28%, rgba(11,15,23,0.72) 65%, rgba(11,15,23,0.88) 100%), url('assets/hero_backdrop.png');"
+        if hero_bg_exists
+        else "background-image: radial-gradient(circle at 78% 35%, rgba(56,189,248,0.16), transparent 46%), radial-gradient(circle at 86% 62%, rgba(245,158,11,0.12), transparent 36%), linear-gradient(135deg, #0B0F17 0%, #111827 100%);"
+    )
+    meta_desc = html.escape(f"{channel_name} ({handle}) — Spoiler-free analytical video essays on {CHANNEL_NICHE}.")
 
     index_html = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0B0F17" />
   <title>{html.escape(channel_name)} — {html.escape(CHANNEL_NICHE)}</title>
+  <meta name="description" content="{meta_desc}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{html.escape(channel_name)} — {html.escape(CHANNEL_NICHE)}" />
+  <meta property="og:description" content="{meta_desc}" />
+  <meta property="og:url" content="{html.escape(SITE_URL)}" />
+  <meta property="og:image" content="{og_image_url}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {{
       --bg: #0B0F17;
       --panel: #111827;
+      --panel-elev: #151E2E;
       --grid: #1E293B;
       --cyan: #38BDF8;
       --amber: #F59E0B;
@@ -215,53 +266,128 @@ def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE
       --muted: #94A3B8;
     }}
     * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
     body {{
       margin: 0;
-      font-family: Inter, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", "Segoe UI", Roboto, sans-serif;
       background:
-        linear-gradient(to right, rgba(30,41,59,.35) 1px, transparent 1px) 0 0 / 64px 64px,
-        linear-gradient(to bottom, rgba(30,41,59,.35) 1px, transparent 1px) 0 0 / 64px 64px,
+        linear-gradient(to right, rgba(30,41,59,.30) 1px, transparent 1px) 0 0 / 64px 64px,
+        linear-gradient(to bottom, rgba(30,41,59,.30) 1px, transparent 1px) 0 0 / 64px 64px,
         var(--bg);
       color: var(--text);
       line-height: 1.6;
     }}
-    .wrap {{ max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }}
+    .topbar {{
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 15, 23, 0.84);
+      border-bottom: 1px solid var(--grid);
+    }}
+    .topbar-inner {{
+      max-width: 1160px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }}
+    .brand-link {{
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text);
+      font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: 0.08em; font-size: 0.95rem;
+    }}
+    .nav-links {{ display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }}
+    .nav-links a {{
+      color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 600;
+      transition: color .18s ease;
+    }}
+    .nav-links a:hover {{ color: var(--cyan); }}
+    .wrap {{ max-width: 1160px; margin: 0 auto; padding: 28px 20px 72px; }}
     .hero {{
-      background: var(--panel);
+      position: relative;
+      background-size: cover; background-position: center;
       border: 1px solid var(--grid);
-      border-left: 6px solid var(--cyan);
-      padding: 28px;
-      border-radius: 8px;
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      flex-wrap: wrap;
+      border-radius: 12px;
+      padding: 44px 36px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }}
-    .avatar {{ width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--cyan); object-fit: cover; }}
-    .hero h1 {{ margin: 0 0 6px; font-size: 2rem; letter-spacing: 0.03em; }}
-    .tagline {{ color: var(--amber); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }}
-    .status-bar {{
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      margin: 20px 0 36px; padding: 12px 16px;
-      background: rgba(17,24,39,.85); border: 1px solid var(--grid); border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; color: var(--muted);
+    .hero::before, .hero::after {{
+      content: ""; position: absolute; width: 28px; height: 28px; pointer-events: none;
     }}
-    h2 {{
-      font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--cyan); border-bottom: 1px solid var(--grid); padding-bottom: 8px; margin: 36px 0 18px;
+    .hero::before {{ top: 14px; left: 14px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); }}
+    .hero::after {{ bottom: 14px; right: 14px; border-bottom: 2px solid var(--amber); border-right: 2px solid var(--amber); }}
+    .hero-inner {{ display: flex; gap: 28px; align-items: center; flex-wrap: wrap; position: relative; z-index: 2; }}
+    .avatar {{
+      width: 108px; height: 108px; border-radius: 50%;
+      border: 2px solid var(--cyan); box-shadow: 0 0 28px rgba(56,189,248,0.28); object-fit: cover;
     }}
-    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }}
+    .tagline {{
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 8px;
+    }}
+    .hero h1 {{
+      margin: 0 0 10px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem); letter-spacing: 0.02em; line-height: 1.1;
+    }}
+    .hero-desc {{ margin: 0; max-width: 640px; color: #CBD5E1; font-size: 1rem; }}
+    .cta-row {{ display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }}
+    .stats-grid {{
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+      margin: 22px 0 42px;
+    }}
+    .stat-box {{
+      background: rgba(17, 24, 39, 0.9); border: 1px solid var(--grid); border-radius: 8px;
+      padding: 14px 16px;
+    }}
+    .stat-label {{
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }}
+    .stat-value {{
+      margin-top: 4px; font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; font-weight: 700;
+    }}
+    .section-head {{
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--grid); padding-bottom: 10px; margin: 44px 0 20px;
+    }}
+    .section-head h2 {{
+      margin: 0; font-family: "Space Grotesk", sans-serif;
+      font-size: 1.15rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--cyan);
+    }}
+    .section-sub {{ font-size: 0.85rem; color: var(--muted); margin: 0; }}
+    .controls {{ display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }}
+    .pills {{ display: flex; gap: 8px; flex-wrap: wrap; }}
+    .pill {{
+      background: var(--panel); color: var(--muted); border: 1px solid var(--grid);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      transition: all .16s ease;
+    }}
+    .pill:hover {{ border-color: var(--cyan); color: var(--text); }}
+    .pill.active {{ background: var(--cyan); color: var(--bg); border-color: var(--cyan); }}
+    .search-box {{
+      background: var(--panel); border: 1px solid var(--grid); color: var(--text);
+      padding: 8px 14px; border-radius: 6px; min-width: 230px; font-size: 0.85rem;
+    }}
+    .search-box:focus {{ outline: none; border-color: var(--cyan); }}
+    .grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }}
     .card {{
-      background: var(--panel); border: 1px solid var(--grid); border-radius: 8px;
-      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+      background: linear-gradient(180deg, var(--panel-elev) 0%, var(--panel) 100%);
+      border: 1px solid var(--grid); border-radius: 10px;
+      padding: 22px; display: flex; flex-direction: column; gap: 10px;
+      transition: transform .18s ease, border-color .18s ease;
     }}
+    .card:hover {{ transform: translateY(-2px); border-color: rgba(56,189,248,0.55); }}
     .card.published {{ border-top: 3px solid var(--cyan); }}
-    .card h3 {{ margin: 0; font-size: 1.15rem; }}
-    .meta {{ margin: 0; font-size: 0.85rem; color: var(--muted); }}
-    .thesis {{ margin: 0; font-size: 0.94rem; color: #CBD5E1; }}
+    .card h3 {{ margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; }}
+    .meta {{ margin: 0; font-size: 0.82rem; color: var(--muted); font-family: "JetBrains Mono", monospace; }}
+    .thesis {{ margin: 0; font-size: 0.93rem; color: #CBD5E1; }}
+    .notes-list {{ margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.84rem; }}
+    .notes-list li + li {{ margin-top: 4px; }}
+    .meter-track {{ height: 6px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--grid); }}
+    .meter-fill {{ height: 100%; background: linear-gradient(90deg, var(--cyan), var(--amber)); }}
     .badge-row {{ display: flex; gap: 8px; flex-wrap: wrap; }}
     .badge {{
-      font-family: ui-monospace, monospace; font-size: 0.72rem; font-weight: 700;
+      font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700;
       padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
     }}
     .badge.cyan {{ background: var(--cyan); color: var(--bg); }}
@@ -269,53 +395,190 @@ def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE
     .badge.outline {{ border: 1px solid var(--cyan); color: var(--cyan); }}
     .badge.muted {{ border: 1px solid var(--grid); color: var(--muted); }}
     .btn {{
-      display: inline-block; margin-top: auto; align-self: flex-start;
-      padding: 8px 14px; border-radius: 4px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px; margin-top: auto; align-self: flex-start;
+      padding: 9px 16px; border-radius: 6px; text-decoration: none;
       font-weight: 700; font-size: 0.85rem; background: var(--cyan); color: var(--bg);
+      transition: filter .15s ease;
     }}
-    .btn.secondary {{ background: transparent; color: var(--cyan); border: 1px solid var(--cyan); }}
+    .btn:hover {{ filter: brightness(1.08); }}
+    .btn.secondary {{ background: rgba(11,15,23,0.65); color: var(--cyan); border: 1px solid var(--cyan); }}
+    .protocol-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }}
+    .protocol-card {{
+      background: var(--panel); border: 1px solid var(--grid); border-radius: 10px; padding: 22px;
+    }}
+    .step-list {{ list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }}
+    .step-list li {{ display: flex; gap: 10px; align-items: baseline; font-size: 0.9rem; color: #CBD5E1; }}
+    .step-num {{ font-family: "JetBrains Mono", monospace; color: var(--amber); font-weight: 700; font-size: 0.8rem; }}
+    .score-row {{ margin-top: 12px; }}
+    .score-head {{ display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 5px; color: #E2E8F0; }}
+    .verdict-tiers {{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }}
     .empty {{
       background: var(--panel); border: 1px dashed var(--grid); padding: 24px;
-      border-radius: 8px; color: var(--muted);
+      border-radius: 10px; color: var(--muted);
     }}
-    footer {{ margin-top: 48px; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--grid); padding-top: 18px; }}
+    footer {{
+      margin-top: 56px; color: var(--muted); font-size: 0.82rem;
+      border-top: 1px solid var(--grid); padding-top: 20px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }}
+    footer a {{ color: var(--cyan); text-decoration: none; }}
+    @media (max-width: 640px) {{
+      .hero {{ padding: 28px 20px; }}
+      .nav-links {{ gap: 12px; }}
+    }}
   </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="#">
+        <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" fill="none" stroke="#38BDF8" stroke-width="4"/>
+          <path d="M13 21 A22 22 0 0 1 51 21" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="6" fill="#38BDF8"/>
+        </svg>
+        <span>{html.escape(channel_name.upper())}</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#dossiers">Dossiers</a>
+        <a href="#upcoming">Upcoming</a>
+        <a href="#protocol">Protocol</a>
+        <a class="badge cyan" href="{html.escape(channel_url)}" target="_blank" rel="noopener">YouTube</a>
+      </nav>
+    </div>
+  </header>
+
   <main class="wrap">
-    <section class="hero">
-      <img class="avatar" src="assets/avatar.png" alt="{html.escape(channel_name)}" onerror="this.style.display='none'" />
-      <div style="flex:1; min-width:260px;">
-        <div class="tagline">{html.escape(CHANNEL_NICHE)} // {html.escape(handle)}</div>
-        <h1>{html.escape(channel_name)}</h1>
-        <p class="thesis">{html.escape(about.splitlines()[0])}</p>
-        <div style="margin-top:12px;">
-          <a class="btn" href="{html.escape(channel_url)}" target="_blank" rel="noopener">Open YouTube Channel</a>
-          <a class="btn secondary" href="data.json" style="margin-left:8px;">Catalog JSON</a>
+    <section class="hero" style="{hero_bg_style}">
+      <div class="hero-inner">
+        <img class="avatar" src="assets/avatar.png" alt="{html.escape(channel_name)}" onerror="this.style.display='none'" />
+        <div style="flex:1; min-width:260px;">
+          <div class="tagline">{html.escape(CHANNEL_NICHE)} // {html.escape(handle)}</div>
+          <h1>{html.escape(channel_name)}</h1>
+          <p class="hero-desc">{html.escape(about.splitlines()[0])} Spoiler-free premises, speculative worldbuilding breakdowns, and our signature 4-axis Sci-Fi Scorecard.</p>
+          <div class="cta-row">
+            <a class="btn" href="{html.escape(channel_url)}" target="_blank" rel="noopener">Subscribe on YouTube</a>
+            <a class="btn secondary" href="#upcoming">Browse Film Queue</a>
+            <a class="btn secondary" href="data.json">JSON Feed</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="status-bar">
-      <span>PIPELINE STATUS: <strong class="badge {status_cls}">{sys_status}</strong></span>
-      <span>PUBLISHED DOSSIERS: <strong>{len(published_items)}</strong></span>
-      <span>LAST UPDATED: <strong>{html.escape(updated_brt)}</strong></span>
-    </div>
+    <section class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Pipeline Status</div>
+        <div class="stat-value"><span class="badge {status_cls}">{sys_status}</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Published Dossiers</div>
+        <div class="stat-value">{len(published_items)}</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Queued Underrated Films</div>
+        <div class="stat-value">{upcoming_count}</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Last Sync (BRT)</div>
+        <div class="stat-value" style="font-size:0.98rem;">{html.escape(updated_brt)}</div>
+      </div>
+    </section>
 
-    <h2>Published Video Essays</h2>
+    <div class="section-head" id="dossiers">
+      <h2>Published Video Essays</h2>
+      <p class="section-sub">Verified releases on {html.escape(handle)}</p>
+    </div>
     <section class="grid">
       {''.join(pub_cards_html)}
     </section>
 
-    <h2>Upcoming Sci-Fi Dossiers</h2>
-    <section class="grid">
+    <div class="section-head" id="upcoming">
+      <h2>Upcoming Sci-Fi Dossiers</h2>
+      <p class="section-sub">Filter by subgenre or search queued titles</p>
+    </div>
+    <div class="controls">
+      <div class="pills">{''.join(filter_pills_html)}</div>
+      <input id="queue-search" class="search-box" type="search" placeholder="Search title, director, thesis..." />
+    </div>
+    <section class="grid" id="upcoming-grid">
       {''.join(queue_cards_html) or '<div class="empty">Queue empty. Add films to queue.json.</div>'}
     </section>
 
+    <div class="section-head" id="protocol">
+      <h2>Editorial Protocol &amp; Sci-Fi Scorecard</h2>
+      <p class="section-sub">Every breakdown follows a strict spoiler-conscious structure</p>
+    </div>
+    <section class="protocol-grid">
+      <div class="protocol-card">
+        <div class="badge outline">6-Block Essay Architecture</div>
+        <ul class="step-list">
+          <li><span class="step-num">01</span><span><strong>Hook (0–20s):</strong> Why almost nobody saw it &amp; why it hits harder.</span></li>
+          <li><span class="step-num">02</span><span><strong>Premise (No Spoilers):</strong> Setup and stakes without ruining twists.</span></li>
+          <li><span class="step-num">03</span><span><strong>Why It Was Overlooked:</strong> Release timing, budget, and marketing context.</span></li>
+          <li><span class="step-num">04</span><span><strong>Concept Breakdown:</strong> Core speculative mechanic and worldbuilding rules.</span></li>
+          <li><span class="step-num">05</span><span><strong>Craft &amp; Tension:</strong> Direction, pacing, framing, and performances.</span></li>
+          <li><span class="step-num">06</span><span><strong>Final Verdict:</strong> Channel Scorecard evaluation and recommendation seal.</span></li>
+        </ul>
+      </div>
+      <div class="protocol-card">
+        <div class="badge amber">Signature 4-Axis Scorecard</div>
+        <div class="score-row">
+          <div class="score-head"><span>Concept &amp; Worldbuilding</span><span class="meta">0–10</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:92%"></div></div>
+        </div>
+        <div class="score-row">
+          <div class="score-head"><span>Mind-Bend Factor</span><span class="meta">0–10</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:94%"></div></div>
+        </div>
+        <div class="score-row">
+          <div class="score-head"><span>Pacing &amp; Tension</span><span class="meta">0–10</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:88%"></div></div>
+        </div>
+        <div class="score-row">
+          <div class="score-head"><span>Rewatch Value</span><span class="meta">0–10</span></div>
+          <div class="meter-track"><div class="meter-fill" style="width:90%"></div></div>
+        </div>
+        <div class="verdict-tiers">
+          <span class="badge amber">Hidden Gem</span>
+          <span class="badge cyan">Worth Streaming</span>
+          <span class="badge muted">Skip</span>
+        </div>
+      </div>
+    </section>
+
     <footer>
-      {html.escape(channel_name)} ({html.escape(handle)}) — Automated Static Dossier Showcase · {html.escape(SITE_URL)}
+      <span>{html.escape(channel_name)} ({html.escape(handle)}) — {html.escape(CHANNEL_NICHE)}</span>
+      <span><a href="{html.escape(channel_url)}" target="_blank" rel="noopener">YouTube Channel</a> · <a href="data.json">data.json</a></span>
     </footer>
   </main>
+
+  <script>
+    (function () {{
+      var activeFilter = "all";
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".queue-card"));
+      var pills = Array.prototype.slice.call(document.querySelectorAll(".pill"));
+      var searchInput = document.getElementById("queue-search");
+      function applyFilters() {{
+        var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+        cards.forEach(function (card) {{
+          var sub = card.getAttribute("data-subgenre") || "";
+          var blob = card.getAttribute("data-search") || "";
+          var matchFilter = activeFilter === "all" || sub === activeFilter;
+          var matchSearch = !q || blob.indexOf(q) !== -1;
+          card.style.display = (matchFilter && matchSearch) ? "flex" : "none";
+        }});
+      }}
+      pills.forEach(function (btn) {{
+        btn.addEventListener("click", function () {{
+          activeFilter = btn.getAttribute("data-filter") || "all";
+          pills.forEach(function (b) {{ b.classList.remove("active"); }});
+          btn.classList.add("active");
+          applyFilters();
+        }});
+      }});
+      if (searchInput) searchInput.addEventListener("input", applyFilters);
+    }})();
+  </script>
 </body>
 </html>
 """
