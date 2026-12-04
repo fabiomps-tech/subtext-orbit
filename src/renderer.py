@@ -191,11 +191,16 @@ def _encode_still_zoom(
     image_path: Path,
     duration_sec: float,
     out_mp4: Path,
+    reverse: bool = False,
 ) -> None:
-    """Animate a 1920x1080 HUD still image with a smooth Ken Burns zoom-in."""
+    """Animate a 1920x1080 HUD still image with smooth Ken Burns zoom-in or zoom-out."""
     frames = max(1, int(math.ceil(duration_sec * VIDEO_FPS)))
+    if reverse:
+        zoom_expr = f"if(eq(on,1),1.12,max(1.0,zoom-0.0007))"
+    else:
+        zoom_expr = "min(zoom+0.0007,1.12)"
     vf = (
-        f"zoompan=z='min(zoom+0.0007,1.12)':"
+        f"zoompan=z='{zoom_expr}':"
         f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
         f"d={frames}:s={VIDEO_WIDTH}x{VIDEO_HEIGHT}:fps={VIDEO_FPS},"
         f"format=yuv420p"
@@ -388,6 +393,12 @@ def render_project_video(
     script_path = project_dir / "script.json"
     trailer_path = project_dir / "trailer.mp4"
     backdrop_path = project_dir / "backdrop.jpg"
+    backdrops_dir = project_dir / "backdrops"
+    backdrop_pool: list[Path] = []
+    if backdrops_dir.exists():
+        backdrop_pool.extend(sorted(p for p in backdrops_dir.iterdir() if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"}))
+    if backdrop_path.exists() and backdrop_path not in backdrop_pool:
+        backdrop_pool.append(backdrop_path)
     manifest_path = project_dir / "audio" / "manifest.json"
 
     for req in (brief_path, script_path, manifest_path):
@@ -419,10 +430,12 @@ def render_project_video(
     video_parts: list[Path] = []
     trailer_time = 0.0
     original_time = 0.0
+    still_counter = 0
 
     print(
         f"Rendering {len(chunks)} visual chunks "
-        f"(mode={'cloud-original' if not use_trailer else f'trailer={trailer_duration:.1f}s'})..."
+        f"(mode={'cloud-original' if not use_trailer else f'trailer={trailer_duration:.1f}s'}, "
+        f"backdrops={len(backdrop_pool)})..."
     )
     for idx, chunk in enumerate(chunks, start=1):
         vtype = chunk["visual_type"]
@@ -444,15 +457,17 @@ def render_project_video(
                     out_path=still_png,
                 )
             else:
+                chosen_bg = backdrop_pool[still_counter % len(backdrop_pool)] if backdrop_pool else None
+                still_counter += 1
                 render_procedural_still_card(
                     movie_title=brief["movie_title"],
                     block_title=chunk["block_title"],
                     caption=chunk["on_screen_text"],
                     out_path=still_png,
-                    backdrop_path=backdrop_path if backdrop_path.exists() else None,
+                    backdrop_path=chosen_bg,
                     variant_idx=idx,
                 )
-            _encode_still_zoom(ffmpeg, still_png, dur, part_mp4)
+            _encode_still_zoom(ffmpeg, still_png, dur, part_mp4, reverse=(idx % 2 == 0))
             original_time += dur
         else:
             card_png = cards_map.get(seg_id)

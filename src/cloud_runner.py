@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .audio_gen import generate_narration
-from .catalog import download_official_backdrop, fetch_tmdb_movie_details
+from .catalog import download_official_backdrop, fetch_tmdb_backdrops, fetch_tmdb_movie_details
 from .config import (
     CHANNEL_NICHE,
     MEDIA_OUT_DIR,
@@ -109,11 +109,20 @@ def run_cloud_publish(
     (project_dir / "audio").mkdir(parents=True, exist_ok=True)
     (project_dir / "cards").mkdir(parents=True, exist_ok=True)
 
-    # Optional official TMDb API enrichment + backdrop download
-    if TMDB_API_KEY and not selected.get("overview"):
+    # Optional official TMDb API enrichment + multi-backdrop download
+    if TMDB_API_KEY and (not selected.get("overview") or not selected.get("tmdb_id")):
         details = fetch_tmdb_movie_details(str(selected["movie_title"]), int(selected["year"]))
         if details:
             selected.update({k: v for k, v in details.items() if v})
+
+    backdrops_dir = project_dir / "backdrops"
+    backdrops_dir.mkdir(parents=True, exist_ok=True)
+    if TMDB_API_KEY and selected.get("tmdb_id"):
+        urls = fetch_tmdb_backdrops(int(selected["tmdb_id"]), limit=8)
+        for idx, b_url in enumerate(urls, start=1):
+            dest = backdrops_dir / f"bg_{idx:02d}.jpg"
+            if not dest.exists():
+                download_official_backdrop(b_url, dest)
 
     if selected.get("backdrop_url") and not (project_dir / "backdrop.jpg").exists():
         download_official_backdrop(str(selected["backdrop_url"]), project_dir / "backdrop.jpg")

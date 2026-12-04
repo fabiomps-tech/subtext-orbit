@@ -15,4 +15,5 @@ media_out/
 *.mp4
 *.wav
 *.mp3
+!assets/music/*.mp3
 _batch_test_*.json

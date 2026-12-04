@@ -81,6 +81,26 @@ def fetch_tmdb_movie_details(title: str, year: int) -> dict[str, Any] | None:
     }
 
 
+def fetch_tmdb_backdrops(tmdb_id: int, limit: int = 8) -> list[str]:
+    """Fetch up to `limit` distinct official widescreen backdrop URLs from TMDb API."""
+    if not (TMDB_API_KEY and tmdb_id):
+        return []
+    res = _tmdb_get(f"/movie/{tmdb_id}/images", {"include_image_language": "en,null"})
+    backdrops = (res or {}).get("backdrops") or []
+    urls: list[str] = []
+    seen: set[str] = set()
+    for b in backdrops:
+        fp = b.get("file_path") or ""
+        aspect = float(b.get("aspect_ratio") or 0.0)
+        if not fp or fp in seen or (aspect and aspect < 1.5):
+            continue
+        seen.add(fp)
+        urls.append(f"{TMDB_IMAGE_BASE}{fp}")
+        if len(urls) >= limit:
+            break
+    return urls
+
+
 def download_official_backdrop(backdrop_url: str, out_path: Path) -> Path | None:
     """Download an official TMDb backdrop image to disk."""
     if not backdrop_url:
@@ -152,8 +172,17 @@ def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE
 
     updated_brt = datetime.now(BRT_TZ).strftime("%Y-%m-%d %H:%M BRT")
 
+    queue_by_slug = {slugify(i.get("slug") or i.get("movie_title", "")): i for i in items}
     pub_cards_html: list[str] = []
     for p in reversed(published_items):
+        pslug = str(p.get("slug", ""))
+        qmatch = queue_by_slug.get(pslug, {})
+        b_url = str(p.get("backdrop_url") or qmatch.get("backdrop_url") or "").strip()
+        thumb_html = (
+            f'<div class="card-thumb" style="background-image: linear-gradient(180deg, rgba(11,15,23,0.12) 0%, rgba(17,24,39,0.92) 100%), url(\'{html.escape(b_url)}\');"></div>'
+            if b_url
+            else ""
+        )
         title_esc = html.escape(f"{p.get('movie_title', '')} ({p.get('year', '')})")
         watch_url = html.escape(str(p.get("watch_url", "#")))
         verdict = html.escape(str(p.get("verdict") or "Hidden Gem"))
@@ -164,6 +193,7 @@ def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE
         pub_cards_html.append(
             f"""
             <article class="card published">
+              {thumb_html}
               <div class="badge-row">
                 <span class="badge cyan">{verdict}</span>
                 <span class="badge amber">{score_badge}</span>
@@ -201,10 +231,17 @@ def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE
         thesis = html.escape(str(item.get("my_thesis", "")))
         notes = [str(n).strip() for n in (item.get("my_notes") or []) if str(n).strip()][:2]
         notes_html = "".join(f"<li>{html.escape(n)}</li>" for n in notes)
+        b_url = str(item.get("backdrop_url") or "").strip()
+        thumb_html = (
+            f'<div class="card-thumb" style="background-image: linear-gradient(180deg, rgba(11,15,23,0.18) 0%, rgba(17,24,39,0.92) 100%), url(\'{html.escape(b_url)}\');"></div>'
+            if b_url
+            else ""
+        )
         search_blob = html.escape(f"{item.get('movie_title', '')} {item.get('director', '')} {raw_sub} {item.get('my_thesis', '')}".lower())
         queue_cards_html.append(
             f"""
             <article class="card queue-card" data-subgenre="{html.escape(sub_norm)}" data-search="{search_blob}">
+              {thumb_html}
               <div class="badge-row">
                 <span class="badge outline">{subgenre}</span>
                 <span class="badge muted">{html.escape(str(item.get('status', 'pending')).upper())}</span>
@@ -378,6 +415,10 @@ def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE
     }}
     .card:hover {{ transform: translateY(-2px); border-color: rgba(56,189,248,0.55); }}
     .card.published {{ border-top: 3px solid var(--cyan); }}
+    .card-thumb {{
+      height: 148px; margin: -22px -22px 6px; border-radius: 10px 10px 0 0;
+      background-size: cover; background-position: center; border-bottom: 1px solid var(--grid);
+    }}
     .card h3 {{ margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 1.2rem; }}
     .meta {{ margin: 0; font-size: 0.82rem; color: var(--muted); font-family: "JetBrains Mono", monospace; }}
     .thesis {{ margin: 0; font-size: 0.93rem; color: #CBD5E1; }}

@@ -324,17 +324,35 @@ def generate_avatar(profile: dict[str, Any], out_path: Path) -> Path:
 def generate_banner(profile: dict[str, Any], out_path: Path) -> Path:
     """Generate a 2560x1440 YouTube channel banner with 1546x423 central safe area."""
     width, height = 2560, 1440
-    img = Image.new("RGB", (width, height), BG_DARK)
+    hero_bg_path = BRANDING_DIR / "hero_backdrop.png"
+
+    if hero_bg_path.exists():
+        bg = Image.open(hero_bg_path).convert("RGB")
+        src_ratio = bg.width / max(1, bg.height)
+        tgt_ratio = width / height
+        if src_ratio > tgt_ratio:
+            new_h = height
+            new_w = int(round(new_h * src_ratio))
+        else:
+            new_w = width
+            new_h = int(round(new_w / src_ratio))
+        bg = bg.resize((new_w, new_h), Image.Resampling.LANCZOS)
+        left = max(0, (new_w - width) // 2)
+        top = max(0, (new_h - height) // 2)
+        img = bg.crop((left, top, left + width, top + height)).convert("RGBA")
+        # Subtle dark scrim so HUD typography pops cleanly across all screens
+        scrim = Image.new("RGBA", (width, height), (11, 15, 23, 108))
+        img = Image.alpha_composite(img, scrim)
+    else:
+        img = Image.new("RGBA", (width, height), BG_DARK)
+
     draw = ImageDraw.Draw(img)
 
-    # Full-canvas tactical grid for TV/desktop framing
-    _draw_hud_grid(draw, width, height, step=80)
-
-    # Extended ambient telemetry vectors outside safe zone
-    draw.line([(0, 260), (width, 260)], fill=GRID_LINE, width=2)
-    draw.line([(0, height - 260), (width, height - 260)], fill=GRID_LINE, width=2)
-    draw.line([(260, 0), (260, height)], fill=GRID_LINE, width=2)
-    draw.line([(width - 260, 0), (width - 260, height)], fill=GRID_LINE, width=2)
+    # Full-canvas subtle tactical framing for TV/desktop
+    draw.line([(0, 260), (width, 260)], fill=(30, 41, 59, 180), width=2)
+    draw.line([(0, height - 260), (width, height - 260)], fill=(30, 41, 59, 180), width=2)
+    draw.line([(260, 0), (260, height)], fill=(30, 41, 59, 180), width=2)
+    draw.line([(width - 260, 0), (width - 260, height)], fill=(30, 41, 59, 180), width=2)
 
     # Safe area: 1546 x 423 centered at (1280, 720)
     safe_w, safe_h = 1546, 423
@@ -345,8 +363,12 @@ def generate_banner(profile: dict[str, Any], out_path: Path) -> Path:
     cx = width // 2
     cy = height // 2
 
-    # Subtle recessed panel strictly within safe area
-    draw.rectangle([sx1 + 24, sy1 + 18, sx2 - 24, sy2 - 18], fill=PANEL_BG, outline=GRID_LINE, width=2)
+    # Translucent dark HUD panel strictly within safe area
+    panel_overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    pdraw = ImageDraw.Draw(panel_overlay)
+    pdraw.rectangle([sx1 + 24, sy1 + 18, sx2 - 24, sy2 - 18], fill=(11, 15, 23, 188), outline=(56, 189, 248, 90), width=2)
+    img = Image.alpha_composite(img, panel_overlay).convert("RGB")
+    draw = ImageDraw.Draw(img)
     _draw_clean_brackets(draw, (sx1 + 24, sy1 + 18, sx2 - 24, sy2 - 18), ACCENT_CYAN, arm=42, width=4)
 
     # Top-left / top-right telemetry indicators inside safe zone
