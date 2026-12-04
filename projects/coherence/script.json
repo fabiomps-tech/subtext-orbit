@@ -1,0 +1,126 @@
+{
+  "slug": "coherence",
+  "movie_title": "Coherence",
+  "year": 2013,
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "title_options": [
+    "Why Almost Nobody Saw Coherence (2013)",
+    "Coherence: The Underrated Quantum Reality Thriller Thriller You Missed",
+    "Why Coherence (2013) Still Outsmarts Big-Budget Sci-Fi"
+  ],
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Every year, dozens of massive sci-fi blockbusters vanish from memory within weeks. Yet back in 2013, Coherence pulled off something far sharper with a fraction of the noise — and almost nobody talks about it.",
+      "visual_type": "title_card",
+      "on_screen_text": "COHERENCE (2013) // OVERLOOKED QUANTUM REALITY THRILLER",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Here is why Coherence deserves a spot at the top of your watchlist, without spoiling its biggest turns.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Coherence proves high-concept multiverse dread works better with one living room and razor-sharp dialogue",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "Keeping things strictly spoiler-free: Directed by James Ward Byrkit, the story drops ordinary characters into an escalating quantum reality thriller anomaly where every rule has real human stakes. What makes the setup immediately gripping is how grounded the characters feel before the speculative premise tightens around them.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "PREMISE (NO SPOILERS): Coherence (2013) — Quantum Reality Thriller",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_04",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "So why did Coherence fly under the radar when it arrived in 2013? Produced on a $50k micro-budget with limited festival and arthouse theatrical distribution. Released through Oscilloscope Laboratories, it never got the massive promotional push reserved for franchise sequels.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Produced on a $50k micro-budget with limited festival and arthouse theatrical distribution.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_05",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "At its core, Coherence works because Coherence proves high-concept multiverse dread works better with one living room and razor-sharp dialogue than $200M CGI. Instead of drowning the audience in empty jargon, James Ward Byrkit treats the sci-fi premise as a strict set of dramatic rules.",
+      "visual_type": "concept_card",
+      "on_screen_text": "Coherence proves high-concept multiverse dread works better with one living room and razor-sharp dialogue",
+      "clip_duration_max": 4.4,
+      "concept_points": [
+        "Shot over five nights in the director's own house with improvised natural reactions.",
+        "Uses colored glowsticks as an intuitive visual state machine for branching realities.",
+        "Builds social paranoia long before any character names the quantum decoherence rule.",
+        "Every small continuity detail in the first 15 minutes pays off as a clue later."
+      ]
+    },
+    {
+      "id": "seg_06",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Look closely at how those ideas stack together: Shot over five nights in the director's own house with improvised natural reactions. And just as importantly, Uses colored glowsticks as an intuitive visual state machine for branching realities.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Shot over five nights in the director's own house with improvised natural reactions.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_07",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "What elevates Coherence beyond a clever Wikipedia summary is pure filmmaking craft. Builds social paranoia long before any character names the quantum decoherence rule. Every scene uses restraint, pacing, and atmosphere to earn real suspense.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Builds social paranoia long before any character names the quantum decoherence rule.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_08",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Even on a modest scale, James Ward Byrkit builds dread through framing, sound texture, and choices that force the viewer to pay attention to small details.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Directed by James Ward Byrkit // Oscilloscope Laboratories",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_09",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "On the Subtext Orbit Scorecard, Coherence scores high for concept, mind-bend payoff, tension, and rewatch value. If you want smart quantum reality thriller cinema that respects your intelligence, this one is an easy Hidden Gem.",
+      "visual_type": "scorecard",
+      "on_screen_text": "FINAL VERDICT: HIDDEN GEM — COHERENCE (2013)",
+      "clip_duration_max": 4.5,
+      "concept_points": []
+    }
+  ],
+  "scorecard": {
+    "scores": {
+      "Concept & Worldbuilding": 9.0,
+      "Mind-Bend Factor": 8.9,
+      "Pacing & Tension": 8.6,
+      "Rewatch Value": 9.1
+    },
+    "average": 8.9,
+    "verdict": "Hidden Gem",
+    "verdict_summary": "Coherence proves high-concept multiverse dread works better with one living room and razor-sharp dialogue than $200M CGI."
+  },
+  "stats": {
+    "segment_count": 9,
+    "word_count": 318,
+    "estimated_runtime_min": 2.19,
+    "original_visual_ratio": 0.778
+  },
+  "generated_at": "2026-12-04T02:53:21.432956+00:00"
+}
