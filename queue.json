@@ -16,7 +16,12 @@
       "Every small continuity detail in the first 15 minutes pays off as a clue later."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "published",
+    "video_id": "l4lvOdTVd64",
+    "watch_url": "https://www.youtube.com/watch?v=l4lvOdTVd64",
+    "studio_url": "https://studio.youtube.com/video/l4lvOdTVd64/edit",
+    "last_error": null,
+    "updated_at": "2026-12-04T02:54:41+00:00"
   },
   {
     "slug": "moon",

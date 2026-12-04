@@ -57,6 +57,24 @@ jobs:
             python main.py cloud-publish
           fi
 
+      - name: Commit state files back to main (file-by-file if present)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/published.json data/social_log.json queue.json; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): update published and social logs"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No state changes to commit."
+          fi
+
       - name: Push generated card/metadata artifacts to orphan media branch
         run: |
           if [ -d media_out ] && [ "$(ls -A media_out)" ]; then
@@ -80,23 +98,4 @@ jobs:
             git checkout main
           else
             echo "No media_out artifacts to archive."
-          fi
-
-      - name: Commit state files back to main (file-by-file if present)
-        if: always()
-        run: |
-          git checkout main || true
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data/published.json data/social_log.json queue.json; do
-            if [ -f "$f" ]; then
-              git add "$f"
-            fi
-          done
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(state): update published and social logs"
-            git pull --rebase origin main
-            git push origin main
-          else
-            echo "No state changes to commit."
           fi
