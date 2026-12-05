@@ -74,12 +74,17 @@
       "Its 77-minute runtime hides at least nine overlapping timelines."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 14337,
     "overview": "A group of fledgling inventors discover a complex method to manipulate reality. At first, they successfully game the stock market with it, but the consequences of the invention start to catch up with them.",
     "tmdb_rating": 6.7,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/blSQbKAreIqcu2AWGDNjR8k3fAy.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/xEoq2WmDzpzxhkHEsmOYOg6BPg6.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/xEoq2WmDzpzxhkHEsmOYOg6BPg6.jpg",
+    "video_id": "h6crPJnbhyw",
+    "watch_url": "https://www.youtube.com/watch?v=h6crPJnbhyw",
+    "studio_url": "https://studio.youtube.com/video/h6crPJnbhyw/edit",
+    "last_error": null,
+    "updated_at": "2026-12-05T14:02:47.550314+00:00"
   },
   {
     "slug": "predestination",

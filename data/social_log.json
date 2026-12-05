@@ -24,6 +24,18 @@
         "privacy_status": "public",
         "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
       }
+    ],
+    "2026-12-05": [
+      {
+        "network": "youtube",
+        "slug": "primer",
+        "status": "published",
+        "timestamp": "2026-12-05T14:02:47.550068+00:00",
+        "video_id": "h6crPJnbhyw",
+        "watch_url": "https://www.youtube.com/watch?v=h6crPJnbhyw",
+        "privacy_status": "public",
+        "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
+      }
     ]
   }
 }
