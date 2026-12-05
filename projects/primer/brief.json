@@ -1,0 +1,21 @@
+{
+  "slug": "primer",
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "movie_title": "Primer",
+  "year": 2004,
+  "director": "Shane Carruth",
+  "studio": "ThinkFilm",
+  "trailer_url": "",
+  "sci_fi_subgenre": "hard time travel puzzle",
+  "why_overlooked": "Made for $7,000 with dense engineering dialogue that refuses to hold the audience's hand.",
+  "my_thesis": "Primer treats time travel like dangerous garage engineering rather than heroic adventure, making its paranoia feel terrifyingly plausible.",
+  "my_notes": [
+    "The discovery happens inside a suburban garage over spreadsheets and humming coils.",
+    "Characters speak in realistic overlapping technical shorthand instead of exposition dumps.",
+    "Failsafe loops turn trust between best friends into a cold game-theory trap.",
+    "Its 77-minute runtime hides at least nine overlapping timelines."
+  ],
+  "overview": "A group of fledgling inventors discover a complex method to manipulate reality. At first, they successfully game the stock market with it, but the consequences of the invention start to catch up with them.",
+  "tmdb_rating": 6.7,
+  "created_at": "2026-12-05T14:01:07.546903+00:00"
+}
