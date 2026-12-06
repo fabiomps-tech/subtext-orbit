@@ -103,12 +103,17 @@
       "The causal loop asks whether free will can exist inside a self-creating timeline."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 206487,
     "overview": "Predestination chronicles the life of a Temporal Agent sent on an intricate series of time-travel journeys designed to prevent future killers from committing their crimes. Now, on his final assignment, the Agent must stop the one criminal that has eluded him throughout time and prevent a devastating attack in which thousands of lives will be lost.",
     "tmdb_rating": 7.4,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/cvq9cRMDJIGzNpHaPVGFftqPcLj.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/38Xr1JnV1ZcLQ55zmdSp6n475cZ.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/38Xr1JnV1ZcLQ55zmdSp6n475cZ.jpg",
+    "video_id": "V5jDhQGWlNQ",
+    "watch_url": "https://www.youtube.com/watch?v=V5jDhQGWlNQ",
+    "studio_url": "https://studio.youtube.com/video/V5jDhQGWlNQ/edit",
+    "last_error": null,
+    "updated_at": "2026-12-06T14:02:39.983960+00:00"
   },
   {
     "slug": "upgrade",

@@ -36,6 +36,18 @@
         "privacy_status": "public",
         "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
       }
+    ],
+    "2026-12-06": [
+      {
+        "network": "youtube",
+        "slug": "predestination",
+        "status": "published",
+        "timestamp": "2026-12-06T14:02:39.983672+00:00",
+        "video_id": "V5jDhQGWlNQ",
+        "watch_url": "https://www.youtube.com/watch?v=V5jDhQGWlNQ",
+        "privacy_status": "public",
+        "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
+      }
     ]
   }
 }
