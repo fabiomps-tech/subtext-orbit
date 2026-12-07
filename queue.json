@@ -132,11 +132,16 @@
       "Delivers one of the bleakest, sharpest endings in 2010s sci-fi."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 500664,
     "overview": "A brutal mugging leaves Grey Trace paralyzed in the hospital and his beloved wife dead. A billionaire inventor soon offers Trace a cure — an artificial intelligence implant called STEM that will enhance his body. Now able to walk, Grey finds that he also has superhuman strength and agility — skills he uses to seek revenge against the thugs who destroyed his life.",
     "tmdb_rating": 7.5,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/oiPUcD1IIZrYGTSIpvTmd3dRmPo.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/woLGROUdPWdBnLVFKYdGD3kFkPY.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/woLGROUdPWdBnLVFKYdGD3kFkPY.jpg",
+    "video_id": "J-bVo_uXAnM",
+    "watch_url": "https://www.youtube.com/watch?v=J-bVo_uXAnM",
+    "studio_url": "https://studio.youtube.com/video/J-bVo_uXAnM/edit",
+    "last_error": null,
+    "updated_at": "2026-12-07T14:02:31.586168+00:00"
   }
 ]
