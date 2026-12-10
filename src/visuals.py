@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw, ImageEnhance
+from PIL import Image, ImageDraw, ImageEnhance, ImageOps
 
 from .config import (
     ACCENT_AMBER,
@@ -496,3 +496,127 @@ def generate_all_cards(slug: str) -> dict[str, Path]:
 
     print(f"Generated {len(set(generated.values()))} HUD graphic card(s) in {cards_dir}")
     return generated
+
+
+def render_youtube_thumbnail(
+    brief: dict[str, Any],
+    scorecard: dict[str, Any] | None,
+    out_path: Path | str,
+    backdrop_path: Path | str | None = None,
+) -> Path:
+    """Render a high-CTR 1280x720 YouTube thumbnail in Subtext Orbit's sci-fi HUD palette."""
+    thumb_w, thumb_h = 1280, 720
+    dest = Path(out_path)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+
+    bg_rgb = (11, 15, 23)
+    b_path = Path(backdrop_path) if backdrop_path else None
+    if b_path and b_path.exists():
+        raw_bg = Image.open(b_path).convert("RGB")
+        canvas = ImageOps.fit(raw_bg, (thumb_w, thumb_h), method=Image.Resampling.LANCZOS, centering=(0.55, 0.45))
+        canvas = ImageEnhance.Contrast(canvas).enhance(1.14)
+        canvas = ImageEnhance.Color(canvas).enhance(1.10)
+    else:
+        canvas = Image.new("RGB", (thumb_w, thumb_h), bg_rgb)
+        bg_draw = ImageDraw.Draw(canvas)
+        for r, col in ((340, GRID_LINE), (245, ACCENT_CYAN), (155, GRID_LINE), (85, ACCENT_AMBER)):
+            bg_draw.ellipse([930 - r, 360 - r, 930 + r, 360 + r], outline=col, width=3)
+
+    # Dark horizontal scrim (strong left legibility for title, open backdrop on right) + subtle top/bottom vignette
+    scrim = Image.new("RGBA", (thumb_w, thumb_h), (0, 0, 0, 0))
+    scrim_draw = ImageDraw.Draw(scrim)
+    for x in range(thumb_w):
+        if x < 540:
+            alpha = 228
+        elif x < 1020:
+            t = (x - 540) / 480.0
+            alpha = int(228 - t * 172)
+        else:
+            alpha = 56
+        scrim_draw.line([(x, 0), (x, thumb_h)], fill=(11, 15, 23, alpha))
+    for y in range(70):
+        va = int(120 * (1.0 - y / 70.0))
+        scrim_draw.line([(0, y), (thumb_w, y)], fill=(11, 15, 23, va))
+        scrim_draw.line([(0, thumb_h - 1 - y), (thumb_w, thumb_h - 1 - y)], fill=(11, 15, 23, va))
+
+    canvas = Image.alpha_composite(canvas.convert("RGBA"), scrim).convert("RGB")
+    draw = ImageDraw.Draw(canvas)
+
+    # Subtle technical HUD grid & corner brackets
+    draw.rectangle([24, 20, thumb_w - 24, thumb_h - 20], outline="#1E293B", width=2)
+    leg = 44
+    for cx, cy, sx, sy in (
+        (24, 20, 1, 1),
+        (thumb_w - 24, 20, -1, 1),
+        (24, thumb_h - 20, 1, -1),
+        (thumb_w - 24, thumb_h - 20, -1, -1),
+    ):
+        draw.line([(cx, cy), (cx + sx * leg, cy)], fill=ACCENT_CYAN, width=4)
+        draw.line([(cx, cy), (cx, cy + sy * leg)], fill=ACCENT_CYAN, width=4)
+
+    # Vertical cyan HUD guide along left text block
+    draw.rectangle([62, 162, 71, 560], fill=ACCENT_CYAN)
+
+    # Top-left amber scorecard / hook pill
+    sc = scorecard or {}
+    verdict = str(sc.get("verdict") or "HIDDEN GEM").strip().upper()
+    avg_val = sc.get("average")
+    badge_text = f"{verdict}  //  {float(avg_val):.1f}/10" if avg_val is not None else f"{verdict}  //  SCI-FI ESSAY"
+    font_badge = load_font(27, role="bold")
+    bb = draw.textbbox((0, 0), badge_text, font=font_badge)
+    pill_w = (bb[2] - bb[0]) + 42
+    pill_h = (bb[3] - bb[1]) + 22
+    draw.rectangle([62, 58, 62 + pill_w, 58 + pill_h], fill=ACCENT_AMBER)
+    draw.text((83, 68 - bb[1]), badge_text, font=font_badge, fill=BG_DARK)
+
+    # Small top-right brand stamp (away from YouTube duration badge in bottom-right)
+    brand_font = load_font(22, role="mono")
+    brand_tag = "SUBTEXT ORBIT"
+    btb = draw.textbbox((0, 0), brand_tag, font=brand_font)
+    bx = thumb_w - 58 - (btb[2] - btb[0])
+    draw.rectangle([bx - 16, 58, thumb_w - 44, 58 + (btb[3] - btb[1]) + 18], fill="#0F172A", outline=ACCENT_CYAN, width=2)
+    draw.text((bx, 66 - btb[1]), brand_tag, font=brand_font, fill=ACCENT_CYAN)
+
+    # Main bold movie title (auto-scaled so 1-3 lines always stay bold and unobstructed)
+    movie_title = str(brief.get("movie_title", "Untitled Sci-Fi")).strip().upper()
+    max_title_w = 720
+    font_title = load_font(92, role="bold")
+    lines = _wrap_text(draw, movie_title, font_title, max_title_w)
+    if len(lines) > 2 or len(movie_title) > 16:
+        font_title = load_font(76, role="bold")
+        lines = _wrap_text(draw, movie_title, font_title, max_title_w)
+    if len(lines) > 3:
+        font_title = load_font(62, role="bold")
+        lines = _wrap_text(draw, movie_title, font_title, max_title_w)[:3]
+
+    cur_y = 170
+    for line in lines:
+        lb = draw.textbbox((0, 0), line, font=font_title)
+        lh = lb[3] - lb[1]
+        draw.text((98 + 4, cur_y - lb[1] + 4), line, font=font_title, fill="#030712")
+        draw.text((98, cur_y - lb[1]), line, font=font_title, fill="#FFFFFF")
+        cur_y += lh + 16
+
+    # Year & subgenre cyan line under title
+    year = brief.get("year", "")
+    subgenre = str(brief.get("sci_fi_subgenre", "SCI-FI THRILLER")).strip().upper()
+    meta_line = f"{year}  //  {subgenre}" if year else subgenre
+    font_meta = load_font(31, role="mono")
+    _draw_wrapped_block(draw, meta_line, 98, max(cur_y + 24, 300), 700, font_meta, ACCENT_CYAN, line_gap=8)
+
+    # Bottom-left high-CTR analytical hook tag
+    hook_tag = "WHY YOU SLEPT ON THIS FILM"
+    font_hook = load_font(28, role="bold")
+    hb = draw.textbbox((0, 0), hook_tag, font=font_hook)
+    hw = (hb[2] - hb[0]) + 34
+    hh = (hb[3] - hb[1]) + 20
+    hy = 594
+    draw.rectangle([98, hy, 98 + hw, hy + hh], fill="#111827", outline=GRID_LINE, width=2)
+    draw.text((115, hy + 9 - hb[1]), hook_tag, font=font_hook, fill=TEXT_PRIMARY)
+
+    if dest.suffix.lower() in {".jpg", ".jpeg"}:
+        canvas.save(dest, format="JPEG", quality=94, optimize=True)
+    else:
+        canvas.save(dest, format="PNG")
+    print(f"Rendered YouTube thumbnail ({thumb_w}x{thumb_h}): {dest}")
+    return dest

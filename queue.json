@@ -143,5 +143,385 @@
     "studio_url": "https://studio.youtube.com/video/J-bVo_uXAnM/edit",
     "last_error": null,
     "updated_at": "2026-12-07T14:02:31.586168+00:00"
+  },
+  {
+    "slug": "ex-machina",
+    "movie_title": "Ex Machina",
+    "year": 2014,
+    "director": "Alex Garland",
+    "studio": "A24 / Universal Pictures",
+    "trailer_url": "",
+    "sci_fi_subgenre": "AI consciousness thriller",
+    "why_overlooked": "Released quietly as a cerebral chamber piece while louder franchise blockbusters dominated multiplex screens.",
+    "my_thesis": "Ex Machina reframes the Turing test as an asymmetrical psychological heist where human empathy becomes the exploited vulnerability.",
+    "my_notes": [
+      "Reverses the classic test so Ava studies Caleb's emotional blind spots rather than proving logic.",
+      "Nathan's Brutalist bunker blurs corporate wellness luxury with a high-security containment lab.",
+      "Minimalist synth scoring makes every hallway power cut feel like a system breach.",
+      "The final shot exposes how anthropomorphism blinded both men to true machine agency."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "annihilation",
+    "movie_title": "Annihilation",
+    "year": 2018,
+    "director": "Alex Garland",
+    "studio": "Paramount Pictures / Skydance",
+    "trailer_url": "",
+    "sci_fi_subgenre": "cosmic biology thriller",
+    "why_overlooked": "Dumped onto international streaming shortly before release after studio disputes over its ambiguous third act.",
+    "my_thesis": "Annihilation treats alien contact as cellular refraction rather than warfare, turning trauma and self-destruction into literal architecture.",
+    "my_notes": [
+      "The Shimmer functions like a biological prism that scrambles DNA and radio waves alike.",
+      "Sound design evolves from acoustic guitar warmth into alien metallic harmonics beneath the lighthouse.",
+      "Every expedition member mirrors a distinct coping mechanism for grief and identity erosion.",
+      "Its bear sequence shows how mimicked human trauma is scarier than physical spectacle."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "dark-city",
+    "movie_title": "Dark City",
+    "year": 1998,
+    "director": "Alex Proyas",
+    "studio": "New Line Cinema",
+    "trailer_url": "",
+    "sci_fi_subgenre": "neo-noir simulation thriller",
+    "why_overlooked": "Buried at the box office a year before The Matrix popularized nearly identical simulation imagery and existential paranoia.",
+    "my_thesis": "Dark City uses German Expressionist sets and midnight memory swaps to ask whether identity survives when history is fabricated nightly.",
+    "my_notes": [
+      "Zero daylight scenes reinforce a closed artificial biosphere engineered without a real horizon.",
+      "The midnight tuning sequence visualizes totalitarian social engineering as physical architecture.",
+      "The Director's Cut removes an opening narration that originally spoiled the central mystery.",
+      "Shell Beach works as an implanted nostalgia anchor that crumbles under scrutiny."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "gattaca",
+    "movie_title": "Gattaca",
+    "year": 1997,
+    "director": "Andrew Niccol",
+    "studio": "Columbia Pictures",
+    "trailer_url": "",
+    "sci_fi_subgenre": "biopunk dystopia",
+    "why_overlooked": "Underperformed in theaters because audiences expected action sci-fi instead of a quiet retro-futuristic thriller.",
+    "my_thesis": "Gattaca imagines genetic determinism not through militarized oppression, but through polite corporate biometrics that turn human grit into fraud.",
+    "my_notes": [
+      "Mid-century suits and Frank Lloyd Wright architecture make the future feel timeless and cold.",
+      "Daily skin scrubbing and urine pouches ground abstract eugenics in tactile physical labor.",
+      "Vincent and Jerome swap privilege for purpose in a tragic closed pact.",
+      "The final swim remains one of sci-fi's purest rejections of statistical fatalism."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "triangle",
+    "movie_title": "Triangle",
+    "year": 2009,
+    "director": "Christopher Smith",
+    "studio": "Icon Film Distribution",
+    "trailer_url": "",
+    "sci_fi_subgenre": "recursive time loop thriller",
+    "why_overlooked": "Marketed as a generic slasher on a cruise ship rather than a razor-tight labyrinth about guilt and mythic punishment.",
+    "my_thesis": "Triangle disguises a mathematical Sisyphus nightmare inside a maritime thriller where every clue is left behind by a prior iteration.",
+    "my_notes": [
+      "Accumulated lockets and notes on the deck quietly quantify how many cycles have already failed.",
+      "The ocean liner Aeolus operates like a drifting clockwork purgatory frozen in 1932 decor.",
+      "Early morning scenes already contain subtle continuity echoes from the loop's end.",
+      "Melissa George plays subtle shifts in desperation across simultaneous versions of Jess."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "timecrimes",
+    "movie_title": "Timecrimes",
+    "year": 2007,
+    "director": "Nacho Vigalondo",
+    "studio": "Karbo Vantas Entertainment",
+    "trailer_url": "",
+    "sci_fi_subgenre": "causal time-loop thriller",
+    "why_overlooked": "A Spanish micro-budget indie with only four characters that had minimal North American theatrical reach.",
+    "my_thesis": "Timecrimes builds an airtight one-afternoon causality trap where panic forces an ordinary man to stage his own traumatic past.",
+    "my_notes": [
+      "Binoculars across a quiet backyard trigger an escalating chain of self-fulfilled coincidences.",
+      "Each version of Hector has a slightly darker moral threshold just to preserve timeline symmetry.",
+      "Uses a muddy suburban forest and single industrial vat instead of futuristic hardware.",
+      "Demonstrates how fixed-timeline rules generate more dread than alternate-reality resets."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "children-of-men",
+    "movie_title": "Children of Men",
+    "year": 2006,
+    "director": "Alfonso Cuaron",
+    "studio": "Universal Pictures",
+    "trailer_url": "",
+    "sci_fi_subgenre": "dystopian survival thriller",
+    "why_overlooked": "Struggled to recoup its theatrical budget during a holiday season despite later being hailed as a modern landmark.",
+    "my_thesis": "Children of Men places speculative collapse in the background clutter of London buses and refugee cages, making extinction feel mundanely real.",
+    "my_notes": [
+      "Environmental storytelling in newspapers, ads, and street signs replaces heavy exposition.",
+      "Unbroken single-take sequences strip away cinematic distance during urban ambushes.",
+      "The cease-fire in Bexhill turns one baby's cry into a brief sacred pause inside total war.",
+      "Theo acts as a reluctant courier rather than an action hero, heightening every close call."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "sunshine",
+    "movie_title": "Sunshine",
+    "year": 2007,
+    "director": "Danny Boyle",
+    "studio": "Fox Searchlight Pictures",
+    "trailer_url": "",
+    "sci_fi_subgenre": "deep-space psychological thriller",
+    "why_overlooked": "Limited platform distribution and divisive genre shifts in its final act obscured its extraordinary hard-sci-fi craftsmanship.",
+    "my_thesis": "Sunshine frames a mission to reignite the dying sun as an encounter with cosmic awe so overwhelming it breaks human rationality.",
+    "my_notes": [
+      "The golden thermal shield turns sunlight into both life-giver and lethal radiation hazard.",
+      "Gradually isolates crew members as cascading mathematical errors force impossible triage.",
+      "Mercury's transit past the hull delivers pure visual scale without dialogue.",
+      "Raises the question of whether surviving past extinction thresholds breeds religious mania."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "event-horizon",
+    "movie_title": "Event Horizon",
+    "year": 1997,
+    "director": "Paul W. S. Anderson",
+    "studio": "Paramount Pictures",
+    "trailer_url": "",
+    "sci_fi_subgenre": "cosmic sci-fi horror",
+    "why_overlooked": "Recut heavily under studio pressure and dismissed by critics on release before gaining cult stature on home video.",
+    "my_thesis": "Event Horizon pairs faster-than-light folding physics with haunted-house architecture to explore a universe hostile to human sanity.",
+    "my_notes": [
+      "The gravity drive core resembles a rotating medieval torture engine wrapped in gothic steel.",
+      "Explores wormhole travel through a simple folded-paper metaphor that turns ominous later.",
+      "Corridor lighting and rescue checklists keep the first act grounded in industrial procedure.",
+      "Treats grief hallucinations as an invasive diagnostic tool used by an unknown dimension."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "europa-report",
+    "movie_title": "Europa Report",
+    "year": 2013,
+    "director": "Sebastian Cordero",
+    "studio": "Magnet Releasing",
+    "trailer_url": "",
+    "sci_fi_subgenre": "hard found-footage sci-fi",
+    "why_overlooked": "Released quietly via VOD and arthouse screens with zero star-driven marketing campaign.",
+    "my_thesis": "Europa Report strips space exploration down to fixed cockpit cameras, radiation discipline, and the quiet nobility of dying for data.",
+    "my_notes": [
+      "Every angle justifies itself as an onboard telemetry camera or helmet recorder.",
+      "Non-linear mission reconstruction creates dread because viewers already know communication failed.",
+      "Delays any alien reveal until the crew prioritizes transmitting scientific proof back to Earth.",
+      "Treats orbital mechanics and solar-flare protocol with documentary rigor."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "the-endless",
+    "movie_title": "The Endless",
+    "year": 2017,
+    "director": "Justin Benson & Aaron Moorhead",
+    "studio": "Well Go USA",
+    "trailer_url": "",
+    "sci_fi_subgenre": "cosmic time-loop mystery",
+    "why_overlooked": "Micro-budget festival gem shared within niche indie circles without mainstream genre promotion.",
+    "my_thesis": "The Endless turns Lovecraftian time anomalies into an eerie meditation on codependency and the comfort of staying trapped.",
+    "my_notes": [
+      "Two brothers return to a UFO death cult only to discover subtle five-second temporal glitches.",
+      "Different cabins hold victims stuck in loops ranging from five seconds to decades.",
+      "Two moons hanging silently overhead establish uncanny scale on a tiny budget.",
+      "Quietly links back to Benson and Moorhead's earlier film Resolution without requiring prior viewing."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "prospect",
+    "movie_title": "Prospect",
+    "year": 2018,
+    "director": "Christopher Caldwell & Zeek Earl",
+    "studio": "Gunpowder & Sky",
+    "trailer_url": "",
+    "sci_fi_subgenre": "lo-fi space frontier thriller",
+    "why_overlooked": "Crafted with handmade practical props for under $4M and released quietly after festival acclaim.",
+    "my_thesis": "Prospect imagines deep-space mining as muddy, rust-stained blue-collar survival rather than sleek sterile colonization.",
+    "my_notes": [
+      "Hand-built helmets, scuffed tape gauges, and toxic forest spores create instant lived-in worldbuilding.",
+      "Refuses clean English or exposition, dropping viewers directly into frontier trade jargon.",
+      "A single botched extraction forces a teenager and a cynical outlaw into uneasy partnership.",
+      "Proves tangible fabric, brass, and fog outlast weightless digital environments."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "possessor",
+    "movie_title": "Possessor",
+    "year": 2020,
+    "director": "Brandon Cronenberg",
+    "studio": "Neon / Elevation Pictures",
+    "trailer_url": "",
+    "sci_fi_subgenre": "neural cyberpunk thriller",
+    "why_overlooked": "Pandemic-era boutique release whose uncompromising premise kept mainstream audiences away.",
+    "my_thesis": "Possessor weaponizes corporate consciousness-hijacking to show how erasing identity for work leaves neither host nor assassin intact.",
+    "my_notes": [
+      "Neural calibration relies on mundane personal objects to force a pilot into a stranger's habits.",
+      "Corporate espionage is carried out through practical mirrors, latex, and clinical isolation pods.",
+      "Christopher Abbott and Andrea Riseborough share mannerisms so the mental tug-of-war feels physical.",
+      "Shows body-swap tech not as liberation, but as total dissociation from human attachment."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "the-vast-of-night",
+    "movie_title": "The Vast of Night",
+    "year": 2019,
+    "director": "Andrew Patterson",
+    "studio": "Amazon Studios",
+    "trailer_url": "",
+    "sci_fi_subgenre": "1950s first-contact mystery",
+    "why_overlooked": "Released straight to streaming during lockdowns despite dazzling festival direction on a $700k budget.",
+    "my_thesis": "The Vast of Night builds terrifying alien contact paranoia almost purely through magnetic tape hiss, switchboard cables, and breathless voiceacting.",
+    "my_notes": [
+      "Unbroken tracking shots glide across an empty New Mexico town from gymnasium to radio booth.",
+      "A mysterious low-frequency audio signal hijacks AM airwaves while locals watch basketball.",
+      "Treats 1950s analog switchboards and reel-to-reel tape like detective instruments.",
+      "Two late-night caller monologues carry more dread than any saucer battle."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "source-code",
+    "movie_title": "Source Code",
+    "year": 2011,
+    "director": "Duncan Jones",
+    "studio": "Summit Entertainment",
+    "trailer_url": "",
+    "sci_fi_subgenre": "quantum simulation thriller",
+    "why_overlooked": "Often grouped with standard action thrillers despite hiding an unsettling ethical question about simulated life.",
+    "my_thesis": "Source Code turns an eight-minute commuter train bombing loop into a tragedy about disposable synthetic consciousness.",
+    "my_notes": [
+      "Each eight-minute reset sharpens spatial awareness inside the exact same rail car.",
+      "Balances ticking-clock bomb disposal with Colter's creeping realization about his real body.",
+      "Questions whether military handlers owe moral duty to realities spawned inside hardware.",
+      "Its final freeze-frame quietly breaks the rule the scientists claimed was impossible."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "edge-of-tomorrow",
+    "movie_title": "Edge of Tomorrow",
+    "year": 2014,
+    "director": "Doug Liman",
+    "studio": "Warner Bros. Pictures",
+    "trailer_url": "",
+    "sci_fi_subgenre": "tactical time-loop sci-fi",
+    "why_overlooked": "Confusing studio rebranding as Live. Die. Repeat. dulled theatrical momentum before word-of-mouth made it a modern favorite.",
+    "my_thesis": "Edge of Tomorrow engineers video-game iteration mechanics into sharp character arc propulsion without losing mechanical stakes.",
+    "my_notes": [
+      "Opening news montage frames humanity's invasion crisis with dry military-bureaucratic humor.",
+      "Cutting away before redundant deaths keeps repeated beach landings snappy and informative.",
+      "Turns Tom Cruise's cowardice into cold tactical muscle memory through painful trial and error.",
+      "Removing the time-reset power in the final act restores genuine vulnerability at the climax."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "district-9",
+    "movie_title": "District 9",
+    "year": 2009,
+    "director": "Neill Blomkamp",
+    "studio": "TriStar Pictures",
+    "trailer_url": "",
+    "sci_fi_subgenre": "allegorical sci-fi mockumentary",
+    "why_overlooked": "Often remembered only for gritty mecha action while its biting bureaucratic documentary structure goes underrated.",
+    "my_thesis": "District 9 reimagines alien arrival not as celestial wonder, but as an outsourced corporate eviction crisis outside Johannesburg.",
+    "my_notes": [
+      "A grounded mothership hovering motionless over skyscrapers turns wonder into stagnant bureaucracy.",
+      "Documentary talking heads shift tone smoothly into visceral handheld survival horror.",
+      "Wikus's gradual biological transformation destroys his own petty administrative detachment.",
+      "Photorealistic daytime alien integration on a $30M budget still shames modern tentpoles."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "looper",
+    "movie_title": "Looper",
+    "year": 2012,
+    "director": "Rian Johnson",
+    "studio": "TriStar Pictures",
+    "trailer_url": "",
+    "sci_fi_subgenre": "noir time-travel thriller",
+    "why_overlooked": "Frequently dismissed over paradox quibbles when the film intentionally prioritizes emotional causality over spreadsheet rules.",
+    "my_thesis": "Looper depicts a decaying neo-noir future where time travel is a black-market disposal tool controlled by crime syndicates.",
+    "my_notes": [
+      "The diner scene openly tells viewers not to diagram paradoxes with straws on the table.",
+      "Telekinetic mutations sit quietly inside bleak, sun-bleached Midwest economics.",
+      "Dual-timeline scars and disappearing memories create visceral stakes without charts.",
+      "The Kansas farmhouse shifts a slick hitman premise into a moral crossroads about breaking cycles."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "mr-nobody",
+    "movie_title": "Mr. Nobody",
+    "year": 2009,
+    "director": "Jaco Van Dormael",
+    "studio": "Wild Bunch / Pan-Europeenne",
+    "trailer_url": "",
+    "sci_fi_subgenre": "multiverse memory drama",
+    "why_overlooked": "Delayed for four years in US distribution and drowned out despite being one of Europe's boldest speculative epics.",
+    "my_thesis": "Mr. Nobody fuses quantum superposition and entropy cosmology with the heartbreak of choosing one life path at a train platform.",
+    "my_notes": [
+      "Color-coded production palettes track separate branching timelines across Nemo's memories.",
+      "Frames big-crunch cosmology alongside everyday butterfly-effect accidents like a dropped leaf.",
+      "Jared Leto anchors radically contrasting adult lives around one childhood fork.",
+      "Treats every unlived timeline as equally real inside consciousness before a decision is made."
+    ],
+    "enabled": true,
+    "status": "pending"
+  },
+  {
+    "slug": "solaris-2002",
+    "movie_title": "Solaris",
+    "year": 2002,
+    "director": "Steven Soderbergh",
+    "studio": "20th Century Fox",
+    "trailer_url": "",
+    "sci_fi_subgenre": "psychological space grief drama",
+    "why_overlooked": "Suffered from misleading thriller trailers and rare CinemaScore hostility from audiences expecting space action.",
+    "my_thesis": "Soderbergh's Solaris strips Stanislaw Lem's concept down to a hypnotic nocturnal study of memory, projection, and irreversible loss.",
+    "my_notes": [
+      "Cliff Martinez's pulsing percussion and glassy bells turn orbital silence into an inner dream state.",
+      "Intercuts rainy blue Earth flashbacks directly with sterile orange station corridors.",
+      "The planet's visitors are mirror reconstructions of guilt rather than benevolent ghosts.",
+      "Asks whether choosing an illusion you know is synthetic still counts as love."
+    ],
+    "enabled": true,
+    "status": "pending"
   }
 ]

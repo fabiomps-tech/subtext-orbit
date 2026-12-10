@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -261,8 +262,31 @@ def _validate_and_normalize_script(data: dict[str, Any], brief: dict[str, Any]) 
     }
 
 
+def _build_varied_titles(title: str, year: int, subgenre: str, slug: str) -> list[str]:
+    """Return 3 deterministic, varied high-CTR YouTube title options for a sci-fi essay."""
+    sg = re.sub(r"\bAi\b", "AI", subgenre.strip().title() or "Sci-Fi")
+    templates = [
+        f"Why {title} ({year}) Outsmarts Modern Sci-Fi",
+        f"The Disturbing Genius of {title} ({year})",
+        f"How {title} Quietly Redefined {sg}",
+        f"{title} ({year}): The Smartest {sg} You Missed",
+        f"Inside the Mind-Bending Puzzle of {title} ({year})",
+        f"Why {title} Hits Harder Today Than in {year}",
+        f"The Overlooked Sci-Fi Gem Nobody Talks About: {title}",
+        f"What Big-Budget Sci-Fi Gets Wrong — And {title} Nailed",
+    ]
+    seed = (slug or title).strip().lower().encode("utf-8")
+    idx = zlib.crc32(seed) % len(templates)
+    return [
+        templates[idx],
+        templates[(idx + 2) % len(templates)],
+        templates[(idx + 5) % len(templates)],
+    ]
+
+
 def build_deterministic_script(brief: dict[str, Any]) -> dict[str, Any]:
     """Build a structured 6-block analytical script without paid AI calls (zero-credit fallback)."""
+    slug = str(brief.get("slug", "")).strip()
     title = str(brief.get("movie_title", "Untitled Sci-Fi")).strip()
     year = int(brief.get("year", 2010))
     director = str(brief.get("director", "the director")).strip()
@@ -282,13 +306,35 @@ def build_deterministic_script(brief: dict[str, Any]) -> dict[str, Any]:
         else f"Directed by {director}, the story drops ordinary characters into an escalating {subgenre} anomaly where every rule has real human stakes."
     )
 
+    extra_note = (
+        f" {notes[3]}"
+        if len(notes) > 3 and notes[3] and notes[3] not in {notes[0], notes[1], notes[2]}
+        else ""
+    )
+    hook_idx = zlib.crc32(((slug or title).strip().lower()).encode("utf-8")) % 4
+    hook_openers = [
+        (
+            f"Most big-budget sci-fi fades the moment the credits roll. "
+            f"Yet back in {year}, {title} delivered a razor-sharp {subgenre} premise with a fraction of the hype."
+        ),
+        (
+            f"Every decade produces a handful of cerebral sci-fi films that audiences sleep on at release. "
+            f"{title}, released in {year}, is one of the sharpest examples in modern genre cinema."
+        ),
+        (
+            f"You do not need a two-hundred-million-dollar spectacle to bend an audience's perception of reality. "
+            f"In {year}, director {director} proved that with {title} — a lean {subgenre} standout that demands a second look."
+        ),
+        (
+            f"Some sci-fi stories rely on noisy exposition. {title} trusts its audience enough to let paranoia, "
+            f"subtext, and strict speculative rules do the heavy lifting."
+        ),
+    ]
+
     raw_segments = [
         {
             "block": "hook",
-            "narration": (
-                f"Every year, dozens of massive sci-fi blockbusters vanish from memory within weeks. "
-                f"Yet back in {year}, {title} pulled off something far sharper with a fraction of the noise — and almost nobody talks about it."
-            ),
+            "narration": hook_openers[hook_idx],
             "visual_type": "title_card",
             "on_screen_text": f"{title.upper()} ({year}) // OVERLOOKED {subgenre.upper()}",
             "clip_duration_max": 4.2,
@@ -355,6 +401,7 @@ def build_deterministic_script(brief: dict[str, Any]) -> dict[str, Any]:
             "block": "craft_and_tension",
             "narration": (
                 f"Even on a modest scale, {director} builds dread through framing, sound texture, and choices that force the viewer to pay attention to small details."
+                f"{extra_note}"
             ),
             "visual_type": "trailer_clip",
             "on_screen_text": f"Directed by {director} // {studio}",
@@ -376,11 +423,7 @@ def build_deterministic_script(brief: dict[str, Any]) -> dict[str, Any]:
     base_score = 8.6 if rating <= 0 else round(min(9.5, max(7.6, rating + 1.2)), 1)
 
     payload = {
-        "title_options": [
-            f"Why Almost Nobody Saw {title} ({year})",
-            f"{title}: The Underrated {subgenre.title()} Thriller You Missed",
-            f"Why {title} ({year}) Still Outsmarts Big-Budget Sci-Fi",
-        ],
+        "title_options": _build_varied_titles(title, year, subgenre, slug),
         "segments": raw_segments,
         "scorecard": {
             "scores": {

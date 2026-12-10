@@ -142,12 +142,37 @@ def export_oauth_env(client_secrets: str | None = None) -> dict[str, str]:
     }
 
 
+def set_video_thumbnail(youtube: Any, video_id: str, thumbnail_path: Path | str) -> bool:
+    """Upload a custom 1280x720 thumbnail to YouTube; log warning and continue cleanly if unauthorized."""
+    thumb = Path(thumbnail_path)
+    if not thumb.exists():
+        print(f"[WARN] Thumbnail file not found at {thumb}; skipping thumbnail upload.")
+        return False
+    size_bytes = thumb.stat().st_size
+    if size_bytes > 2 * 1024 * 1024:
+        print(f"[WARN] Thumbnail {thumb} is {size_bytes} bytes (>2 MB YouTube limit); skipping.")
+        return False
+
+    mimetype = "image/jpeg" if thumb.suffix.lower() in {".jpg", ".jpeg"} else "image/png"
+    try:
+        youtube.thumbnails().set(
+            videoId=video_id,
+            media_body=MediaFileUpload(str(thumb), mimetype=mimetype),
+        ).execute()
+        print(f"[OK] Custom thumbnail uploaded for video {video_id}.")
+        return True
+    except Exception as exc:
+        print(f"[WARN] Could not upload custom thumbnail for {video_id} (non-fatal): {exc}")
+        return False
+
+
 def upload_video(
     slug: str,
     title_index: int = 0,
     client_secrets: str | None = None,
     privacy_status: str = "unlisted",
     enforce_channel_lock: bool = True,
+    thumbnail_path: Path | str | None = None,
 ) -> dict[str, Any]:
     """Upload final_video.mp4 to YouTube after validating channel lock."""
     allowed_privacy = {"unlisted", "public", "private"}
@@ -217,15 +242,20 @@ def upload_video(
     studio_checks_url = f"https://studio.youtube.com/video/{video_id}/edit"
     actual_privacy = response.get("status", {}).get("privacyStatus", resolved_privacy)
 
+    resolved_thumb = Path(thumbnail_path) if thumbnail_path else (project_dir / "thumbnail.jpg")
+    thumb_uploaded = set_video_thumbnail(youtube, video_id, resolved_thumb) if resolved_thumb.exists() else False
+
     print(f"\n=== {actual_privacy.upper()} UPLOAD COMPLETE ===")
     print(f"Video ID: {video_id}")
     print(f"Privacy Status: {actual_privacy}")
+    print(f"Thumbnail uploaded: {thumb_uploaded}")
     print(f"Watch URL: {watch_url}")
     print(f"YouTube Studio: {studio_checks_url}")
 
     return {
         "video_id": video_id,
         "privacy_status": actual_privacy,
+        "thumbnail_uploaded": thumb_uploaded,
         "title_used": chosen_title,
         "channel_id": channel_id,
         "channel_title": channel_title,

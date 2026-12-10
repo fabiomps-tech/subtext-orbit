@@ -132,11 +132,152 @@ def _enrich_queue_with_tmdb(items: list[dict[str, Any]]) -> bool:
     return changed
 
 
+def _infer_scifi_subgenre(genre_names: list[str]) -> str:
+    """Map secondary TMDb genres alongside Science Fiction to a channel-aligned subgenre label."""
+    lowered = {g.lower() for g in genre_names}
+    if "mystery" in lowered and "thriller" in lowered:
+        return "mind-bending sci-fi mystery"
+    if "horror" in lowered:
+        return "cosmic sci-fi horror"
+    if "mystery" in lowered:
+        return "speculative mystery thriller"
+    if "thriller" in lowered:
+        return "high-concept sci-fi thriller"
+    if "drama" in lowered:
+        return "cerebral sci-fi drama"
+    return "underrated sci-fi thriller"
+
+
+def discover_underrated_scifi_tmdb(
+    existing_slugs: set[str],
+    existing_tmdb_ids: set[int],
+    needed: int = 3,
+) -> list[dict[str, Any]]:
+    """Auto-discover overlooked, high-rated sci-fi films via official TMDb /discover/movie API."""
+    if not TMDB_API_KEY or needed <= 0:
+        return []
+
+    discovered: list[dict[str, Any]] = []
+    for page in (1, 2, 3):
+        if len(discovered) >= needed:
+            break
+        payload = _tmdb_get(
+            "/discover/movie",
+            {
+                "with_genres": "878",
+                "sort_by": "vote_average.desc",
+                "vote_count.gte": "250",
+                "vote_count.lte": "4500",
+                "vote_average.gte": "6.6",
+                "with_original_language": "en",
+                "primary_release_date.gte": "1975-01-01",
+                "primary_release_date.lte": "2024-12-31",
+                "include_adult": "false",
+                "page": str(page),
+            },
+        )
+        results = (payload or {}).get("results") or []
+        if not results:
+            break
+
+        for row in results:
+            if len(discovered) >= needed:
+                break
+            tmdb_id = int(row.get("id") or 0)
+            if not tmdb_id or tmdb_id in existing_tmdb_ids:
+                continue
+            backdrop_path = str(row.get("backdrop_path") or "").strip()
+            movie_title = str(row.get("title") or "").strip()
+            overview = str(row.get("overview") or "").strip()
+            release_date = str(row.get("release_date") or "")
+            if not backdrop_path or not movie_title or not overview or not release_date[:4].isdigit():
+                continue
+
+            year = int(release_date[:4])
+            slug = slugify(movie_title)
+            if slug in existing_slugs:
+                slug = f"{slug}-{year}"
+            if not slug or slug in existing_slugs:
+                continue
+
+            detail = _tmdb_get(f"/movie/{tmdb_id}", {"append_to_response": "credits"}) or {}
+            crew = (detail.get("credits") or {}).get("crew") or []
+            director = next(
+                (str(c.get("name")).strip() for c in crew if c.get("job") == "Director" and c.get("name")),
+                "Independent Filmmaker",
+            )
+            companies = detail.get("production_companies") or []
+            studio = str(companies[0].get("name")).strip() if companies and companies[0].get("name") else "Independent Studio"
+            genre_names = [str(g.get("name", "")) for g in (detail.get("genres") or [])]
+            subgenre = _infer_scifi_subgenre(genre_names)
+
+            vote_avg = round(float(row.get("vote_average") or 7.0), 1)
+            vote_cnt = int(row.get("vote_count") or 0)
+            poster_path = str(row.get("poster_path") or "").strip()
+
+            discovered.append(
+                {
+                    "slug": slug,
+                    "movie_title": movie_title,
+                    "year": year,
+                    "director": director,
+                    "studio": studio,
+                    "trailer_url": "",
+                    "sci_fi_subgenre": subgenre,
+                    "why_overlooked": (
+                        f"Despite a strong {vote_avg}/10 viewer score across {vote_cnt:,} ratings, "
+                        f"{movie_title} ({year}) stayed outside mainstream blockbuster marketing."
+                    ),
+                    "my_thesis": (
+                        f"Directed by {director}, {movie_title} uses {subgenre} framing to turn compact "
+                        f"speculative stakes into a sharp psychological test."
+                    ),
+                    "my_notes": [
+                        overview,
+                        f"Director {director} relies on sustained mood and discipline instead of bloated spectacle.",
+                        f"Produced with {studio}, proving tight sci-fi concepts age better than trend chasing.",
+                        f"Holds a {vote_avg}/10 community rating from viewers drawn to cerebral genre craft.",
+                    ],
+                    "enabled": True,
+                    "status": "pending",
+                    "tmdb_id": tmdb_id,
+                    "overview": overview,
+                    "tmdb_rating": vote_avg,
+                    "backdrop_url": f"{TMDB_IMAGE_BASE}{backdrop_path}",
+                    "poster_url": f"https://image.tmdb.org/t/p/w500{poster_path}" if poster_path else "",
+                }
+            )
+            existing_slugs.add(slug)
+            existing_tmdb_ids.add(tmdb_id)
+
+    return discovered
+
+
 def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE_PATH) -> Path:
     """Enrich queue via official TMDb API (if configured) and build static GitHub Pages site in site/."""
     ensure_base_dirs()
     resolved_q, items = _load_queue_items(queue_path)
-    if _enrich_queue_with_tmdb(items):
+    queue_changed = _enrich_queue_with_tmdb(items)
+
+    pending_count = sum(
+        1
+        for item in items
+        if item.get("enabled", True) and str(item.get("status", "pending")).lower() == "pending"
+    )
+    if pending_count < 5 and TMDB_API_KEY:
+        existing_slugs = {slugify(str(i.get("slug") or i.get("movie_title") or "")) for i in items}
+        existing_tmdb_ids = {int(i["tmdb_id"]) for i in items if i.get("tmdb_id")}
+        added = discover_underrated_scifi_tmdb(
+            existing_slugs=existing_slugs,
+            existing_tmdb_ids=existing_tmdb_ids,
+            needed=max(5 - pending_count, 3),
+        )
+        if added:
+            items.extend(added)
+            queue_changed = True
+            print(f"[INFO] Auto-discovered {len(added)} underrated sci-fi titles via TMDb.")
+
+    if queue_changed:
         resolved_q.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     published_data = load_published()

@@ -36,6 +36,7 @@ from .state import (
     record_published,
 )
 from .uploader import ChannelLockError, upload_video
+from .visuals import render_youtube_thumbnail
 
 
 def _stage_media_for_orphan_branch(slug: str) -> None:
@@ -43,7 +44,7 @@ def _stage_media_for_orphan_branch(slug: str) -> None:
     project_dir = get_project_dir(slug)
     out_dir = MEDIA_OUT_DIR / slug
     out_dir.mkdir(parents=True, exist_ok=True)
-    for rel in ("cards/title_card.png", "cards/scorecard.png", "youtube_metadata.txt", "subtitles.srt"):
+    for rel in ("cards/title_card.png", "cards/scorecard.png", "thumbnail.jpg", "youtube_metadata.txt", "subtitles.srt"):
         src = project_dir / rel
         if src.exists():
             shutil.copy2(src, out_dir / src.name)
@@ -153,12 +154,23 @@ def run_cloud_publish(
     script_data = json.loads((project_dir / "script.json").read_text(encoding="utf-8"))
     scorecard = script_data.get("scorecard", {})
 
+    thumb_backdrop = next((p for p in sorted((project_dir / "backdrops").glob("bg_*.jpg"))), None)
+    if not thumb_backdrop and (project_dir / "backdrop.jpg").exists():
+        thumb_backdrop = project_dir / "backdrop.jpg"
+    thumbnail_path = render_youtube_thumbnail(
+        brief=brief,
+        scorecard=scorecard,
+        out_path=project_dir / "thumbnail.jpg",
+        backdrop_path=thumb_backdrop,
+    )
+
     try:
         upload_res = upload_video(
             slug=slug,
             title_index=0,
             privacy_status=YT_PRIVACY_STATUS,
             enforce_channel_lock=True,
+            thumbnail_path=thumbnail_path,
         )
     except ChannelLockError as exc:
         return {"status": "paused_channel_mismatch", "slug": slug, "reason": str(exc)}
