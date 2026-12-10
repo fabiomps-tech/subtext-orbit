@@ -60,6 +60,18 @@
         "privacy_status": "public",
         "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
       }
+    ],
+    "2026-12-09": [
+      {
+        "network": "youtube",
+        "slug": "ex-machina",
+        "status": "published",
+        "timestamp": "2026-12-10T02:57:39.626774+00:00",
+        "video_id": "1c8WffmQvGY",
+        "watch_url": "https://www.youtube.com/watch?v=1c8WffmQvGY",
+        "privacy_status": "public",
+        "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
+      }
     ]
   }
 }

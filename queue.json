@@ -161,12 +161,17 @@
       "The final shot exposes how anthropomorphism blinded both men to true machine agency."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 264660,
     "overview": "Caleb, a coder at the world's largest internet company, wins a competition to spend a week at a private mountain retreat belonging to Nathan, the reclusive CEO of the company. But when Caleb arrives at the remote location he finds that he will have to participate in a strange and fascinating experiment in which he must interact with the world's first true artificial intelligence, housed in the body of a beautiful robot girl.",
     "tmdb_rating": 7.6,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/uqOuJ50EtTj7kkDIXP8LCg7G45D.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg",
+    "video_id": "1c8WffmQvGY",
+    "watch_url": "https://www.youtube.com/watch?v=1c8WffmQvGY",
+    "studio_url": "https://studio.youtube.com/video/1c8WffmQvGY/edit",
+    "last_error": null,
+    "updated_at": "2026-12-10T02:57:39.627145+00:00"
   },
   {
     "slug": "annihilation",
