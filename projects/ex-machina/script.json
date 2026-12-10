@@ -1,0 +1,126 @@
+{
+  "slug": "ex-machina",
+  "movie_title": "Ex Machina",
+  "year": 2014,
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "title_options": [
+    "Ex Machina (2014): The Smartest AI Consciousness Thriller You Missed",
+    "Why Ex Machina Hits Harder Today Than in 2014",
+    "Why Ex Machina (2014) Outsmarts Modern Sci-Fi"
+  ],
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Some sci-fi stories rely on noisy exposition. Ex Machina trusts its audience enough to let paranoia, subtext, and strict speculative rules do the heavy lifting.",
+      "visual_type": "title_card",
+      "on_screen_text": "EX MACHINA (2014) // OVERLOOKED AI CONSCIOUSNESS THRILLER",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Here is why Ex Machina deserves a spot at the top of your watchlist, without spoiling its biggest turns.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Ex Machina reframes the Turing test as an asymmetrical psychological heist where human empathy becomes th",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "Keeping things strictly spoiler-free: Caleb, a coder at the world's largest internet company, wins a competition to spend a week at a private mountain retreat belonging to Nathan, the reclusive CEO of the company. But when Caleb arrives at the remote location he finds that he will have to participate in a strange and fascinating experiment in which he must interact with the world's first true artificial intelligence, housed in the body of a beautiful robot girl. What makes the setup immediately gripping is how grounded the characters feel before the speculative premise tightens around them.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "PREMISE (NO SPOILERS): Ex Machina (2014) — Ai Consciousness Thriller",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_04",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "So why did Ex Machina fly under the radar when it arrived in 2014? Released quietly as a cerebral chamber piece while louder franchise blockbusters dominated multiplex screens. Released through A24 / Universal Pictures, it never got the massive promotional push reserved for franchise sequels.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Released quietly as a cerebral chamber piece while louder franchise blockbusters dominated multiplex screens.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_05",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "At its core, Ex Machina works because Ex Machina reframes the Turing test as an asymmetrical psychological heist where human empathy becomes the exploited vulnerability. Instead of drowning the audience in empty jargon, Alex Garland treats the sci-fi premise as a strict set of dramatic rules.",
+      "visual_type": "concept_card",
+      "on_screen_text": "Ex Machina reframes the Turing test as an asymmetrical psychological heist where human empathy becomes th",
+      "clip_duration_max": 4.4,
+      "concept_points": [
+        "Reverses the classic test so Ava studies Caleb's emotional blind spots rather than proving logic.",
+        "Nathan's Brutalist bunker blurs corporate wellness luxury with a high-security containment lab.",
+        "Minimalist synth scoring makes every hallway power cut feel like a system breach.",
+        "The final shot exposes how anthropomorphism blinded both men to true machine agency."
+      ]
+    },
+    {
+      "id": "seg_06",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Look closely at how those ideas stack together: Reverses the classic test so Ava studies Caleb's emotional blind spots rather than proving logic. And just as importantly, Nathan's Brutalist bunker blurs corporate wellness luxury with a high-security containment lab.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Reverses the classic test so Ava studies Caleb's emotional blind spots rather than proving logic.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_07",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "What elevates Ex Machina beyond a clever Wikipedia summary is pure filmmaking craft. Minimalist synth scoring makes every hallway power cut feel like a system breach. Every scene uses restraint, pacing, and atmosphere to earn real suspense.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Minimalist synth scoring makes every hallway power cut feel like a system breach.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_08",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Even on a modest scale, Alex Garland builds dread through framing, sound texture, and choices that force the viewer to pay attention to small details. The final shot exposes how anthropomorphism blinded both men to true machine agency.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Directed by Alex Garland // A24 / Universal Pictures",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_09",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "On the Subtext Orbit Scorecard, Ex Machina scores high for concept, mind-bend payoff, tension, and rewatch value. If you want smart AI consciousness thriller cinema that respects your intelligence, this one is an easy Hidden Gem.",
+      "visual_type": "scorecard",
+      "on_screen_text": "FINAL VERDICT: HIDDEN GEM — EX MACHINA (2014)",
+      "clip_duration_max": 4.5,
+      "concept_points": []
+    }
+  ],
+  "scorecard": {
+    "scores": {
+      "Concept & Worldbuilding": 9.2,
+      "Mind-Bend Factor": 9.1,
+      "Pacing & Tension": 8.8,
+      "Rewatch Value": 9.3
+    },
+    "average": 9.1,
+    "verdict": "Hidden Gem",
+    "verdict_summary": "Ex Machina reframes the Turing test as an asymmetrical psychological heist where human empathy becomes the exploited vulnerability."
+  },
+  "stats": {
+    "segment_count": 9,
+    "word_count": 381,
+    "estimated_runtime_min": 2.63,
+    "original_visual_ratio": 0.778
+  },
+  "generated_at": "2026-12-10T02:56:16.576670+00:00"
+}

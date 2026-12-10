@@ -1,0 +1,88 @@
+{
+  "slug": "ex-machina",
+  "engine": "edge-tts",
+  "total_duration_sec": 162.696,
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/ex-machina/audio/seg_01.mp3",
+      "duration_sec": 12.384,
+      "start_sec": 0.0,
+      "end_sec": 12.384
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/ex-machina/audio/seg_02.mp3",
+      "duration_sec": 7.2,
+      "start_sec": 12.384,
+      "end_sec": 19.584
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/ex-machina/audio/seg_03.mp3",
+      "duration_sec": 34.488,
+      "start_sec": 19.584,
+      "end_sec": 54.072
+    },
+    {
+      "id": "seg_04",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/ex-machina/audio/seg_04.mp3",
+      "duration_sec": 21.6,
+      "start_sec": 54.072,
+      "end_sec": 75.672
+    },
+    {
+      "id": "seg_05",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/ex-machina/audio/seg_05.mp3",
+      "duration_sec": 19.032,
+      "start_sec": 75.672,
+      "end_sec": 94.704
+    },
+    {
+      "id": "seg_06",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/ex-machina/audio/seg_06.mp3",
+      "duration_sec": 17.568,
+      "start_sec": 94.704,
+      "end_sec": 112.272
+    },
+    {
+      "id": "seg_07",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/ex-machina/audio/seg_07.mp3",
+      "duration_sec": 17.688,
+      "start_sec": 112.272,
+      "end_sec": 129.96
+    },
+    {
+      "id": "seg_08",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/ex-machina/audio/seg_08.mp3",
+      "duration_sec": 16.296,
+      "start_sec": 129.96,
+      "end_sec": 146.256
+    },
+    {
+      "id": "seg_09",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/ex-machina/audio/seg_09.mp3",
+      "duration_sec": 16.44,
+      "start_sec": 146.256,
+      "end_sec": 162.696
+    }
+  ]
+}
