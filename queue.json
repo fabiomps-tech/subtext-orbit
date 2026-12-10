@@ -161,7 +161,12 @@
       "The final shot exposes how anthropomorphism blinded both men to true machine agency."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 264660,
+    "overview": "Caleb, a coder at the world's largest internet company, wins a competition to spend a week at a private mountain retreat belonging to Nathan, the reclusive CEO of the company. But when Caleb arrives at the remote location he finds that he will have to participate in a strange and fascinating experiment in which he must interact with the world's first true artificial intelligence, housed in the body of a beautiful robot girl.",
+    "tmdb_rating": 7.6,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/uqOuJ50EtTj7kkDIXP8LCg7G45D.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/dmJW8IAKHKxFNiUnoDR7JfsK7Rp.jpg"
   },
   {
     "slug": "annihilation",
@@ -180,7 +185,12 @@
       "Its bear sequence shows how mimicked human trauma is scarier than physical spectacle."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 300668,
+    "overview": "A biologist signs up for a dangerous, secret expedition into a mysterious zone where the laws of nature don't apply.",
+    "tmdb_rating": 6.5,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/9trZvBr44UGedUOiGo3jgSUw13e.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/4YRplSk6BhH6PRuE9gfyw9byUJ6.jpg"
   },
   {
     "slug": "dark-city",
@@ -199,7 +209,12 @@
       "Shell Beach works as an implanted nostalgia anchor that crumbles under scrutiny."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 2666,
+    "overview": "A man struggles with memories of his past, including a wife he cannot remember, in a nightmarish world with no sun and run by beings with telekinetic powers who seek the souls of humans.",
+    "tmdb_rating": 7.3,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/sWi4SSeVPii4NU365Df9vzX1yOX.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/tNPEGju4DpTdbhBphNmZoEi9Bd3.jpg"
   },
   {
     "slug": "gattaca",
@@ -218,7 +233,12 @@
       "The final swim remains one of sci-fi's purest rejections of statistical fatalism."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 782,
+    "overview": "Vincent is an all-too-human man who dares to defy a system obsessed with genetic perfection. He is an \"In-Valid\" who assumes the identity of a member of the genetic elite to pursue his goal of traveling into space with the Gattaca Aerospace Corporation.",
+    "tmdb_rating": 7.6,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/hPsCR1ny6GnctJkWqeJwihTDD7T.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/eSKr5Fl1MEC7zpAXaLWBWSBjgJq.jpg"
   },
   {
     "slug": "triangle",
@@ -237,7 +257,12 @@
       "Melissa George plays subtle shifts in desperation across simultaneous versions of Jess."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 26466,
+    "overview": "When Jess sets sail on a yacht with a group of friends, she cannot shake the feeling that there is something wrong.",
+    "tmdb_rating": 6.9,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/9wNgQTtCuzVoKEX3SeCgGzHZ9vU.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/cRlMrbc4Iof7vN0ZqHwJnMBYBLi.jpg"
   },
   {
     "slug": "timecrimes",
@@ -256,7 +281,12 @@
       "Demonstrates how fixed-timeline rules generate more dread than alternate-reality resets."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 14139,
+    "overview": "A man accidentally gets into a time machine and travels back in time nearly an hour. Finding himself will be the first of a series of disasters of unforeseeable consequences.",
+    "tmdb_rating": 7.0,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/anA2hEvG5SWrYETwcJ1SUPUfKDz.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/zdxQRP7mzczMJBwKnv8MCPRq7rQ.jpg"
   },
   {
     "slug": "children-of-men",
@@ -275,7 +305,12 @@
       "Theo acts as a reluctant courier rather than an action hero, heightening every close call."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 9693,
+    "overview": "In 2027, in a chaotic world in which humans can no longer procreate, a former activist agrees to help transport a miraculously pregnant woman to a sanctuary at sea, where her child's birth may help scientists save the future of humankind.",
+    "tmdb_rating": 7.6,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/8Y1S9BtmTOh86irwFo7CJ01YPXF.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/k9IAS4TehZFcKi4HVByxZNPfqex.jpg"
   },
   {
     "slug": "sunshine",
@@ -294,7 +329,12 @@
       "Raises the question of whether surviving past extinction thresholds breeds religious mania."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 1272,
+    "overview": "Fifty years into the future, the sun is dying, and Earth is threatened by arctic temperatures. A team of astronauts is sent to revive the Sun — but the mission fails. Seven years later, a new team is sent to finish the mission as mankind’s last hope.",
+    "tmdb_rating": 7.0,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/5AIAnucJKZ3sHpm7r1ykFVIoUHK.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/oKGGeJ8qvm0UmClz43VJ31fzPP7.jpg"
   },
   {
     "slug": "event-horizon",
@@ -313,7 +353,12 @@
       "Treats grief hallucinations as an invasive diagnostic tool used by an unknown dimension."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 8413,
+    "overview": "In 2047, a group of astronauts are sent to investigate and salvage the starship Event Horizon which disappeared mysteriously seven years before on its maiden voyage. However, it soon becomes evident that something sinister resides in its corridors.",
+    "tmdb_rating": 6.6,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/nByMcYBhChTs2TF9fEFcTSsjme5.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/qfluaDXv0cIdLwgQWzNB2piHL2q.jpg"
   },
   {
     "slug": "europa-report",
@@ -332,7 +377,12 @@
       "Treats orbital mechanics and solar-flare protocol with documentary rigor."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 174772,
+    "overview": "A crew travels to Europa, Jupiter’s icy moon, to investigate signs of life in its subsurface ocean, but disaster cuts them off from Earth, leading to a tense and dangerous exploration.",
+    "tmdb_rating": 6.3,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/9qngWwy9ijFgpz8JqdadOSgKcWR.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/tbsfaBjiAW5vfrV06R8KCOzVOYy.jpg"
   },
   {
     "slug": "the-endless",
@@ -351,7 +401,12 @@
       "Quietly links back to Benson and Moorhead's earlier film Resolution without requiring prior viewing."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 430231,
+    "overview": "Two brothers return to the cult they fled from years ago to discover that the group's beliefs may be more sane than they once thought.",
+    "tmdb_rating": 6.3,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/nvCMi8ZhH1Z8i9ZFHYrXBl8uBw0.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/uVHPBTLb6Sj1Eso9HzyBAOMRheM.jpg"
   },
   {
     "slug": "prospect",
@@ -370,7 +425,12 @@
       "Proves tangible fabric, brass, and fog outlast weightless digital environments."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 506072,
+    "overview": "A teenage girl and her father travel to a remote alien moon, aiming to strike it rich. They've secured a contract to harvest a large deposit of the elusive gems hidden in the depths of the moon's toxic forest. But there are others roving the wilderness and the job quickly devolves into a fight to survive.",
+    "tmdb_rating": 6.2,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/3r6e2CfNHvtQ1nlXmfwPV7JM3iN.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/1HpAwszXLsD8GeypDzK0me7fPFA.jpg"
   },
   {
     "slug": "possessor",
@@ -389,7 +449,12 @@
       "Shows body-swap tech not as liberation, but as total dissociation from human attachment."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 435615,
+    "overview": "Tasya Vos, an elite corporate assassin, uses brain-implant technology to take control of other people’s bodies to terminate high profile targets. As she sinks deeper into her latest assignment, Vos becomes trapped inside a mind that threatens to obliterate her.",
+    "tmdb_rating": 6.4,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/owTL741kAuvJDKYnXKJCgTRGRud.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/xC9GZeJZ3NagdkGg9nLQx0aPG6J.jpg"
   },
   {
     "slug": "the-vast-of-night",
@@ -408,7 +473,12 @@
       "Two late-night caller monologues carry more dread than any saucer battle."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 565743,
+    "overview": "At the dawn of the space-race, two radio-obsessed teens discover a strange frequency over the airwaves in what becomes the most important night of their lives and in the history of their small town.",
+    "tmdb_rating": 6.6,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/lVSMgZUBE4XTVaPBEBAczre4f1W.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/q2P9lYkctl5Ory71HEBMaFxbVlD.jpg"
   },
   {
     "slug": "source-code",
@@ -427,7 +497,12 @@
       "Its final freeze-frame quietly breaks the rule the scientists claimed was impossible."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 45612,
+    "overview": "When decorated soldier Captain Colter Stevens wakes up in the body of an unknown man, he discovers he's part of a mission to find the bomber of a Chicago commuter train.",
+    "tmdb_rating": 7.3,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/mDb4uku4zEElsITXDpbir4fR0HW.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/nTr0lvAzeQmUjgSgDEHTJpnrxTz.jpg"
   },
   {
     "slug": "edge-of-tomorrow",
@@ -446,7 +521,12 @@
       "Removing the time-reset power in the final act restores genuine vulnerability at the climax."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 137113,
+    "overview": "Major Bill Cage is an officer who has never seen a day of combat when he is unceremoniously demoted and dropped into combat. Cage is killed within minutes, managing to take an alpha alien down with him. He awakens back at the beginning of the same day and is forced to fight and die again... and again - as physical contact with the alien has thrown him into a time loop.",
+    "tmdb_rating": 7.6,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/4V1yIoAKPMRQwGBaSses8Bp2nsi.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/nBM9MMa2WCwvMG4IJ3eiGUdbPe6.jpg"
   },
   {
     "slug": "district-9",
@@ -465,7 +545,12 @@
       "Photorealistic daytime alien integration on a $30M budget still shames modern tentpoles."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 17654,
+    "overview": "Thirty years ago, aliens arrive on Earth. Not to conquer or give aid, but to find refuge from their dying planet. Separated from humans in a South African area called District 9, the aliens are managed by Multi-National United, which is unconcerned with the aliens' welfare but will do anything to master their advanced technology. When a company field agent contracts a mysterious virus that begins to alter his DNA, there is only one place he can hide: District 9.",
+    "tmdb_rating": 7.5,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/jhM3wgWUrrOkz9r4xwV5cV5RhI4.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/tuGlQkqLxnodDSk6mp5c2wvxUEd.jpg"
   },
   {
     "slug": "looper",
@@ -484,7 +569,12 @@
       "The Kansas farmhouse shifts a slick hitman premise into a moral crossroads about breaking cycles."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 59967,
+    "overview": "In the year 2044, time travel has not yet been invented but in 30 years it will have been. When the mob wants to get rid of someone, they will send their target into the past where a looper, a hired gun, like Joe is waiting to mop up. Joe is getting rich and life is good until the day the mob decides to close the loop, sending back Joe's future self for assassination.",
+    "tmdb_rating": 6.9,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/4GPCnwvTbsDleH5QIOyDLMsK8a2.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/sNjL6SqErDBE8OUZlrDLkexfsCj.jpg"
   },
   {
     "slug": "mr-nobody",
@@ -503,7 +593,12 @@
       "Treats every unlived timeline as equally real inside consciousness before a decision is made."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 31011,
+    "overview": "Nemo Nobody leads an ordinary existence with his wife and 3 children; one day, he wakes up as a mortal centenarian in the year 2092.",
+    "tmdb_rating": 7.8,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/y9zcjxEilWr44c4vJbEaLTgE0Uw.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/qNkIONc4Rgmzo23ph7qWp9QfVnW.jpg"
   },
   {
     "slug": "solaris-2002",
@@ -522,6 +617,11 @@
       "Asks whether choosing an illusion you know is synthetic still counts as love."
     ],
     "enabled": true,
-    "status": "pending"
+    "status": "pending",
+    "tmdb_id": 2103,
+    "overview": "A troubled psychologist is sent to investigate the crew of an isolated research station orbiting a bizarre planet.",
+    "tmdb_rating": 6.0,
+    "backdrop_url": "https://image.tmdb.org/t/p/w1280/avjG5EPgWXyLvsUId6hEn0iqT4A.jpg",
+    "poster_url": "https://image.tmdb.org/t/p/w500/drdrB1hEZmzFlK1xtW5HMxK3LUJ.jpg"
   }
 ]
