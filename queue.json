@@ -190,12 +190,17 @@
       "Its bear sequence shows how mimicked human trauma is scarier than physical spectacle."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 300668,
     "overview": "A biologist signs up for a dangerous, secret expedition into a mysterious zone where the laws of nature don't apply.",
     "tmdb_rating": 6.5,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/9trZvBr44UGedUOiGo3jgSUw13e.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/4YRplSk6BhH6PRuE9gfyw9byUJ6.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/4YRplSk6BhH6PRuE9gfyw9byUJ6.jpg",
+    "video_id": "ICOkTyC2A6k",
+    "watch_url": "https://www.youtube.com/watch?v=ICOkTyC2A6k",
+    "studio_url": "https://studio.youtube.com/video/ICOkTyC2A6k/edit",
+    "last_error": null,
+    "updated_at": "2026-12-10T05:08:41.033279+00:00"
   },
   {
     "slug": "dark-city",
