@@ -1,0 +1,126 @@
+{
+  "slug": "annihilation",
+  "movie_title": "Annihilation",
+  "year": 2018,
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "title_options": [
+    "Why Annihilation Hits Harder Today Than in 2018",
+    "What Big-Budget Sci-Fi Gets Wrong — And Annihilation Nailed",
+    "How Annihilation Quietly Redefined Cosmic Biology Thriller"
+  ],
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Every decade produces a handful of cerebral sci-fi films that audiences sleep on at release. Annihilation, released in 2018, is one of the sharpest examples in modern genre cinema.",
+      "visual_type": "title_card",
+      "on_screen_text": "ANNIHILATION (2018) // OVERLOOKED COSMIC BIOLOGY THRILLER",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Here is why Annihilation deserves a spot at the top of your watchlist, without spoiling its biggest turns.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Annihilation treats alien contact as cellular refraction rather than warfare, turning trauma and self-des",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "Keeping things strictly spoiler-free: A biologist signs up for a dangerous, secret expedition into a mysterious zone where the laws of nature don't apply. What makes the setup immediately gripping is how grounded the characters feel before the speculative premise tightens around them.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "PREMISE (NO SPOILERS): Annihilation (2018) — Cosmic Biology Thriller",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_04",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "So why did Annihilation fly under the radar when it arrived in 2018? Dumped onto international streaming shortly before release after studio disputes over its ambiguous third act. Released through Paramount Pictures / Skydance, it never got the massive promotional push reserved for franchise sequels.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Dumped onto international streaming shortly before release after studio disputes over its ambiguous third act.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_05",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "At its core, Annihilation works because Annihilation treats alien contact as cellular refraction rather than warfare, turning trauma and self-destruction into literal architecture. Instead of drowning the audience in empty jargon, Alex Garland treats the sci-fi premise as a strict set of dramatic rules.",
+      "visual_type": "concept_card",
+      "on_screen_text": "Annihilation treats alien contact as cellular refraction rather than warfare, turning trauma and self-des",
+      "clip_duration_max": 4.4,
+      "concept_points": [
+        "The Shimmer functions like a biological prism that scrambles DNA and radio waves alike.",
+        "Sound design evolves from acoustic guitar warmth into alien metallic harmonics beneath the lighthouse.",
+        "Every expedition member mirrors a distinct coping mechanism for grief and identity erosion.",
+        "Its bear sequence shows how mimicked human trauma is scarier than physical spectacle."
+      ]
+    },
+    {
+      "id": "seg_06",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Look closely at how those ideas stack together: The Shimmer functions like a biological prism that scrambles DNA and radio waves alike. And just as importantly, Sound design evolves from acoustic guitar warmth into alien metallic harmonics beneath the lighthouse.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "The Shimmer functions like a biological prism that scrambles DNA and radio waves alike.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_07",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "What elevates Annihilation beyond a clever Wikipedia summary is pure filmmaking craft. Every expedition member mirrors a distinct coping mechanism for grief and identity erosion. Every scene uses restraint, pacing, and atmosphere to earn real suspense.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Every expedition member mirrors a distinct coping mechanism for grief and identity erosion.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_08",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Even on a modest scale, Alex Garland builds dread through framing, sound texture, and choices that force the viewer to pay attention to small details. Its bear sequence shows how mimicked human trauma is scarier than physical spectacle.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Directed by Alex Garland // Paramount Pictures / Skydance",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_09",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "On the Subtext Orbit Scorecard, Annihilation scores high for concept, mind-bend payoff, tension, and rewatch value. If you want smart cosmic biology thriller cinema that respects your intelligence, this one is an easy Hidden Gem.",
+      "visual_type": "scorecard",
+      "on_screen_text": "FINAL VERDICT: HIDDEN GEM — ANNIHILATION (2018)",
+      "clip_duration_max": 4.5,
+      "concept_points": []
+    }
+  ],
+  "scorecard": {
+    "scores": {
+      "Concept & Worldbuilding": 8.1,
+      "Mind-Bend Factor": 8.0,
+      "Pacing & Tension": 7.7,
+      "Rewatch Value": 8.2
+    },
+    "average": 8.0,
+    "verdict": "Hidden Gem",
+    "verdict_summary": "Annihilation treats alien contact as cellular refraction rather than warfare, turning trauma and self-destruction into literal architecture."
+  },
+  "stats": {
+    "segment_count": 9,
+    "word_count": 328,
+    "estimated_runtime_min": 2.26,
+    "original_visual_ratio": 0.778
+  },
+  "generated_at": "2026-12-10T05:07:19.658419+00:00"
+}
