@@ -84,6 +84,18 @@
         "privacy_status": "public",
         "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
       }
+    ],
+    "2026-12-11": [
+      {
+        "network": "youtube",
+        "slug": "dark-city",
+        "status": "published",
+        "timestamp": "2026-12-11T07:13:12.892849+00:00",
+        "video_id": "DDfuxy8dIUo",
+        "watch_url": "https://www.youtube.com/watch?v=DDfuxy8dIUo",
+        "privacy_status": "public",
+        "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
+      }
     ]
   }
 }

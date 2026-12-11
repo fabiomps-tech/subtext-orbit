@@ -219,12 +219,17 @@
       "Shell Beach works as an implanted nostalgia anchor that crumbles under scrutiny."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 2666,
     "overview": "A man struggles with memories of his past, including a wife he cannot remember, in a nightmarish world with no sun and run by beings with telekinetic powers who seek the souls of humans.",
     "tmdb_rating": 7.3,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/sWi4SSeVPii4NU365Df9vzX1yOX.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/tNPEGju4DpTdbhBphNmZoEi9Bd3.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/tNPEGju4DpTdbhBphNmZoEi9Bd3.jpg",
+    "video_id": "DDfuxy8dIUo",
+    "watch_url": "https://www.youtube.com/watch?v=DDfuxy8dIUo",
+    "studio_url": "https://studio.youtube.com/video/DDfuxy8dIUo/edit",
+    "last_error": null,
+    "updated_at": "2026-12-11T07:13:12.893136+00:00"
   },
   {
     "slug": "gattaca",
