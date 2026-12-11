@@ -1,0 +1,126 @@
+{
+  "slug": "dark-city",
+  "movie_title": "Dark City",
+  "year": 1998,
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "title_options": [
+    "Why Dark City Hits Harder Today Than in 1998",
+    "What Big-Budget Sci-Fi Gets Wrong — And Dark City Nailed",
+    "How Dark City Quietly Redefined Neo-Noir Simulation Thriller"
+  ],
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Every decade produces a handful of cerebral sci-fi films that audiences sleep on at release. Dark City, released in 1998, is one of the sharpest examples in modern genre cinema.",
+      "visual_type": "title_card",
+      "on_screen_text": "DARK CITY (1998) // OVERLOOKED NEO-NOIR SIMULATION THRILLER",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Here is why Dark City deserves a spot at the top of your watchlist, without spoiling its biggest turns.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Dark City uses German Expressionist sets and midnight memory swaps to ask whether identity survives when",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "Keeping things strictly spoiler-free: A man struggles with memories of his past, including a wife he cannot remember, in a nightmarish world with no sun and run by beings with telekinetic powers who seek the souls of humans. What makes the setup immediately gripping is how grounded the characters feel before the speculative premise tightens around them.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "PREMISE (NO SPOILERS): Dark City (1998) — Neo-Noir Simulation Thriller",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_04",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "So why did Dark City fly under the radar when it arrived in 1998? Buried at the box office a year before The Matrix popularized nearly identical simulation imagery and existential paranoia. Released through New Line Cinema, it never got the massive promotional push reserved for franchise sequels.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Buried at the box office a year before The Matrix popularized nearly identical simulation imagery and existent",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_05",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "At its core, Dark City works because Dark City uses German Expressionist sets and midnight memory swaps to ask whether identity survives when history is fabricated nightly. Instead of drowning the audience in empty jargon, Alex Proyas treats the sci-fi premise as a strict set of dramatic rules.",
+      "visual_type": "concept_card",
+      "on_screen_text": "Dark City uses German Expressionist sets and midnight memory swaps to ask whether identity survives when",
+      "clip_duration_max": 4.4,
+      "concept_points": [
+        "Zero daylight scenes reinforce a closed artificial biosphere engineered without a real horizon.",
+        "The midnight tuning sequence visualizes totalitarian social engineering as physical architecture.",
+        "The Director's Cut removes an opening narration that originally spoiled the central mystery.",
+        "Shell Beach works as an implanted nostalgia anchor that crumbles under scrutiny."
+      ]
+    },
+    {
+      "id": "seg_06",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Look closely at how those ideas stack together: Zero daylight scenes reinforce a closed artificial biosphere engineered without a real horizon. And just as importantly, The midnight tuning sequence visualizes totalitarian social engineering as physical architecture.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Zero daylight scenes reinforce a closed artificial biosphere engineered without a real horizon.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_07",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "What elevates Dark City beyond a clever Wikipedia summary is pure filmmaking craft. The Director's Cut removes an opening narration that originally spoiled the central mystery. Every scene uses restraint, pacing, and atmosphere to earn real suspense.",
+      "visual_type": "quote_card",
+      "on_screen_text": "The Director's Cut removes an opening narration that originally spoiled the central mystery.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_08",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Even on a modest scale, Alex Proyas builds dread through framing, sound texture, and choices that force the viewer to pay attention to small details. Shell Beach works as an implanted nostalgia anchor that crumbles under scrutiny.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Directed by Alex Proyas // New Line Cinema",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_09",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "On the Subtext Orbit Scorecard, Dark City scores high for concept, mind-bend payoff, tension, and rewatch value. If you want smart neo-noir simulation thriller cinema that respects your intelligence, this one is an easy Hidden Gem.",
+      "visual_type": "scorecard",
+      "on_screen_text": "FINAL VERDICT: HIDDEN GEM — DARK CITY (1998)",
+      "clip_duration_max": 4.5,
+      "concept_points": []
+    }
+  ],
+  "scorecard": {
+    "scores": {
+      "Concept & Worldbuilding": 8.9,
+      "Mind-Bend Factor": 8.8,
+      "Pacing & Tension": 8.5,
+      "Rewatch Value": 9.0
+    },
+    "average": 8.8,
+    "verdict": "Hidden Gem",
+    "verdict_summary": "Dark City uses German Expressionist sets and midnight memory swaps to ask whether identity survives when history is fabricated nightly."
+  },
+  "stats": {
+    "segment_count": 9,
+    "word_count": 348,
+    "estimated_runtime_min": 2.4,
+    "original_visual_ratio": 0.778
+  },
+  "generated_at": "2026-12-11T07:11:53.994414+00:00"
+}
