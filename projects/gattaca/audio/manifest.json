@@ -1,0 +1,88 @@
+{
+  "slug": "gattaca",
+  "engine": "edge-tts",
+  "total_duration_sec": 149.664,
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/gattaca/audio/seg_01.mp3",
+      "duration_sec": 12.072,
+      "start_sec": 0.0,
+      "end_sec": 12.072
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/gattaca/audio/seg_02.mp3",
+      "duration_sec": 6.888,
+      "start_sec": 12.072,
+      "end_sec": 18.96
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/gattaca/audio/seg_03.mp3",
+      "duration_sec": 25.488,
+      "start_sec": 18.96,
+      "end_sec": 44.448
+    },
+    {
+      "id": "seg_04",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/gattaca/audio/seg_04.mp3",
+      "duration_sec": 20.208,
+      "start_sec": 44.448,
+      "end_sec": 64.656
+    },
+    {
+      "id": "seg_05",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/gattaca/audio/seg_05.mp3",
+      "duration_sec": 19.248,
+      "start_sec": 64.656,
+      "end_sec": 83.904
+    },
+    {
+      "id": "seg_06",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/gattaca/audio/seg_06.mp3",
+      "duration_sec": 16.728,
+      "start_sec": 83.904,
+      "end_sec": 100.632
+    },
+    {
+      "id": "seg_07",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/gattaca/audio/seg_07.mp3",
+      "duration_sec": 17.136,
+      "start_sec": 100.632,
+      "end_sec": 117.768
+    },
+    {
+      "id": "seg_08",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/gattaca/audio/seg_08.mp3",
+      "duration_sec": 15.84,
+      "start_sec": 117.768,
+      "end_sec": 133.608
+    },
+    {
+      "id": "seg_09",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/gattaca/audio/seg_09.mp3",
+      "duration_sec": 16.056,
+      "start_sec": 133.608,
+      "end_sec": 149.664
+    }
+  ]
+}

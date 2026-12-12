@@ -1,0 +1,126 @@
+{
+  "slug": "gattaca",
+  "movie_title": "Gattaca",
+  "year": 1997,
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "title_options": [
+    "Gattaca (1997): The Smartest Biopunk Dystopia You Missed",
+    "Why Gattaca Hits Harder Today Than in 1997",
+    "Why Gattaca (1997) Outsmarts Modern Sci-Fi"
+  ],
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Some sci-fi stories rely on noisy exposition. Gattaca trusts its audience enough to let paranoia, subtext, and strict speculative rules do the heavy lifting.",
+      "visual_type": "title_card",
+      "on_screen_text": "GATTACA (1997) // OVERLOOKED BIOPUNK DYSTOPIA",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Here is why Gattaca deserves a spot at the top of your watchlist, without spoiling its biggest turns.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Gattaca imagines genetic determinism not through militarized oppression, but through polite corporate bio",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "Keeping things strictly spoiler-free: Vincent is an all-too-human man who dares to defy a system obsessed with genetic perfection. He is an \"In-Valid\" who assumes the identity of a member of the genetic elite to pursue his goal of traveling into space with the Gattaca Aerospace Corporation. What makes the setup immediately gripping is how grounded the characters feel before the speculative premise tightens around them.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "PREMISE (NO SPOILERS): Gattaca (1997) — Biopunk Dystopia",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_04",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "So why did Gattaca fly under the radar when it arrived in 1997? Underperformed in theaters because audiences expected action sci-fi instead of a quiet retro-futuristic thriller. Released through Columbia Pictures, it never got the massive promotional push reserved for franchise sequels.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Underperformed in theaters because audiences expected action sci-fi instead of a quiet retro-futuristic thrill",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_05",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "At its core, Gattaca works because Gattaca imagines genetic determinism not through militarized oppression, but through polite corporate biometrics that turn human grit into fraud. Instead of drowning the audience in empty jargon, Andrew Niccol treats the sci-fi premise as a strict set of dramatic rules.",
+      "visual_type": "concept_card",
+      "on_screen_text": "Gattaca imagines genetic determinism not through militarized oppression, but through polite corporate bio",
+      "clip_duration_max": 4.4,
+      "concept_points": [
+        "Mid-century suits and Frank Lloyd Wright architecture make the future feel timeless and cold.",
+        "Daily skin scrubbing and urine pouches ground abstract eugenics in tactile physical labor.",
+        "Vincent and Jerome swap privilege for purpose in a tragic closed pact.",
+        "The final swim remains one of sci-fi's purest rejections of statistical fatalism."
+      ]
+    },
+    {
+      "id": "seg_06",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Look closely at how those ideas stack together: Mid-century suits and Frank Lloyd Wright architecture make the future feel timeless and cold. And just as importantly, Daily skin scrubbing and urine pouches ground abstract eugenics in tactile physical labor.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Mid-century suits and Frank Lloyd Wright architecture make the future feel timeless and cold.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_07",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "What elevates Gattaca beyond a clever Wikipedia summary is pure filmmaking craft. Vincent and Jerome swap privilege for purpose in a tragic closed pact. Every scene uses restraint, pacing, and atmosphere to earn real suspense.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Vincent and Jerome swap privilege for purpose in a tragic closed pact.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_08",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Even on a modest scale, Andrew Niccol builds dread through framing, sound texture, and choices that force the viewer to pay attention to small details. The final swim remains one of sci-fi's purest rejections of statistical fatalism.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Directed by Andrew Niccol // Columbia Pictures",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_09",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "On the Subtext Orbit Scorecard, Gattaca scores high for concept, mind-bend payoff, tension, and rewatch value. If you want smart biopunk dystopia cinema that respects your intelligence, this one is an easy Hidden Gem.",
+      "visual_type": "scorecard",
+      "on_screen_text": "FINAL VERDICT: HIDDEN GEM — GATTACA (1997)",
+      "clip_duration_max": 4.5,
+      "concept_points": []
+    }
+  ],
+  "scorecard": {
+    "scores": {
+      "Concept & Worldbuilding": 9.2,
+      "Mind-Bend Factor": 9.1,
+      "Pacing & Tension": 8.8,
+      "Rewatch Value": 9.3
+    },
+    "average": 9.1,
+    "verdict": "Hidden Gem",
+    "verdict_summary": "Gattaca imagines genetic determinism not through militarized oppression, but through polite corporate biometrics that turn human grit into f"
+  },
+  "stats": {
+    "segment_count": 9,
+    "word_count": 341,
+    "estimated_runtime_min": 2.35,
+    "original_visual_ratio": 0.778
+  },
+  "generated_at": "2026-12-12T07:08:26.467939+00:00"
+}
