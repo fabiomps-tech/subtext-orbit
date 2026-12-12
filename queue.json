@@ -248,12 +248,17 @@
       "The final swim remains one of sci-fi's purest rejections of statistical fatalism."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 782,
     "overview": "Vincent is an all-too-human man who dares to defy a system obsessed with genetic perfection. He is an \"In-Valid\" who assumes the identity of a member of the genetic elite to pursue his goal of traveling into space with the Gattaca Aerospace Corporation.",
     "tmdb_rating": 7.6,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/hPsCR1ny6GnctJkWqeJwihTDD7T.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/eSKr5Fl1MEC7zpAXaLWBWSBjgJq.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/eSKr5Fl1MEC7zpAXaLWBWSBjgJq.jpg",
+    "video_id": "BK-rKvjfLVg",
+    "watch_url": "https://www.youtube.com/watch?v=BK-rKvjfLVg",
+    "studio_url": "https://studio.youtube.com/video/BK-rKvjfLVg/edit",
+    "last_error": null,
+    "updated_at": "2026-12-12T07:09:21.844054+00:00"
   },
   {
     "slug": "triangle",
