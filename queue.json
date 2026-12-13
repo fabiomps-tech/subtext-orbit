@@ -277,12 +277,17 @@
       "Removing the time-reset power in the final act restores genuine vulnerability at the climax."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 137113,
     "overview": "Major Bill Cage is an officer who has never seen a day of combat when he is unceremoniously demoted and dropped into combat. Cage is killed within minutes, managing to take an alpha alien down with him. He awakens back at the beginning of the same day and is forced to fight and die again... and again - as physical contact with the alien has thrown him into a time loop.",
     "tmdb_rating": 7.6,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/4V1yIoAKPMRQwGBaSses8Bp2nsi.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/nBM9MMa2WCwvMG4IJ3eiGUdbPe6.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/nBM9MMa2WCwvMG4IJ3eiGUdbPe6.jpg",
+    "video_id": "Mh7G_ZD5Bg0",
+    "watch_url": "https://www.youtube.com/watch?v=Mh7G_ZD5Bg0",
+    "studio_url": "https://studio.youtube.com/video/Mh7G_ZD5Bg0/edit",
+    "last_error": null,
+    "updated_at": "2026-12-13T05:41:38.116050+00:00"
   },
   {
     "slug": "the-invisible-man-2020",

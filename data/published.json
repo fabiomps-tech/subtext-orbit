@@ -116,6 +116,19 @@
       "verdict": "Hidden Gem",
       "published_date_brt": "2026-12-12",
       "published_at": "2026-12-12T07:09:21.843421+00:00"
+    },
+    {
+      "slug": "edge-of-tomorrow",
+      "movie_title": "Edge of Tomorrow",
+      "year": 2014,
+      "video_id": "Mh7G_ZD5Bg0",
+      "watch_url": "https://www.youtube.com/watch?v=Mh7G_ZD5Bg0",
+      "privacy_status": "public",
+      "title_used": "Edge of Tomorrow (2014): The Smartest Tactical Time-Loop Sci-Fi You Missed",
+      "scorecard_average": 9.1,
+      "verdict": "Hidden Gem",
+      "published_date_brt": "2026-12-13",
+      "published_at": "2026-12-13T05:41:38.115103+00:00"
     }
   ]
 }
