@@ -1,0 +1,126 @@
+{
+  "slug": "edge-of-tomorrow",
+  "movie_title": "Edge of Tomorrow",
+  "year": 2014,
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "title_options": [
+    "Edge of Tomorrow (2014): The Smartest Tactical Time-Loop Sci-Fi You Missed",
+    "Why Edge of Tomorrow Hits Harder Today Than in 2014",
+    "Why Edge of Tomorrow (2014) Outsmarts Modern Sci-Fi"
+  ],
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Some sci-fi stories rely on noisy exposition. Edge of Tomorrow trusts its audience enough to let paranoia, subtext, and strict speculative rules do the heavy lifting.",
+      "visual_type": "title_card",
+      "on_screen_text": "EDGE OF TOMORROW (2014) // OVERLOOKED TACTICAL TIME-LOOP SCI-FI",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Here is why Edge of Tomorrow deserves a spot at the top of your watchlist, without spoiling its biggest turns.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Edge of Tomorrow engineers video-game iteration mechanics into sharp character arc propulsion without los",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "Keeping things strictly spoiler-free: Major Bill Cage is an officer who has never seen a day of combat when he is unceremoniously demoted and dropped into combat. Cage is killed within minutes, managing to take an alpha alien down with him. He awakens back at the beginning of the same day and is forced to fight and die again... and again - as physical contact with the alien has thrown him into a time loop. What makes the setup immediately gripping is how grounded the characters feel before the speculative premise tightens around them.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "PREMISE (NO SPOILERS): Edge of Tomorrow (2014) — Tactical Time-Loop Sci-Fi",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_04",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "So why did Edge of Tomorrow fly under the radar when it arrived in 2014? Confusing studio rebranding as Live. Die. Repeat. dulled theatrical momentum before word-of-mouth made it a modern favorite. Released through Warner Bros. Pictures, it never got the massive promotional push reserved for franchise sequels.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Confusing studio rebranding as Live. Die. Repeat. dulled theatrical momentum before word-of-mouth made it a mo",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_05",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "At its core, Edge of Tomorrow works because Edge of Tomorrow engineers video-game iteration mechanics into sharp character arc propulsion without losing mechanical stakes. Instead of drowning the audience in empty jargon, Doug Liman treats the sci-fi premise as a strict set of dramatic rules.",
+      "visual_type": "concept_card",
+      "on_screen_text": "Edge of Tomorrow engineers video-game iteration mechanics into sharp character arc propulsion without los",
+      "clip_duration_max": 4.4,
+      "concept_points": [
+        "Opening news montage frames humanity's invasion crisis with dry military-bureaucratic humor.",
+        "Cutting away before redundant deaths keeps repeated beach landings snappy and informative.",
+        "Turns Tom Cruise's cowardice into cold tactical muscle memory through painful trial and error.",
+        "Removing the time-reset power in the final act restores genuine vulnerability at the climax."
+      ]
+    },
+    {
+      "id": "seg_06",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Look closely at how those ideas stack together: Opening news montage frames humanity's invasion crisis with dry military-bureaucratic humor. And just as importantly, Cutting away before redundant deaths keeps repeated beach landings snappy and informative.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Opening news montage frames humanity's invasion crisis with dry military-bureaucratic humor.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_07",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "What elevates Edge of Tomorrow beyond a clever Wikipedia summary is pure filmmaking craft. Turns Tom Cruise's cowardice into cold tactical muscle memory through painful trial and error. Every scene uses restraint, pacing, and atmosphere to earn real suspense.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Turns Tom Cruise's cowardice into cold tactical muscle memory through painful trial and error.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_08",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Even on a modest scale, Doug Liman builds dread through framing, sound texture, and choices that force the viewer to pay attention to small details. Removing the time-reset power in the final act restores genuine vulnerability at the climax.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Directed by Doug Liman // Warner Bros. Pictures",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_09",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "On the Subtext Orbit Scorecard, Edge of Tomorrow scores high for concept, mind-bend payoff, tension, and rewatch value. If you want smart tactical time-loop sci-fi cinema that respects your intelligence, this one is an easy Hidden Gem.",
+      "visual_type": "scorecard",
+      "on_screen_text": "FINAL VERDICT: HIDDEN GEM — EDGE OF TOMORROW (2014)",
+      "clip_duration_max": 4.5,
+      "concept_points": []
+    }
+  ],
+  "scorecard": {
+    "scores": {
+      "Concept & Worldbuilding": 9.2,
+      "Mind-Bend Factor": 9.1,
+      "Pacing & Tension": 8.8,
+      "Rewatch Value": 9.3
+    },
+    "average": 9.1,
+    "verdict": "Hidden Gem",
+    "verdict_summary": "Edge of Tomorrow engineers video-game iteration mechanics into sharp character arc propulsion without losing mechanical stakes."
+  },
+  "stats": {
+    "segment_count": 9,
+    "word_count": 383,
+    "estimated_runtime_min": 2.64,
+    "original_visual_ratio": 0.778
+  },
+  "generated_at": "2026-12-13T05:40:23.112718+00:00"
+}
