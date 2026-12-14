@@ -306,12 +306,17 @@
       "Same director as Upgrade, with the same tight budget and precise camera movement."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 570670,
     "overview": "When Cecilia's abusive ex takes his own life and leaves her his fortune, she suspects his death was a hoax. As a series of coincidences turn lethal, Cecilia works to prove that she is being hunted by someone nobody can see.",
     "tmdb_rating": 7.1,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/tweDJNQzBGgsWVF5MC8JhSAk07p.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/5EufsDwXdY2CVttYOk2WtYhgKpa.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/5EufsDwXdY2CVttYOk2WtYhgKpa.jpg",
+    "video_id": "dSWTdLgnWv4",
+    "watch_url": "https://www.youtube.com/watch?v=dSWTdLgnWv4",
+    "studio_url": "https://studio.youtube.com/video/dSWTdLgnWv4/edit",
+    "last_error": null,
+    "updated_at": "2026-12-14T05:11:05.078151+00:00"
   },
   {
     "slug": "district-9",

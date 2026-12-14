@@ -120,6 +120,18 @@
         "privacy_status": "public",
         "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
       }
+    ],
+    "2026-12-14": [
+      {
+        "network": "youtube",
+        "slug": "the-invisible-man-2020",
+        "status": "published",
+        "timestamp": "2026-12-14T05:11:05.077699+00:00",
+        "video_id": "dSWTdLgnWv4",
+        "watch_url": "https://www.youtube.com/watch?v=dSWTdLgnWv4",
+        "privacy_status": "public",
+        "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
+      }
     ]
   }
 }
