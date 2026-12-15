@@ -1,0 +1,88 @@
+{
+  "slug": "district-9",
+  "engine": "edge-tts",
+  "total_duration_sec": 170.328,
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/district-9/audio/seg_01.mp3",
+      "duration_sec": 13.08,
+      "start_sec": 0.0,
+      "end_sec": 13.08
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/district-9/audio/seg_02.mp3",
+      "duration_sec": 7.176,
+      "start_sec": 13.08,
+      "end_sec": 20.256
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/district-9/audio/seg_03.mp3",
+      "duration_sec": 40.752,
+      "start_sec": 20.256,
+      "end_sec": 61.008
+    },
+    {
+      "id": "seg_04",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/district-9/audio/seg_04.mp3",
+      "duration_sec": 19.608,
+      "start_sec": 61.008,
+      "end_sec": 80.616
+    },
+    {
+      "id": "seg_05",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/district-9/audio/seg_05.mp3",
+      "duration_sec": 19.608,
+      "start_sec": 80.616,
+      "end_sec": 100.224
+    },
+    {
+      "id": "seg_06",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/district-9/audio/seg_06.mp3",
+      "duration_sec": 16.944,
+      "start_sec": 100.224,
+      "end_sec": 117.168
+    },
+    {
+      "id": "seg_07",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/district-9/audio/seg_07.mp3",
+      "duration_sec": 18.696,
+      "start_sec": 117.168,
+      "end_sec": 135.864
+    },
+    {
+      "id": "seg_08",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/district-9/audio/seg_08.mp3",
+      "duration_sec": 17.472,
+      "start_sec": 135.864,
+      "end_sec": 153.336
+    },
+    {
+      "id": "seg_09",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/district-9/audio/seg_09.mp3",
+      "duration_sec": 16.992,
+      "start_sec": 153.336,
+      "end_sec": 170.328
+    }
+  ]
+}
