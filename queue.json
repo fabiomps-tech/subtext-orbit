@@ -364,12 +364,17 @@
       "The ending flips audience expectations about who is safe."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 395992,
     "overview": "The six-member crew of the International Space Station is tasked with studying a sample from Mars that may be the first proof of extra-terrestrial life, which proves more intelligent than ever expected.",
     "tmdb_rating": 6.5,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/nNh7vHHISVAaziJEqAq0P9iL52w.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/wztfli5NgYDgurVgShNflvnyA3Z.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/wztfli5NgYDgurVgShNflvnyA3Z.jpg",
+    "video_id": "LboaJv6tYPo",
+    "watch_url": "https://www.youtube.com/watch?v=LboaJv6tYPo",
+    "studio_url": "https://studio.youtube.com/video/LboaJv6tYPo/edit",
+    "last_error": null,
+    "updated_at": "2026-12-16T07:03:55.467265+00:00"
   },
   {
     "slug": "looper",
