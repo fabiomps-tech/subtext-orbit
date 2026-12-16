@@ -1,0 +1,126 @@
+{
+  "slug": "life-2017",
+  "movie_title": "Life",
+  "year": 2017,
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "title_options": [
+    "How Life Quietly Redefined Alien Organism Containment Thriller",
+    "Inside the Mind-Bending Puzzle of Life (2017)",
+    "What Big-Budget Sci-Fi Gets Wrong — And Life Nailed"
+  ],
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "You do not need a two-hundred-million-dollar spectacle to bend an audience's perception of reality. In 2017, director Daniel Espinosa proved that with Life — a lean alien organism containment thriller standout that demands a second look.",
+      "visual_type": "title_card",
+      "on_screen_text": "LIFE (2017) // OVERLOOKED ALIEN ORGANISM CONTAINMENT THRILLER",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Here is why Life deserves a spot at the top of your watchlist, without spoiling its biggest turns.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Life works as a lesson in containment failure: each safety rule the crew follows becomes the next way the",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "Keeping things strictly spoiler-free: The six-member crew of the International Space Station is tasked with studying a sample from Mars that may be the first proof of extra-terrestrial life, which proves more intelligent than ever expected. What makes the setup immediately gripping is how grounded the characters feel before the speculative premise tightens around them.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "PREMISE (NO SPOILERS): Life (2017) — Alien Organism Containment Thriller",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_04",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "So why did Life fly under the radar when it arrived in 2017? Dismissed on release as an Alien copy, despite a sharper focus on how a tiny Martian cell outgrows every protocol on the ISS. Released through Columbia Pictures, it never got the massive promotional push reserved for franchise sequels.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Dismissed on release as an Alien copy, despite a sharper focus on how a tiny Martian cell outgrows every proto",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_05",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "At its core, Life works because Life works as a lesson in containment failure: each safety rule the crew follows becomes the next way the organism escapes. Instead of drowning the audience in empty jargon, Daniel Espinosa treats the sci-fi premise as a strict set of dramatic rules.",
+      "visual_type": "concept_card",
+      "on_screen_text": "Life works as a lesson in containment failure: each safety rule the crew follows becomes the next way the",
+      "clip_duration_max": 4.4,
+      "concept_points": [
+        "The opening uses a long unbroken shot to map the space station before anything goes wrong.",
+        "The organism starts as a single cell, so its growth is shown stage by stage.",
+        "Zero-gravity staging makes every escape route a physics problem.",
+        "The ending flips audience expectations about who is safe."
+      ]
+    },
+    {
+      "id": "seg_06",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Look closely at how those ideas stack together: The opening uses a long unbroken shot to map the space station before anything goes wrong. And just as importantly, The organism starts as a single cell, so its growth is shown stage by stage.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "The opening uses a long unbroken shot to map the space station before anything goes wrong.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_07",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "What elevates Life beyond a clever Wikipedia summary is pure filmmaking craft. Zero-gravity staging makes every escape route a physics problem. Every scene uses restraint, pacing, and atmosphere to earn real suspense.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Zero-gravity staging makes every escape route a physics problem.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_08",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Even on a modest scale, Daniel Espinosa builds dread through framing, sound texture, and choices that force the viewer to pay attention to small details. The ending flips audience expectations about who is safe.",
+      "visual_type": "trailer_clip",
+      "on_screen_text": "Directed by Daniel Espinosa // Columbia Pictures",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_09",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "On the Subtext Orbit Scorecard, Life scores high for concept, mind-bend payoff, tension, and rewatch value. If you want smart alien organism containment thriller cinema that respects your intelligence, this one is an easy Hidden Gem.",
+      "visual_type": "scorecard",
+      "on_screen_text": "FINAL VERDICT: HIDDEN GEM — LIFE (2017)",
+      "clip_duration_max": 4.5,
+      "concept_points": []
+    }
+  ],
+  "scorecard": {
+    "scores": {
+      "Concept & Worldbuilding": 8.1,
+      "Mind-Bend Factor": 8.0,
+      "Pacing & Tension": 7.7,
+      "Rewatch Value": 8.2
+    },
+    "average": 8.0,
+    "verdict": "Hidden Gem",
+    "verdict_summary": "Life works as a lesson in containment failure: each safety rule the crew follows becomes the next way the organism escapes."
+  },
+  "stats": {
+    "segment_count": 9,
+    "word_count": 353,
+    "estimated_runtime_min": 2.43,
+    "original_visual_ratio": 0.778
+  },
+  "generated_at": "2026-12-16T07:02:44.838199+00:00"
+}
