@@ -393,12 +393,17 @@
       "The Kansas farmhouse shifts a slick hitman premise into a moral crossroads about breaking cycles."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 59967,
     "overview": "In the year 2044, time travel has not yet been invented but in 30 years it will have been. When the mob wants to get rid of someone, they will send their target into the past where a looper, a hired gun, like Joe is waiting to mop up. Joe is getting rich and life is good until the day the mob decides to close the loop, sending back Joe's future self for assassination.",
     "tmdb_rating": 6.9,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/4GPCnwvTbsDleH5QIOyDLMsK8a2.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/sNjL6SqErDBE8OUZlrDLkexfsCj.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/sNjL6SqErDBE8OUZlrDLkexfsCj.jpg",
+    "video_id": "GG6_auM1YL0",
+    "watch_url": "https://www.youtube.com/watch?v=GG6_auM1YL0",
+    "studio_url": "https://studio.youtube.com/video/GG6_auM1YL0/edit",
+    "last_error": null,
+    "updated_at": "2026-12-17T14:02:31.942757+00:00"
   },
   {
     "slug": "the-platform",

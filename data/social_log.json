@@ -156,6 +156,18 @@
         "privacy_status": "public",
         "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
       }
+    ],
+    "2026-12-17": [
+      {
+        "network": "youtube",
+        "slug": "looper",
+        "status": "published",
+        "timestamp": "2026-12-17T14:02:31.942409+00:00",
+        "video_id": "GG6_auM1YL0",
+        "watch_url": "https://www.youtube.com/watch?v=GG6_auM1YL0",
+        "privacy_status": "public",
+        "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
+      }
     ]
   }
 }
