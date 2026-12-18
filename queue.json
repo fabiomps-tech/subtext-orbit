@@ -422,12 +422,17 @@
       "Its premise is easy to explain in one sentence, which made it spread by word of mouth."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 619264,
     "overview": "A slab of food descends down a vertical facility. The residents above eat heartily, leaving those below starving and desperate. A rebellion is imminent.",
     "tmdb_rating": 7.0,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/3tkDMNfM2YuIAJlvGO6rfIzAnfG.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/iXvQnzy6JCAx1PiQEKXuTY04ZHl.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/iXvQnzy6JCAx1PiQEKXuTY04ZHl.jpg",
+    "video_id": "DafNkk5Mcic",
+    "watch_url": "https://www.youtube.com/watch?v=DafNkk5Mcic",
+    "studio_url": "https://studio.youtube.com/video/DafNkk5Mcic/edit",
+    "last_error": null,
+    "updated_at": "2026-12-18T14:02:36.312497+00:00"
   },
   {
     "slug": "source-code",

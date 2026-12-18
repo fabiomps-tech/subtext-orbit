@@ -168,6 +168,18 @@
         "privacy_status": "public",
         "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
       }
+    ],
+    "2026-12-18": [
+      {
+        "network": "youtube",
+        "slug": "the-platform",
+        "status": "published",
+        "timestamp": "2026-12-18T14:02:36.312330+00:00",
+        "video_id": "DafNkk5Mcic",
+        "watch_url": "https://www.youtube.com/watch?v=DafNkk5Mcic",
+        "privacy_status": "public",
+        "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
+      }
     ]
   }
 }
