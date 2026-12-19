@@ -202,6 +202,13 @@
         "status": "failed_script_gen",
         "timestamp": "2026-12-19T18:35:30.564214+00:00",
         "reason": "Script generation failed (ALLOW_FALLBACK_PUBLISH=False): GEMINI_API_KEY is missing. Copy .env.example to .env and set GEMINI_API_KEY."
+      },
+      {
+        "network": "youtube",
+        "slug": "source-code",
+        "status": "failed_script_gen",
+        "timestamp": "2026-12-19T20:01:17.661309+00:00",
+        "reason": "Script generation failed (ALLOW_FALLBACK_PUBLISH=False): GEMINI_API_KEY is missing. Copy .env.example to .env and set GEMINI_API_KEY."
       }
     ]
   }
