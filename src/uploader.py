@@ -19,6 +19,7 @@ from .config import (
     YT_CLIENT_ID,
     YT_CLIENT_SECRET,
     YT_REFRESH_TOKEN,
+    YT_UPLOAD_CAPTIONS,
     get_project_dir,
 )
 from .state import log_publish_attempt, pause_network
@@ -166,6 +167,36 @@ def set_video_thumbnail(youtube: Any, video_id: str, thumbnail_path: Path | str)
         return False
 
 
+def upload_video_captions(
+    youtube: Any,
+    video_id: str,
+    srt_path: Path | str,
+    language: str = "en",
+) -> bool:
+    """Upload SRT captions to YouTube (non-fatal if OAuth token lacks youtube.force-ssl scope)."""
+    srt = Path(srt_path)
+    if not srt.exists():
+        return False
+    try:
+        youtube.captions().insert(
+            part="snippet",
+            body={
+                "snippet": {
+                    "videoId": video_id,
+                    "language": language,
+                    "name": "English",
+                    "isDraft": False,
+                }
+            },
+            media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream"),
+        ).execute()
+        print(f"[OK] Captions uploaded ({language}) for video {video_id}.")
+        return True
+    except Exception as exc:
+        print(f"[WARN] Could not upload captions for {video_id} (non-fatal): {exc}")
+        return False
+
+
 def upload_video(
     slug: str,
     title_index: int = 0,
@@ -245,6 +276,13 @@ def upload_video(
     resolved_thumb = Path(thumbnail_path) if thumbnail_path else (project_dir / "thumbnail.jpg")
     thumb_uploaded = set_video_thumbnail(youtube, video_id, resolved_thumb) if resolved_thumb.exists() else False
 
+    srt_path = project_dir / "subtitles.srt"
+    captions_uploaded = (
+        upload_video_captions(youtube, video_id, srt_path)
+        if (YT_UPLOAD_CAPTIONS and srt_path.exists())
+        else False
+    )
+
     print(f"\n=== {actual_privacy.upper()} UPLOAD COMPLETE ===")
     print(f"Video ID: {video_id}")
     print(f"Privacy Status: {actual_privacy}")
@@ -256,6 +294,7 @@ def upload_video(
         "video_id": video_id,
         "privacy_status": actual_privacy,
         "thumbnail_uploaded": thumb_uploaded,
+        "captions_uploaded": captions_uploaded,
         "title_used": chosen_title,
         "channel_id": channel_id,
         "channel_title": channel_title,

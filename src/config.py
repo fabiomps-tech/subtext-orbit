@@ -111,7 +111,7 @@ SCORECARD_VERDICTS = [
 
 # API & Voice configuration (strip all credentials safely)
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip() or "gemini-4-hydrogen"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
 ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY", "").strip()
 ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "onwK4e9ZLuTAKqWW03F9").strip() or "onwK4e9ZLuTAKqWW03F9"
 ELEVENLABS_MODEL_ID = os.getenv("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2").strip() or "eleven_multilingual_v2"
@@ -124,7 +124,9 @@ YT_CLIENT_ID = os.getenv("YT_CLIENT_ID", "").strip()
 YT_CLIENT_SECRET = os.getenv("YT_CLIENT_SECRET", "").strip()
 YT_REFRESH_TOKEN = os.getenv("YT_REFRESH_TOKEN", "").strip()
 YT_DAILY_LIMIT = max(1, int(os.getenv("YT_DAILY_LIMIT", "1").strip() or "1"))
-YT_PRIVACY_STATUS = (os.getenv("YT_PRIVACY_STATUS", "public").strip() or "public").lower()
+YT_PRIVACY_STATUS = (os.getenv("YT_PRIVACY_STATUS", "unlisted").strip() or "unlisted").lower()
+ALLOW_FALLBACK_PUBLISH = os.getenv("ALLOW_FALLBACK_PUBLISH", "false").strip().lower() in {"1", "true", "yes"}
+YT_UPLOAD_CAPTIONS = os.getenv("YT_UPLOAD_CAPTIONS", "false").strip().lower() in {"1", "true", "yes"}
 TMDB_API_KEY = os.getenv("TMDB_API_KEY", "").strip()
 SITE_URL = os.getenv("SITE_URL", "https://fabiomps-tech.github.io/subtext-orbit/").strip()
 

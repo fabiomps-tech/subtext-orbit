@@ -57,6 +57,7 @@ def _plan_visual_chunks(
     segments: list[dict[str, Any]],
     manifest_segments: list[dict[str, Any]],
     trailer_duration: float,
+    cloud_mode: bool = False,
 ) -> list[dict[str, Any]]:
     """Split segment durations into <=4.5s muted trailer clips interleaved with >=45% authored visuals."""
     dur_by_id = {m["id"]: float(m["duration_sec"]) for m in manifest_segments}
@@ -78,16 +79,34 @@ def _plan_visual_chunks(
         clip_cap = min(max(float(seg.get("clip_duration_max", MAX_CLIP_DURATION)), MIN_CLIP_DURATION), MAX_CLIP_DURATION)
 
         if vtype != "trailer_clip":
-            chunks.append(
-                {
-                    "seg_id": seg_id,
-                    "visual_type": vtype,
-                    "duration": total_dur,
-                    "trailer_start": next_offset(),
-                    "on_screen_text": seg.get("on_screen_text", ""),
-                    "block_title": seg.get("block_title", seg["block"]),
-                }
-            )
+            if cloud_mode and vtype == "still_zoom" and total_dur > 8.0:
+                remaining_st = total_dur
+                while remaining_st > 0.05:
+                    sub_d = min(remaining_st, 7.0)
+                    if remaining_st - sub_d < 3.0 and remaining_st <= 9.5:
+                        sub_d = remaining_st
+                    chunks.append(
+                        {
+                            "seg_id": seg_id,
+                            "visual_type": "still_zoom",
+                            "duration": round(sub_d, 3),
+                            "trailer_start": next_offset(),
+                            "on_screen_text": seg.get("on_screen_text", ""),
+                            "block_title": seg.get("block_title", seg["block"]),
+                        }
+                    )
+                    remaining_st = round(remaining_st - sub_d, 3)
+            else:
+                chunks.append(
+                    {
+                        "seg_id": seg_id,
+                        "visual_type": vtype,
+                        "duration": total_dur,
+                        "trailer_start": next_offset(),
+                        "on_screen_text": seg.get("on_screen_text", ""),
+                        "block_title": seg.get("block_title", seg["block"]),
+                    }
+                )
             continue
 
         # Break trailer_clip segments into alternating <=4.5s muted clips + authored still_zoom
@@ -195,10 +214,11 @@ def _encode_still_zoom(
 ) -> None:
     """Animate a 1920x1080 HUD still image with smooth Ken Burns zoom-in or zoom-out."""
     frames = max(1, int(math.ceil(duration_sec * VIDEO_FPS)))
+    denom = max(1, frames - 1)
     if reverse:
-        zoom_expr = f"if(eq(on,1),1.12,max(1.0,zoom-0.0007))"
+        zoom_expr = f"1.12-0.12*(on/{denom})"
     else:
-        zoom_expr = "min(zoom+0.0007,1.12)"
+        zoom_expr = f"1.0+0.12*(on/{denom})"
     vf = (
         f"zoompan=z='{zoom_expr}':"
         f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
@@ -425,7 +445,7 @@ def render_project_video(
         shutil.rmtree(tmp_dir)
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
-    chunks = _plan_visual_chunks(segments, manifest_segments, trailer_duration)
+    chunks = _plan_visual_chunks(segments, manifest_segments, trailer_duration, cloud_mode=(not use_trailer))
 
     video_parts: list[Path] = []
     trailer_time = 0.0
@@ -544,11 +564,16 @@ def render_project_video(
     final_video = project_dir / "final_video.mp4"
     chosen_music = _find_music_track(music_path)
 
+    voice_dur = probe_media_duration(merged_voice)
     if chosen_music:
-        print(f"Mixing background track at {MUSIC_VOLUME_DB:.0f} dB: {chosen_music.name}")
+        print(f"Mixing background track at {MUSIC_VOLUME_DB:.0f} dB with voice loudnorm: {chosen_music.name}")
+        fade_out_st = max(0.0, voice_dur - 2.5)
         filter_complex = (
-            f"[2:a]aresample=48000,aformat=channel_layouts=stereo,volume={MUSIC_VOLUME_DB}dB[bg];"
-            f"[1:a]aresample=48000,aformat=channel_layouts=stereo[vo];"
+            f"[2:a]aresample=48000,aformat=channel_layouts=stereo,"
+            f"afade=t=in:st=0:d=1.5,afade=t=out:st={fade_out_st:.2f}:d=2.5,"
+            f"volume={MUSIC_VOLUME_DB}dB[bg];"
+            f"[1:a]aresample=48000,aformat=channel_layouts=stereo,"
+            f"loudnorm=I=-16:TP=-1.5:LRA=11[vo];"
             f"[vo][bg]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]"
         )
         _run_ffmpeg(
@@ -599,6 +624,8 @@ def render_project_video(
                 "0:v:0",
                 "-map",
                 "1:a:0",
+                "-af",
+                "loudnorm=I=-16:TP=-1.5:LRA=11",
                 "-c:v",
                 "copy",
                 "-c:a",

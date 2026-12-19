@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -503,6 +504,7 @@ def render_youtube_thumbnail(
     scorecard: dict[str, Any] | None,
     out_path: Path | str,
     backdrop_path: Path | str | None = None,
+    thumb_hook: str | None = None,
 ) -> Path:
     """Render a high-CTR 1280x720 YouTube thumbnail in Subtext Orbit's sci-fi HUD palette."""
     thumb_w, thumb_h = 1280, 720
@@ -569,13 +571,7 @@ def render_youtube_thumbnail(
     draw.rectangle([62, 58, 62 + pill_w, 58 + pill_h], fill=ACCENT_AMBER)
     draw.text((83, 68 - bb[1]), badge_text, font=font_badge, fill=BG_DARK)
 
-    # Small top-right brand stamp (away from YouTube duration badge in bottom-right)
-    brand_font = load_font(22, role="mono")
-    brand_tag = "SUBTEXT ORBIT"
-    btb = draw.textbbox((0, 0), brand_tag, font=brand_font)
-    bx = thumb_w - 58 - (btb[2] - btb[0])
-    draw.rectangle([bx - 16, 58, thumb_w - 44, 58 + (btb[3] - btb[1]) + 18], fill="#0F172A", outline=ACCENT_CYAN, width=2)
-    draw.text((bx, 66 - btb[1]), brand_tag, font=brand_font, fill=ACCENT_CYAN)
+    # Top-right left clean so the film backdrop breathes on small screens
 
     # Main bold movie title (auto-scaled so 1-3 lines always stay bold and unobstructed)
     movie_title = str(brief.get("movie_title", "Untitled Sci-Fi")).strip().upper()
@@ -604,8 +600,20 @@ def render_youtube_thumbnail(
     font_meta = load_font(31, role="mono")
     _draw_wrapped_block(draw, meta_line, 98, max(cur_y + 24, 300), 700, font_meta, ACCENT_CYAN, line_gap=8)
 
-    # Bottom-left high-CTR analytical hook tag
-    hook_tag = "WHY YOU SLEPT ON THIS FILM"
+    # Bottom-left high-CTR analytical hook tag (custom per movie or varied fallback)
+    if thumb_hook and str(thumb_hook).strip():
+        hook_tag = str(thumb_hook).strip().upper()[:38]
+    else:
+        fallback_hooks = [
+            "ZERO HYPE. PURE GENIUS.",
+            "MIND-BENDING PUZZLE",
+            "THE ENDING CHANGES ALL",
+            "FORGOTTEN SCI-FI GEM",
+            "SMARTEST SCI-FI TWIST",
+            "PURE PARANOIA CRAFT",
+        ]
+        seed = str(brief.get("slug") or brief.get("movie_title") or "scifi").lower().encode("utf-8")
+        hook_tag = fallback_hooks[zlib.crc32(seed) % len(fallback_hooks)]
     font_hook = load_font(28, role="bold")
     hb = draw.textbbox((0, 0), hook_tag, font=font_hook)
     hw = (hb[2] - hb[0]) + 34

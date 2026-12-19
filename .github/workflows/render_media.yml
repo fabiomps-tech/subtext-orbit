@@ -45,6 +45,9 @@ jobs:
           YT_DAILY_LIMIT: ${{ vars.YT_DAILY_LIMIT }}
           YT_PRIVACY_STATUS: ${{ vars.YT_PRIVACY_STATUS }}
           SITE_URL: ${{ vars.SITE_URL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          ALLOW_FALLBACK_PUBLISH: ${{ vars.ALLOW_FALLBACK_PUBLISH }}
+          YT_UPLOAD_CAPTIONS: ${{ vars.YT_UPLOAD_CAPTIONS }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

@@ -9,7 +9,7 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from .config import SITE_URL, YT_CHANNEL_ID, YT_DAILY_LIMIT
+from .config import BASE_DIR, MUSIC_DIR, SITE_URL, YT_CHANNEL_ID, YT_DAILY_LIMIT
 from .state import get_today_publish_count, load_published, load_social_log, today_brt
 
 GITHUB_API = "https://api.github.com"
@@ -109,6 +109,38 @@ def run_daily_report(dry_run: bool = False) -> dict[str, Any]:
             attention.append(f"Rede pausada ({net}): {info.get('reason', 'sem motivo')}")
     if site_status != 200:
         attention.append(f"Site fora do ar ou não retornou HTTP 200 ({SITE_URL} -> {site_note})")
+
+    queue_file = BASE_DIR / "queue.json"
+    if queue_file.exists():
+        try:
+            q_items = json.loads(queue_file.read_text(encoding="utf-8"))
+            if isinstance(q_items, list):
+                pending_enabled = sum(
+                    1
+                    for it in q_items
+                    if it.get("enabled", True) and it.get("status", "pending") not in {"published", "uploaded_unlisted"}
+                )
+                if pending_enabled < 5:
+                    attention.append(f"Fila baixa em queue.json: apenas {pending_enabled} filme(s) pendente(s)")
+        except Exception:
+            pass
+
+    music_exts = {".mp3", ".wav", ".m4a", ".ogg", ".flac"}
+    music_count = (
+        sum(1 for p in MUSIC_DIR.iterdir() if p.is_file() and p.suffix.lower() in music_exts)
+        if MUSIC_DIR.exists()
+        else 0
+    )
+    if music_count == 0:
+        attention.append("Nenhuma trilha de fundo encontrada em assets/music/ (vídeos saindo só com narração)")
+
+    fallback_today = [
+        it.get("movie_title", it.get("slug", "?"))
+        for it in today_items
+        if it.get("generation_source") == "deterministic_fallback"
+    ]
+    if fallback_today:
+        attention.append(f"Publicação(ões) de hoje gerada(s) via fallback sem IA: {', '.join(fallback_today)}")
 
     n_att = len(attention)
     if n_att == 0:

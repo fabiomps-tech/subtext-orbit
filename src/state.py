@@ -58,6 +58,7 @@ def record_published(
     title_used: str = "",
     scorecard_average: float | None = None,
     verdict: str = "",
+    generation_source: str = "unknown",
 ) -> Path:
     """Record a successfully uploaded video in data/published.json without duplicates."""
     data = load_published()
@@ -73,6 +74,7 @@ def record_published(
                 "title_used": title_used,
                 "scorecard_average": scorecard_average,
                 "verdict": verdict,
+                "generation_source": generation_source,
                 "published_date_brt": today_brt(),
                 "published_at": now_iso(),
             }

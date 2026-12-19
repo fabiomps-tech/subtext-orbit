@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import json
 import re
+import time
 import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from google import genai
+from google.genai import types
 
 from .config import (
     BLOCK_TITLES,
@@ -46,6 +48,10 @@ SCRIPT_RESPONSE_SCHEMA: dict[str, Any] = {
             "type": "array",
             "items": {"type": "string"},
             "description": "3 high-CTR YouTube titles in English tailored to underrated sci-fi fans.",
+        },
+        "thumb_hook": {
+            "type": "string",
+            "description": "Punchy 2-to-4 word uppercase thumbnail hook in English (do not repeat movie title).",
         },
         "segments": {
             "type": "array",
@@ -115,7 +121,7 @@ STRICT EDITORIAL RULES:
    - Every segment's clip_duration_max MUST be <= 4.5 (between 3.0 and 4.5).
    - For concept_card segments, include 3-4 concise bullet strings in concept_points.
    - Keep on_screen_text concise (<= 110 chars) so it renders cleanly inside 1920x1080 HUD cards.
-6. Provide 3 strong, curiosity-driven English YouTube title options (high CTR, honest, no clickbait lies).
+6. Provide 3 strong, curiosity-driven English YouTube title options (high CTR, honest, no clickbait lies) and a punchy 2-to-4 word `thumb_hook` for the thumbnail (without repeating the movie title).
 """
 
 
@@ -239,12 +245,18 @@ def _validate_and_normalize_script(data: dict[str, Any], brief: dict[str, Any]) 
     est_minutes = round(total_words / 145.0, 2)
     orig_ratio = round(original_count / len(segments), 3)
 
+    raw_hook = str(data.get("thumb_hook", "")).strip()
+    thumb_hook = raw_hook[:40].upper() if raw_hook else _build_varied_thumb_hook(
+        brief["movie_title"], brief.get("slug", "")
+    )
+
     return {
         "slug": brief["slug"],
         "movie_title": brief["movie_title"],
         "year": brief["year"],
         "channel_niche": brief.get("channel_niche", CHANNEL_NICHE),
         "title_options": titles,
+        "thumb_hook": thumb_hook,
         "segments": segments,
         "scorecard": {
             "scores": scores,
@@ -260,6 +272,20 @@ def _validate_and_normalize_script(data: dict[str, Any], brief: dict[str, Any]) 
         },
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
+
+
+def _build_varied_thumb_hook(title: str, slug: str) -> str:
+    """Return a short deterministic 2-to-4 word high-CTR thumbnail hook."""
+    hooks = [
+        "ZERO HYPE. PURE GENIUS.",
+        "MIND-BENDING PUZZLE",
+        "THE ENDING CHANGES ALL",
+        "FORGOTTEN SCI-FI GEM",
+        "SMARTEST SCI-FI TWIST",
+        "PURE PARANOIA CRAFT",
+    ]
+    seed = (slug or title).strip().lower().encode("utf-8")
+    return hooks[zlib.crc32(seed) % len(hooks)]
 
 
 def _build_varied_titles(title: str, year: int, subgenre: str, slug: str) -> list[str]:
@@ -422,17 +448,22 @@ def build_deterministic_script(brief: dict[str, Any]) -> dict[str, Any]:
     rating = float(brief.get("tmdb_rating", 0) or 0)
     base_score = 8.6 if rating <= 0 else round(min(9.5, max(7.6, rating + 1.2)), 1)
 
+    scores_map = {
+        "Concept & Worldbuilding": min(9.6, round(base_score + 0.4, 1)),
+        "Mind-Bend Factor": min(9.5, round(base_score + 0.3, 1)),
+        "Pacing & Tension": base_score,
+        "Rewatch Value": min(9.6, round(base_score + 0.5, 1)),
+    }
+    avg_score = round(sum(scores_map.values()) / len(scores_map), 1)
+    verdict = "Hidden Gem" if avg_score >= 8.5 else ("Worth Streaming" if avg_score >= 7.2 else "Skip")
+
     payload = {
         "title_options": _build_varied_titles(title, year, subgenre, slug),
+        "thumb_hook": _build_varied_thumb_hook(title, slug),
         "segments": raw_segments,
         "scorecard": {
-            "scores": {
-                "Concept & Worldbuilding": min(9.6, round(base_score + 0.4, 1)),
-                "Mind-Bend Factor": min(9.5, round(base_score + 0.3, 1)),
-                "Pacing & Tension": base_score,
-                "Rewatch Value": min(9.6, round(base_score + 0.5, 1)),
-            },
-            "verdict": "Hidden Gem",
+            "scores": scores_map,
+            "verdict": verdict,
             "verdict_summary": thesis[:140],
         },
     }
@@ -461,6 +492,9 @@ def generate_script(
     chosen_model = model or GEMINI_MODEL
     normalized: dict[str, Any] | None = None
 
+    generation_source = "gemini"
+    generation_error: str | None = None
+
     if GEMINI_API_KEY:
         user_prompt = (
             "Write a complete 8-to-10 minute YouTube sci-fi video essay script as JSON matching the schema.\n\n"
@@ -468,37 +502,56 @@ def generate_script(
             "Remember: return ONLY valid JSON matching the response schema, no spoilers in premise_no_spoilers, "
             "clip_duration_max <= 4.5 on every segment, and at least 50% authored visuals."
         )
-        try:
-            client = genai.Client(api_key=GEMINI_API_KEY)
-            print(f"Generating script with model={chosen_model} for '{brief['movie_title']}'...")
-            interaction = client.interactions.create(
-                model=chosen_model,
-                system_instruction=SYSTEM_PROMPT,
-                input=user_prompt,
-                response_format={
-                    "type": "text",
-                    "mime_type": "application/json",
-                    "schema": SCRIPT_RESPONSE_SCHEMA,
-                },
-                store=False,
-            )
-            raw_text = interaction.output_text
-            if not raw_text:
-                raise RuntimeError("Gemini API returned empty output_text.")
-            parsed = json.loads(_strip_json_fences(raw_text))
-            normalized = _validate_and_normalize_script(parsed, brief)
-        except Exception as exc:
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        last_exc: Exception | None = None
+        for attempt in range(1, 4):
+            try:
+                print(
+                    f"Generating script with model={chosen_model} "
+                    f"(attempt {attempt}/3) for '{brief['movie_title']}'..."
+                )
+                response = client.models.generate_content(
+                    model=chosen_model,
+                    contents=user_prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        response_mime_type="application/json",
+                        response_schema=SCRIPT_RESPONSE_SCHEMA,
+                    ),
+                )
+                raw_text = getattr(response, "text", None) or ""
+                if not raw_text.strip():
+                    raise RuntimeError("Gemini API returned empty response text.")
+                parsed = json.loads(_strip_json_fences(raw_text))
+                normalized = _validate_and_normalize_script(parsed, brief)
+                generation_source = "gemini"
+                generation_error = None
+                break
+            except Exception as exc:
+                last_exc = exc
+                generation_error = str(exc)[:300]
+                if attempt < 3:
+                    wait_s = 2 * attempt
+                    print(f"[WARN] Gemini attempt {attempt} failed ({exc}); retrying in {wait_s}s...")
+                    time.sleep(wait_s)
+        if normalized is None:
             if not allow_fallback:
-                raise
-            print(f"[WARN] Gemini generation failed ({exc}); using deterministic fallback script.")
+                raise RuntimeError(f"Gemini generation failed after 3 attempts: {last_exc}") from last_exc
+            print(f"[WARN] Gemini generation failed ({last_exc}); using deterministic fallback script.")
     elif not allow_fallback:
         raise RuntimeError(
             "GEMINI_API_KEY is missing. Copy .env.example to .env and set GEMINI_API_KEY."
         )
+    else:
+        generation_error = "GEMINI_API_KEY is missing"
 
     if normalized is None:
         print(f"Generating deterministic zero-credit script for '{brief['movie_title']}'...")
         normalized = build_deterministic_script(brief)
+        generation_source = "deterministic_fallback"
+
+    normalized["generation_source"] = generation_source
+    normalized["generation_error"] = generation_error
 
     script_path.write_text(json.dumps(normalized, indent=2, ensure_ascii=False), encoding="utf-8")
 

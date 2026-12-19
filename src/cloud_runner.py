@@ -11,6 +11,7 @@ from typing import Any
 from .audio_gen import generate_narration
 from .catalog import download_official_backdrop, fetch_tmdb_backdrops, fetch_tmdb_movie_details
 from .config import (
+    ALLOW_FALLBACK_PUBLISH,
     CHANNEL_NICHE,
     MEDIA_OUT_DIR,
     TMDB_API_KEY,
@@ -146,13 +147,21 @@ def run_cloud_publish(
     }
     (project_dir / "brief.json").write_text(json.dumps(brief, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    generate_script(slug=slug, force=True, allow_fallback=True)
+    try:
+        generate_script(slug=slug, force=True, allow_fallback=ALLOW_FALLBACK_PUBLISH)
+    except Exception as exc:
+        msg = f"Script generation failed (ALLOW_FALLBACK_PUBLISH={ALLOW_FALLBACK_PUBLISH}): {exc}"
+        print(f"[ERROR] {msg}")
+        log_publish_attempt("youtube", slug, "failed_script_gen", {"reason": msg[:300]})
+        return {"status": "failed_script_gen", "slug": slug, "reason": msg}
+
     generate_narration(slug=slug, engine="edge")
     render_project_video(slug=slug, cloud_mode=True)
-    build_youtube_package(slug=slug)
+    build_youtube_package(slug=slug, cloud_mode=True)
 
     script_data = json.loads((project_dir / "script.json").read_text(encoding="utf-8"))
     scorecard = script_data.get("scorecard", {})
+    gen_source = str(script_data.get("generation_source", "unknown"))
 
     thumb_backdrop = next((p for p in sorted((project_dir / "backdrops").glob("bg_*.jpg"))), None)
     if not thumb_backdrop and (project_dir / "backdrop.jpg").exists():
@@ -162,6 +171,7 @@ def run_cloud_publish(
         scorecard=scorecard,
         out_path=project_dir / "thumbnail.jpg",
         backdrop_path=thumb_backdrop,
+        thumb_hook=script_data.get("thumb_hook"),
     )
 
     try:
@@ -185,6 +195,7 @@ def run_cloud_publish(
         title_used=upload_res.get("title_used", ""),
         scorecard_average=scorecard.get("average"),
         verdict=scorecard.get("verdict", ""),
+        generation_source=gen_source,
     )
     log_publish_attempt(
         "youtube",

@@ -11,6 +11,7 @@ from .config import (
     BRANDING_DIR,
     CHANNEL_NICHE,
     SCORECARD_METRICS,
+    SITE_URL,
     get_project_dir,
 )
 
@@ -25,7 +26,7 @@ def _format_chapter_ts(seconds: float) -> str:
     return f"{mins:02d}:{secs:02d}"
 
 
-def build_youtube_package(slug: str) -> Path:
+def build_youtube_package(slug: str, cloud_mode: bool | None = None) -> Path:
     """Generate youtube_metadata.txt and metadata.json from brief, script, and audio manifest."""
     project_dir = get_project_dir(slug)
     brief = json.loads((project_dir / "brief.json").read_text(encoding="utf-8"))
@@ -64,12 +65,22 @@ def build_youtube_package(slug: str) -> Path:
         f"- {m}: {float(scores.get(m, 0)):.1f}/10" for m in SCORECARD_METRICS
     )
 
+    is_cloud = cloud_mode if cloud_mode is not None else (not (project_dir / "trailer.mp4").exists())
+    visual_notice = (
+        f"This video is an original analytical essay in the '{CHANNEL_NICHE}' series, "
+        f"combining original commentary, custom HUD graphics, and official TMDb reference stills."
+        if is_cloud
+        else f"This video is an original analytical essay in the '{CHANNEL_NICHE}' series. "
+        f"Brief muted trailer excerpts are used solely as visual reference under fair use commentary."
+    )
+    catalog_line = f"\nExplore our full sci-fi dossier catalog: {SITE_URL}\n" if SITE_URL else ""
+
     description = (
         f"{movie_title} ({year}) is one of the most overlooked {subgenre} films in modern sci-fi — "
         f"and its central concept deserves a closer look.\n\n"
         f"In this spoiler-conscious breakdown on {channel_name}, we examine why {movie_title} slipped "
         f"under the radar on release, dissect its speculative mechanics, and evaluate how director "
-        f"{director}'s craft holds up today.\n\n"
+        f"{director}'s craft holds up today.{catalog_line}\n"
         f"CHAPTERS\n{chapters_text}\n\n"
         f"SCI-FI SCORECARD ({movie_title})\n"
         f"{score_lines}\n"
@@ -80,8 +91,7 @@ def build_youtube_package(slug: str) -> Path:
         f"Director: {director}\n"
         f"Studio / Distributor: {studio}\n\n"
         f"TRANSFORMATIVE COMMENTARY NOTICE\n"
-        f"This video is an original analytical essay in the '{CHANNEL_NICHE}' series. "
-        f"Brief muted trailer excerpts are used solely as visual reference under fair use commentary.\n\n"
+        f"{visual_notice}\n\n"
         f"#SciFiMovies #UnderratedSciFi #MindBendingMovies #{slug.replace('-', '')}"
     )
 

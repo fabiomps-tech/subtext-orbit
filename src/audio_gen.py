@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import time
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -65,8 +66,21 @@ async def _synthesize_edge_async(text: str, out_path: Path, voice: str) -> None:
 
 
 def _synthesize_edge(text: str, out_path: Path) -> None:
-    """Synchronous wrapper around edge-tts."""
-    asyncio.run(_synthesize_edge_async(text, out_path, EDGE_TTS_VOICE))
+    """Synchronous wrapper around edge-tts with transient WebSocket retries."""
+    last_exc: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            asyncio.run(_synthesize_edge_async(text, out_path, EDGE_TTS_VOICE))
+            if out_path.exists() and out_path.stat().st_size > 0:
+                return
+            raise RuntimeError("edge-tts wrote empty audio file.")
+        except Exception as exc:
+            last_exc = exc
+            if attempt < 3:
+                wait_s = 2 * attempt + 1
+                print(f"[WARN] edge-tts attempt {attempt}/3 failed ({exc}); retrying in {wait_s}s...")
+                time.sleep(wait_s)
+    raise RuntimeError(f"edge-tts failed after 3 attempts: {last_exc}") from last_exc
 
 
 def generate_narration(slug: str, engine: str = "auto") -> Path:
