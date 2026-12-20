@@ -1,0 +1,62 @@
+{
+  "slug": "source-code",
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "movie_title": "Source Code",
+  "year": 2011,
+  "director": "Duncan Jones",
+  "studio": "Summit Entertainment",
+  "trailer_url": "",
+  "sci_fi_subgenre": "quantum simulation thriller",
+  "why_overlooked": "Often grouped with standard action thrillers despite hiding an unsettling ethical question about simulated life.",
+  "my_thesis": "Source Code turns an eight-minute commuter train bombing loop into a tragedy about disposable synthetic consciousness.",
+  "my_notes": [
+    "Each eight-minute reset sharpens spatial awareness inside the exact same rail car.",
+    "Balances ticking-clock bomb disposal with Colter's creeping realization about his real body.",
+    "Questions whether military handlers owe moral duty to realities spawned inside hardware.",
+    "Its final freeze-frame quietly breaks the rule the scientists claimed was impossible."
+  ],
+  "overview": "When decorated soldier Captain Colter Stevens wakes up in the body of an unknown man, he discovers he's part of a mission to find the bomber of a Chicago commuter train.",
+  "tmdb_rating": 7.3,
+  "runtime": 93,
+  "tagline": "Make every second count.",
+  "budget": 32000000,
+  "revenue": 147332697,
+  "cast": [
+    {
+      "name": "Jake Gyllenhaal",
+      "character": "Colter Stevens"
+    },
+    {
+      "name": "Michelle Monaghan",
+      "character": "Christina Warren"
+    },
+    {
+      "name": "Vera Farmiga",
+      "character": "Colleen Goodwin"
+    },
+    {
+      "name": "Jeffrey Wright",
+      "character": "Dr. Rutledge"
+    }
+  ],
+  "cinematographer": "Don Burgess",
+  "composer": "Chris Bacon",
+  "keywords": [
+    "race against time",
+    "bomb",
+    "virtual reality",
+    "identity",
+    "investigation",
+    "bomber"
+  ],
+  "similar_titles": [
+    "Mercy",
+    "Frequency",
+    "Déjà Vu"
+  ],
+  "wikipedia": {
+    "extract": "Source Code is a 2011 science fiction action thriller film directed by Duncan Jones and written by Ben Ripley. It stars Jake Gyllenhaal as a US Army officer who is sent into an eight-minute virtual re-creation of a real-life train explosion, and tasked with determining the identity of the terrorist who bombed it. Michelle Monaghan, Vera Farmiga, and Jeffrey Wright play supporting roles.",
+    "url": "https://en.wikipedia.org/wiki/Source_Code"
+  },
+  "created_at": "2026-12-20T14:06:14.165932+00:00"
+}
