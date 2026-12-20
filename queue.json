@@ -456,7 +456,44 @@
     "overview": "When decorated soldier Captain Colter Stevens wakes up in the body of an unknown man, he discovers he's part of a mission to find the bomber of a Chicago commuter train.",
     "tmdb_rating": 7.3,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/mDb4uku4zEElsITXDpbir4fR0HW.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/nTr0lvAzeQmUjgSgDEHTJpnrxTz.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/nTr0lvAzeQmUjgSgDEHTJpnrxTz.jpg",
+    "runtime": 93,
+    "tagline": "Make every second count.",
+    "budget": 32000000,
+    "revenue": 147332697,
+    "cast": [
+      {
+        "name": "Jake Gyllenhaal",
+        "character": "Colter Stevens"
+      },
+      {
+        "name": "Michelle Monaghan",
+        "character": "Christina Warren"
+      },
+      {
+        "name": "Vera Farmiga",
+        "character": "Colleen Goodwin"
+      },
+      {
+        "name": "Jeffrey Wright",
+        "character": "Dr. Rutledge"
+      }
+    ],
+    "cinematographer": "Don Burgess",
+    "composer": "Chris Bacon",
+    "keywords": [
+      "race against time",
+      "bomb",
+      "virtual reality",
+      "identity",
+      "investigation",
+      "bomber"
+    ],
+    "similar_titles": [
+      "Mercy",
+      "Frequency",
+      "Déjà Vu"
+    ]
   },
   {
     "slug": "dredd",
@@ -480,7 +517,44 @@
     "overview": "In the future, America is a dystopian wasteland. The latest scourge is Ma-Ma, a prostitute-turned-drug pusher with a dangerous new drug and aims to take over the city. The only possibility of stopping her is an elite group of urban police called Judges, who combine the duties of judge, jury and executioner to deliver a brutal brand of swift justice. But even the top-ranking Judge, Dredd, discovers that taking down Ma-Ma isn’t as easy as it seems in this explosive adaptation of the hugely popular comic series.",
     "tmdb_rating": 6.9,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/jUqDBi02CDjqrroC3Zl8hroBbSr.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/wLx65gtGVnUFCxceHWGszcruCZj.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/wLx65gtGVnUFCxceHWGszcruCZj.jpg",
+    "runtime": 96,
+    "tagline": "Judgement is coming.",
+    "budget": 50000000,
+    "revenue": 41037742,
+    "cast": [
+      {
+        "name": "Karl Urban",
+        "character": "Judge Dredd"
+      },
+      {
+        "name": "Olivia Thirlby",
+        "character": "Cassandra Anderson"
+      },
+      {
+        "name": "Lena Headey",
+        "character": "Ma-Ma"
+      },
+      {
+        "name": "Wood Harris",
+        "character": "Kay"
+      }
+    ],
+    "cinematographer": "Anthony Dod Mantle",
+    "composer": "Paul Leonard-Morgan",
+    "keywords": [
+      "metropolis",
+      "corruption",
+      "police",
+      "judge",
+      "gangster",
+      "crime fighter"
+    ],
+    "similar_titles": [
+      "Judge Dredd",
+      "Code 8 Part II",
+      "Afterburn"
+    ]
   },
   {
     "slug": "possessor",
@@ -504,7 +578,44 @@
     "overview": "Tasya Vos, an elite corporate assassin, uses brain-implant technology to take control of other people’s bodies to terminate high profile targets. As she sinks deeper into her latest assignment, Vos becomes trapped inside a mind that threatens to obliterate her.",
     "tmdb_rating": 6.4,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/owTL741kAuvJDKYnXKJCgTRGRud.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/xC9GZeJZ3NagdkGg9nLQx0aPG6J.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/xC9GZeJZ3NagdkGg9nLQx0aPG6J.jpg",
+    "runtime": 103,
+    "tagline": "No body is safe.",
+    "budget": 2500000,
+    "revenue": 911000,
+    "cast": [
+      {
+        "name": "Andrea Riseborough",
+        "character": "Tasya Vos"
+      },
+      {
+        "name": "Christopher Abbott",
+        "character": "Colin Tate"
+      },
+      {
+        "name": "Jennifer Jason Leigh",
+        "character": "Girder"
+      },
+      {
+        "name": "Sean Bean",
+        "character": "John Parse"
+      }
+    ],
+    "cinematographer": "Karim Hussain",
+    "composer": "Jim Williams",
+    "keywords": [
+      "mind control",
+      "assassin",
+      "gun",
+      "dystopia",
+      "possession",
+      "hallucination"
+    ],
+    "similar_titles": [
+      "Repo Men",
+      "Books of Blood",
+      "Death Machine"
+    ]
   },
   {
     "slug": "snowpiercer",
@@ -528,7 +639,44 @@
     "overview": "In a future where a failed global-warming experiment kills off most life on the planet, a class system evolves aboard the Snowpiercer; a train that travels around the globe via a perpetual-motion engine.",
     "tmdb_rating": 6.9,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/55vkNtb83bSwbdWrQTVZTGLBcLx.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/kw6YQudA0TMcNmGUGy5XIw7zbnV.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/kw6YQudA0TMcNmGUGy5XIw7zbnV.jpg",
+    "runtime": 127,
+    "tagline": "Fight your way to the front.",
+    "budget": 39200000,
+    "revenue": 86758912,
+    "cast": [
+      {
+        "name": "Chris Evans",
+        "character": "Curtis"
+      },
+      {
+        "name": "Song Kang-ho",
+        "character": "Namgoong Minsu"
+      },
+      {
+        "name": "Ed Harris",
+        "character": "Wilford"
+      },
+      {
+        "name": "John Hurt",
+        "character": "Gilliam"
+      }
+    ],
+    "cinematographer": "Hong Kyung-pyo",
+    "composer": "Marco Beltrami",
+    "keywords": [
+      "new year's eve",
+      "rebellion",
+      "cold",
+      "parent child relationship",
+      "winter",
+      "brothel"
+    ],
+    "similar_titles": [
+      "Demolition Man",
+      "Fortress",
+      "The Handmaid's Tale"
+    ]
   },
   {
     "slug": "event-horizon",
@@ -552,7 +700,44 @@
     "overview": "In 2047, a group of astronauts are sent to investigate and salvage the starship Event Horizon which disappeared mysteriously seven years before on its maiden voyage. However, it soon becomes evident that something sinister resides in its corridors.",
     "tmdb_rating": 6.6,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/nByMcYBhChTs2TF9fEFcTSsjme5.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/qfluaDXv0cIdLwgQWzNB2piHL2q.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/qfluaDXv0cIdLwgQWzNB2piHL2q.jpg",
+    "runtime": 96,
+    "tagline": "Infinite space. Infinite terror.",
+    "budget": 60000000,
+    "revenue": 26700000,
+    "cast": [
+      {
+        "name": "Laurence Fishburne",
+        "character": "Miller"
+      },
+      {
+        "name": "Sam Neill",
+        "character": "Weir"
+      },
+      {
+        "name": "Kathleen Quinlan",
+        "character": "Peters"
+      },
+      {
+        "name": "Joely Richardson",
+        "character": "Starck"
+      }
+    ],
+    "cinematographer": "Adrian Biddle",
+    "composer": "Michael Kamen",
+    "keywords": [
+      "space marine",
+      "nightmare",
+      "insanity",
+      "delusion",
+      "hallucination",
+      "space travel"
+    ],
+    "similar_titles": [
+      "Iron Lung",
+      "The Thing",
+      "Prometheus"
+    ]
   },
   {
     "slug": "color-out-of-space",
@@ -576,7 +761,44 @@
     "overview": "The Gardner family moves to a remote farmstead in rural New England to escape the hustle of the 21st century. They are busy adapting to their new life when a meteorite crashes into their front yard, melts into the earth, and infects both the land and the properties of space-time with a strange, otherworldly colour. To their horror, the family discovers this alien force is gradually mutating every life form that it touches—including them.",
     "tmdb_rating": 6.1,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/vj2gCvD5vZDJ865izTU0J0wJBVc.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/k7rD7LzlsPS4jmE6Siah0QO4tAc.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/k7rD7LzlsPS4jmE6Siah0QO4tAc.jpg",
+    "runtime": 111,
+    "tagline": "It will consume you.",
+    "budget": 6000000,
+    "revenue": 1023510,
+    "cast": [
+      {
+        "name": "Nicolas Cage",
+        "character": "Nathan Gardner"
+      },
+      {
+        "name": "Joely Richardson",
+        "character": "Theresa Gardner"
+      },
+      {
+        "name": "Madeleine Arthur",
+        "character": "Lavinia Gardner"
+      },
+      {
+        "name": "Elliot Knight",
+        "character": "Ward Phillips"
+      }
+    ],
+    "cinematographer": "Steve Annis",
+    "composer": "Colin Stetson",
+    "keywords": [
+      "farm",
+      "hermit",
+      "mutation",
+      "barn",
+      "meteorite",
+      "cabin"
+    ],
+    "similar_titles": [
+      "The Void",
+      "Arcadian",
+      "The Mist"
+    ]
   },
   {
     "slug": "children-of-men",
@@ -600,7 +822,44 @@
     "overview": "In 2027, in a chaotic world in which humans can no longer procreate, a former activist agrees to help transport a miraculously pregnant woman to a sanctuary at sea, where her child's birth may help scientists save the future of humankind.",
     "tmdb_rating": 7.6,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/8Y1S9BtmTOh86irwFo7CJ01YPXF.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/k9IAS4TehZFcKi4HVByxZNPfqex.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/k9IAS4TehZFcKi4HVByxZNPfqex.jpg",
+    "runtime": 109,
+    "tagline": "The year 2027: the last days of the human race. No child has been born for 18 years. He must protect our only hope.",
+    "budget": 76000000,
+    "revenue": 70595464,
+    "cast": [
+      {
+        "name": "Clive Owen",
+        "character": "Theo Faron"
+      },
+      {
+        "name": "Clare-Hope Ashitey",
+        "character": "Kee"
+      },
+      {
+        "name": "Chiwetel Ejiofor",
+        "character": "Luke"
+      },
+      {
+        "name": "Julianne Moore",
+        "character": "Julian"
+      }
+    ],
+    "cinematographer": "Emmanuel Lubezki",
+    "composer": "John Tavener",
+    "keywords": [
+      "future",
+      "government",
+      "police state",
+      "based on novel or book",
+      "hippie",
+      "england"
+    ],
+    "similar_titles": [
+      "The Long Walk",
+      "Predestination",
+      "The Running Man"
+    ]
   },
   {
     "slug": "chronicle",
@@ -624,7 +883,44 @@
     "overview": "Three high school students make an incredible discovery, leading to their developing uncanny powers beyond their understanding. As they learn to control their abilities and use them to their advantage, their lives start to spin out of control, and their darker sides begin to take over.",
     "tmdb_rating": 6.9,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/rgNzvSagnlc32TuMEBa529QFIig.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/kdyrdFIt29FUmLIKvedAc2j4rpo.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/kdyrdFIt29FUmLIKvedAc2j4rpo.jpg",
+    "runtime": 84,
+    "tagline": "What are you capable of?",
+    "budget": 15000000,
+    "revenue": 145000000,
+    "cast": [
+      {
+        "name": "Dane DeHaan",
+        "character": "Andrew Detmer"
+      },
+      {
+        "name": "Alex Russell",
+        "character": "Matt Garetty"
+      },
+      {
+        "name": "Michael B. Jordan",
+        "character": "Steve Montgomery"
+      },
+      {
+        "name": "Michael Kelly",
+        "character": "Richard Detmer"
+      }
+    ],
+    "cinematographer": "Matthew Jensen",
+    "composer": "Youssef Guezoum",
+    "keywords": [
+      "friendship",
+      "flying",
+      "seattle, washington",
+      "telekinesis",
+      "coming of age",
+      "outcast"
+    ],
+    "similar_titles": [
+      "The Incredible Hulk",
+      "Fast Color",
+      "The Trial of the Incredible Hulk"
+    ]
   },
   {
     "slug": "sunshine",
@@ -648,7 +944,44 @@
     "overview": "Fifty years into the future, the sun is dying, and Earth is threatened by arctic temperatures. A team of astronauts is sent to revive the Sun — but the mission fails. Seven years later, a new team is sent to finish the mission as mankind’s last hope.",
     "tmdb_rating": 7.0,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/5AIAnucJKZ3sHpm7r1ykFVIoUHK.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/oKGGeJ8qvm0UmClz43VJ31fzPP7.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/oKGGeJ8qvm0UmClz43VJ31fzPP7.jpg",
+    "runtime": 108,
+    "tagline": "If it dies, so do we.",
+    "budget": 50000000,
+    "revenue": 34800000,
+    "cast": [
+      {
+        "name": "Cillian Murphy",
+        "character": "Capa"
+      },
+      {
+        "name": "Rose Byrne",
+        "character": "Cassie"
+      },
+      {
+        "name": "Chris Evans",
+        "character": "Mace"
+      },
+      {
+        "name": "Michelle Yeoh",
+        "character": "Corazon"
+      }
+    ],
+    "cinematographer": "Alwin H. Küchler",
+    "composer": "John Murphy",
+    "keywords": [
+      "space marine",
+      "saving the world",
+      "bomb",
+      "sun",
+      "space suit",
+      "sunlight"
+    ],
+    "similar_titles": [
+      "Alien",
+      "Terminator 3: Rise of the Machines",
+      "Long Distance"
+    ]
   },
   {
     "slug": "vivarium",
@@ -672,7 +1005,44 @@
     "overview": "A young woman and her fiancé are in search of the perfect starter home. After following a mysterious real estate agent to a new housing development, the couple finds themselves trapped in a maze of identical houses and forced to raise an otherworldly child.",
     "tmdb_rating": 6.1,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/zLa8fA7boGtNoNH7n6iYi9UqoaH.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/myf3qzpeN0JbuFRPwSpJcz7rmAT.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/myf3qzpeN0JbuFRPwSpJcz7rmAT.jpg",
+    "runtime": 99,
+    "tagline": "You're home. Forever.",
+    "budget": 4000000,
+    "revenue": 488000,
+    "cast": [
+      {
+        "name": "Imogen Poots",
+        "character": "Gemma"
+      },
+      {
+        "name": "Jesse Eisenberg",
+        "character": "Tom"
+      },
+      {
+        "name": "Senan Jennings",
+        "character": "Young Boy"
+      },
+      {
+        "name": "Éanna Hardwicke",
+        "character": "Older Boy"
+      }
+    ],
+    "cinematographer": "MacGregor",
+    "composer": "Kristian Eidnes Andersen",
+    "keywords": [
+      "baby",
+      "suburbia",
+      "suburb",
+      "trapped",
+      "body bag",
+      "real estate agent"
+    ],
+    "similar_titles": [
+      "Eraserhead",
+      "A Quiet Place Part II",
+      "Books of Blood"
+    ]
   },
   {
     "slug": "arrival",
@@ -696,7 +1066,44 @@
     "overview": "Taking place after alien crafts land around the world, an expert linguist is recruited by the military to determine whether they come in peace or are a threat.",
     "tmdb_rating": 7.6,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/8MUZz7oPXQftFTslZpRP3CVMOoq.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/pEzNVQfdzYDzVK0XqxERIw2x2se.jpg",
+    "runtime": 116,
+    "tagline": "Why are they here?",
+    "budget": 47000000,
+    "revenue": 203388186,
+    "cast": [
+      {
+        "name": "Amy Adams",
+        "character": "Louise Banks"
+      },
+      {
+        "name": "Jeremy Renner",
+        "character": "Ian Donnelly"
+      },
+      {
+        "name": "Forest Whitaker",
+        "character": "Colonel Weber"
+      },
+      {
+        "name": "Michael Stuhlbarg",
+        "character": "Agent Halpern"
+      }
+    ],
+    "cinematographer": "Bradford Young",
+    "composer": "Jóhann Jóhannsson",
+    "keywords": [
+      "spacecraft",
+      "extraterrestrial technology",
+      "loss",
+      "time",
+      "alien",
+      "language"
+    ],
+    "similar_titles": [
+      "Solaris",
+      "Moon",
+      "Stowaway"
+    ]
   },
   {
     "slug": "elysium",
@@ -720,7 +1127,44 @@
     "overview": "In the year 2159, two classes of people exist: the very wealthy who live on a pristine man-made space station called Elysium, and the rest, who live on an overpopulated, ruined Earth. Secretary Rhodes, a hard line government official, will stop at nothing to enforce anti-immigration laws and preserve the luxurious lifestyle of the citizens of Elysium. That doesn’t stop the people of Earth from trying to get in, by any means they can. When unlucky Max is backed into a corner, he agrees to take on a daunting mission that, if successful, will not only save his life, but could bring equality to these polarized worlds.",
     "tmdb_rating": 6.5,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/oo9GyiNKvR4CU1etuYl081UJ1LE.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/aRjuJuPXHtVs6YegfeeQWXGRs1E.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/aRjuJuPXHtVs6YegfeeQWXGRs1E.jpg",
+    "runtime": 109,
+    "tagline": "He can save us all.",
+    "budget": 115000000,
+    "revenue": 286140700,
+    "cast": [
+      {
+        "name": "Matt Damon",
+        "character": "Max"
+      },
+      {
+        "name": "Jodie Foster",
+        "character": "Delacourt"
+      },
+      {
+        "name": "Sharlto Copley",
+        "character": "Kruger"
+      },
+      {
+        "name": "Diego Luna",
+        "character": "Julio"
+      }
+    ],
+    "cinematographer": "Trent Opaloch",
+    "composer": "Ryan Amon",
+    "keywords": [
+      "future",
+      "capitalism",
+      "dystopia",
+      "space station",
+      "class conflict",
+      "late stage capitalism"
+    ],
+    "similar_titles": [
+      "1984",
+      "They Live",
+      "Soldier"
+    ]
   },
   {
     "slug": "the-endless",
@@ -744,7 +1188,44 @@
     "overview": "Two brothers return to the cult they fled from years ago to discover that the group's beliefs may be more sane than they once thought.",
     "tmdb_rating": 6.3,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/nvCMi8ZhH1Z8i9ZFHYrXBl8uBw0.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/uVHPBTLb6Sj1Eso9HzyBAOMRheM.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/uVHPBTLb6Sj1Eso9HzyBAOMRheM.jpg",
+    "runtime": 111,
+    "tagline": "Time is a prison.",
+    "budget": 1000000,
+    "revenue": 956425,
+    "cast": [
+      {
+        "name": "Aaron Moorhead",
+        "character": "Aaron Smith"
+      },
+      {
+        "name": "Justin Benson",
+        "character": "Justin Smith"
+      },
+      {
+        "name": "Callie Hernandez",
+        "character": "Anna"
+      },
+      {
+        "name": "Tate Ellington",
+        "character": "Hal"
+      }
+    ],
+    "cinematographer": "Aaron Moorhead",
+    "composer": "Jimmy LaValle",
+    "keywords": [
+      "suicide",
+      "sibling relationship",
+      "brother",
+      "supernatural",
+      "cult",
+      "childhood trauma"
+    ],
+    "similar_titles": [
+      "28 Weeks Later",
+      "Altered States",
+      "The Butterfly Effect"
+    ]
   },
   {
     "slug": "oblivion",
@@ -768,7 +1249,44 @@
     "overview": "Jack Harper is one of the last few drone repairmen stationed on Earth. Part of a massive operation to extract vital resources after decades of war with a terrifying threat known as the Scavs, Jack’s mission is nearly complete. His existence is brought crashing down when he rescues a beautiful  stranger from a downed spacecraft. Her arrival triggers a chain of events that  forces him to question everything he knows and puts the fate of humanity in his hands.",
     "tmdb_rating": 6.7,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/2kVt8oj1cSz4GAP0Hi8SESOiH0T.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/eO3r38fwnhb58M1YgcjQBd3VNcp.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/eO3r38fwnhb58M1YgcjQBd3VNcp.jpg",
+    "runtime": 124,
+    "tagline": "Earth is a memory worth fighting for.",
+    "budget": 120000000,
+    "revenue": 286168572,
+    "cast": [
+      {
+        "name": "Tom Cruise",
+        "character": "Jack"
+      },
+      {
+        "name": "Morgan Freeman",
+        "character": "Beech"
+      },
+      {
+        "name": "Olga Kurylenko",
+        "character": "Julia"
+      },
+      {
+        "name": "Andrea Riseborough",
+        "character": "Victoria"
+      }
+    ],
+    "cinematographer": "Claudio Miranda",
+    "composer": "Joseph Trapanese",
+    "keywords": [
+      "spacecraft",
+      "dystopia",
+      "post-apocalyptic future",
+      "based on comic",
+      "space",
+      "drone"
+    ],
+    "similar_titles": [
+      "Guardians of the Galaxy",
+      "Valerian and the City of a Thousand Planets",
+      "Star Trek Into Darkness"
+    ]
   },
   {
     "slug": "alita-battle-angel",
@@ -792,7 +1310,44 @@
     "overview": "When Alita awakens with no memory of who she is in a future world she does not recognize, she is taken in by Ido, a compassionate doctor who realizes that somewhere in this abandoned cyborg shell is the heart and soul of a young woman with an extraordinary past.",
     "tmdb_rating": 7.3,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/jXDselREPq8TOVGM4dzBBUM7xVk.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/xRWht48C2V8XNfzvPehyClOvDni.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/xRWht48C2V8XNfzvPehyClOvDni.jpg",
+    "runtime": 122,
+    "tagline": "​\"I do not stand by in the presence of evil.\"",
+    "budget": 170000000,
+    "revenue": 404980543,
+    "cast": [
+      {
+        "name": "Rosa Salazar",
+        "character": "Alita"
+      },
+      {
+        "name": "Christoph Waltz",
+        "character": "Dr. Dyson Ido"
+      },
+      {
+        "name": "Jennifer Connelly",
+        "character": "Chiren"
+      },
+      {
+        "name": "Mahershala Ali",
+        "character": "Vector"
+      }
+    ],
+    "cinematographer": "Bill Pope",
+    "composer": "Tom Holkenborg",
+    "keywords": [
+      "martial arts",
+      "bounty hunter",
+      "strong woman",
+      "dystopia",
+      "extreme sports",
+      "superhero"
+    ],
+    "similar_titles": [
+      "Ghost in the Shell",
+      "Oblivion",
+      "Green Lantern: First Flight"
+    ]
   },
   {
     "slug": "prospect",
@@ -816,7 +1371,44 @@
     "overview": "A teenage girl and her father travel to a remote alien moon, aiming to strike it rich. They've secured a contract to harvest a large deposit of the elusive gems hidden in the depths of the moon's toxic forest. But there are others roving the wilderness and the job quickly devolves into a fight to survive.",
     "tmdb_rating": 6.2,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/3r6e2CfNHvtQ1nlXmfwPV7JM3iN.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/1HpAwszXLsD8GeypDzK0me7fPFA.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/1HpAwszXLsD8GeypDzK0me7fPFA.jpg",
+    "runtime": 98,
+    "tagline": "No one survives alone.",
+    "budget": 4000000,
+    "revenue": 22777,
+    "cast": [
+      {
+        "name": "Sophie Thatcher",
+        "character": "Cee"
+      },
+      {
+        "name": "Pedro Pascal",
+        "character": "Ezra"
+      },
+      {
+        "name": "Jay Duplass",
+        "character": "Damon"
+      },
+      {
+        "name": "Andre Royo",
+        "character": "Oruf"
+      }
+    ],
+    "cinematographer": "Zeek Earl",
+    "composer": "Daniel L.K. Caldwell",
+    "keywords": [
+      "survival",
+      "alien planet",
+      "space western",
+      "struggle for survival",
+      "questioning",
+      "natural resources"
+    ],
+    "similar_titles": [
+      "Long Distance",
+      "The 5th Wave",
+      "Nope"
+    ]
   },
   {
     "slug": "crimes-of-the-future",
@@ -840,7 +1432,44 @@
     "overview": "With his partner Caprice, celebrity performance artist Saul Tenser publicly showcases the metamorphosis of his organs in avant-garde performances. An investigator from the National Organ Registry obsessively tracks their movements, which is when a mysterious group is revealed... Their mission — to use Tenser's notoriety to shed light on the next phase of human evolution.",
     "tmdb_rating": 6.0,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/sqdsuvy8X6Maila4IAc7deMtPAA.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/RAFYMC0NgK9In9aGY6k6wsIL8w.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/RAFYMC0NgK9In9aGY6k6wsIL8w.jpg",
+    "runtime": 107,
+    "tagline": "Surgery is the new sex.",
+    "budget": 27000000,
+    "revenue": 4551565,
+    "cast": [
+      {
+        "name": "Viggo Mortensen",
+        "character": "Saul Tenser"
+      },
+      {
+        "name": "Léa Seydoux",
+        "character": "Caprice"
+      },
+      {
+        "name": "Scott Speedman",
+        "character": "Lang Dotrice"
+      },
+      {
+        "name": "Kristen Stewart",
+        "character": "Timlin"
+      }
+    ],
+    "cinematographer": "Douglas Koch",
+    "composer": "Howard Shore",
+    "keywords": [
+      "human evolution",
+      "detective",
+      "dystopia",
+      "murder",
+      "performance art",
+      "transhumanism"
+    ],
+    "similar_titles": [
+      "The Hidden",
+      "Hollow Man",
+      "Upgrade"
+    ]
   },
   {
     "slug": "infinity-pool",
@@ -864,7 +1493,44 @@
     "overview": "While staying at an isolated island resort, James and Em are enjoying a perfect vacation of pristine beaches, exceptional staff, and soaking up the sun. But guided by the seductive and mysterious Gabi, they venture outside the resort grounds and find themselves in a culture filled with violence, hedonism, and untold horror. A tragic accident leaves them facing a zero tolerance policy for crime: either you'll be executed, or, if you’re rich enough to afford it, you can watch yourself die instead.",
     "tmdb_rating": 6.0,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/1xhcEecvRJXQ2OAVO7l9btlrN6D.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/cQKyNm0Nz6KWiDBQF9w4aZAmOfC.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/cQKyNm0Nz6KWiDBQF9w4aZAmOfC.jpg",
+    "runtime": 118,
+    "tagline": "Find out what kind of creature you really are.",
+    "budget": 4500000,
+    "revenue": 5078400,
+    "cast": [
+      {
+        "name": "Alexander Skarsgård",
+        "character": "James Foster"
+      },
+      {
+        "name": "Mia Goth",
+        "character": "Gabi Bauer"
+      },
+      {
+        "name": "Cleopatra Coleman",
+        "character": "Em Foster"
+      },
+      {
+        "name": "Jalil Lespert",
+        "character": "Alban Bauer"
+      }
+    ],
+    "cinematographer": "Karim Hussain",
+    "composer": "Tim Hecker",
+    "keywords": [
+      "infidelity",
+      "island",
+      "identity",
+      "clone",
+      "eroticism",
+      "orgy"
+    ],
+    "similar_titles": [
+      "Books of Blood",
+      "Southbound",
+      "Possessor"
+    ]
   },
   {
     "slug": "under-the-skin",
@@ -888,7 +1554,44 @@
     "overview": "A seductive stranger prowls the streets of Glasgow in search of prey: unsuspecting men who fall under her spell.",
     "tmdb_rating": 6.1,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/eS5OdKN3kRZXQbWRSSCJ4Gh0z26.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/55wmcXJIDYITr7JDijJTdvwSaAv.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/55wmcXJIDYITr7JDijJTdvwSaAv.jpg",
+    "runtime": 108,
+    "tagline": "An otherworldly perspective on the human condition.",
+    "budget": 13300000,
+    "revenue": 7229933,
+    "cast": [
+      {
+        "name": "Scarlett Johansson",
+        "character": ""
+      },
+      {
+        "name": "Jeremy McWilliams",
+        "character": ""
+      },
+      {
+        "name": "Lynsey Taylor Mackay",
+        "character": ""
+      },
+      {
+        "name": "Dougie McConnell",
+        "character": ""
+      }
+    ],
+    "cinematographer": "Daniel Landin",
+    "composer": "Mica Levi",
+    "keywords": [
+      "based on novel or book",
+      "scotland",
+      "edinburgh, scotland",
+      "alien",
+      "prowler",
+      "body snatchers"
+    ],
+    "similar_titles": [
+      "The Man Who Fell to Earth",
+      "Predator 2",
+      "Hollow Man"
+    ]
   },
   {
     "slug": "ad-astra",
@@ -910,9 +1613,46 @@
     "status": "pending",
     "tmdb_id": 419704,
     "overview": "The near future, a time when both hope and hardships drive humanity to look to the stars and beyond. While a mysterious phenomenon menaces to destroy life on planet Earth, astronaut Roy McBride undertakes a mission across the immensity of space and its many perils to uncover the truth about a lost expedition that decades before boldly faced emptiness and silence in search of the unknown.",
-    "tmdb_rating": 6.1,
+    "tmdb_rating": 6.2,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/duengnNbJdTdjR329SmAAJO4stC.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/xBHvZcjRiWyobQ9kxBhO6B2dtRI.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/xBHvZcjRiWyobQ9kxBhO6B2dtRI.jpg",
+    "runtime": 123,
+    "tagline": "The answers we seek are just outside our reach.",
+    "budget": 87500000,
+    "revenue": 127461872,
+    "cast": [
+      {
+        "name": "Brad Pitt",
+        "character": "Roy McBride"
+      },
+      {
+        "name": "Tommy Lee Jones",
+        "character": "H. Clifford McBride"
+      },
+      {
+        "name": "Liv Tyler",
+        "character": "Eve"
+      },
+      {
+        "name": "Ruth Negga",
+        "character": "Helen Lantos"
+      }
+    ],
+    "cinematographer": "Hoyte van Hoytema",
+    "composer": "Max Richter",
+    "keywords": [
+      "moon",
+      "planet mars",
+      "loss of loved one",
+      "astronaut",
+      "moon colony",
+      "solar system"
+    ],
+    "similar_titles": [
+      "Solaris",
+      "Moon",
+      "Interstellar"
+    ]
   },
   {
     "slug": "passengers",
@@ -936,7 +1676,44 @@
     "overview": "A spacecraft traveling to a distant colony planet and transporting thousands of people has a malfunction in its sleep chambers. As a result, two passengers are awakened 90 years early.",
     "tmdb_rating": 7.0,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/gHz4ZQytRs8YGrqFMwB3Vrr8pig.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/jK9S6HANSf2no64v1x1HxfcpmcA.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/jK9S6HANSf2no64v1x1HxfcpmcA.jpg",
+    "runtime": 116,
+    "tagline": "There is a reason they woke up.",
+    "budget": 110000000,
+    "revenue": 303144152,
+    "cast": [
+      {
+        "name": "Jennifer Lawrence",
+        "character": "Aurora Lane"
+      },
+      {
+        "name": "Chris Pratt",
+        "character": "Jim Preston"
+      },
+      {
+        "name": "Michael Sheen",
+        "character": "Arthur"
+      },
+      {
+        "name": "Laurence Fishburne",
+        "character": "Gus Mancuso"
+      }
+    ],
+    "cinematographer": "Rodrigo Prieto",
+    "composer": "Thomas Newman",
+    "keywords": [
+      "android",
+      "spacecraft",
+      "asteroid",
+      "isolation",
+      "shower",
+      "hibernation"
+    ],
+    "similar_titles": [
+      "Solaris",
+      "Moon",
+      "Gravity"
+    ]
   },
   {
     "slug": "triangle",
@@ -960,7 +1737,44 @@
     "overview": "When Jess sets sail on a yacht with a group of friends, she cannot shake the feeling that there is something wrong.",
     "tmdb_rating": 6.9,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/9wNgQTtCuzVoKEX3SeCgGzHZ9vU.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/cRlMrbc4Iof7vN0ZqHwJnMBYBLi.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/cRlMrbc4Iof7vN0ZqHwJnMBYBLi.jpg",
+    "runtime": 99,
+    "tagline": "Fear Comes in Waves",
+    "budget": 12000000,
+    "revenue": 1594955,
+    "cast": [
+      {
+        "name": "Melissa George",
+        "character": "Jess"
+      },
+      {
+        "name": "Liam Hemsworth",
+        "character": "Victor"
+      },
+      {
+        "name": "Emma Lung",
+        "character": "Heather"
+      },
+      {
+        "name": "Rachael Carpani",
+        "character": "Sally"
+      }
+    ],
+    "cinematographer": "Robert Humphreys",
+    "composer": "Christian Henson",
+    "keywords": [
+      "florida",
+      "ship",
+      "ocean",
+      "key",
+      "autism",
+      "ghost ship"
+    ],
+    "similar_titles": [
+      "Event Horizon",
+      "Disturbing Behavior",
+      "Old"
+    ]
   },
   {
     "slug": "midnight-special",
@@ -984,7 +1798,44 @@
     "overview": "A father and son go on the run after the dad learns his child possesses special powers.",
     "tmdb_rating": 6.3,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/23COMNwqP8q4rWPtLGTBuCD3LnT.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/hgDRq1l4ATxwufWjILKsYtglbI6.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/hgDRq1l4ATxwufWjILKsYtglbI6.jpg",
+    "runtime": 112,
+    "tagline": "He's not like us.",
+    "budget": 18000000,
+    "revenue": 7112282,
+    "cast": [
+      {
+        "name": "Michael Shannon",
+        "character": "Roy Tomlin"
+      },
+      {
+        "name": "Jaeden Martell",
+        "character": "Alton Meyer"
+      },
+      {
+        "name": "Joel Edgerton",
+        "character": "Lucas"
+      },
+      {
+        "name": "Kirsten Dunst",
+        "character": "Sarah Tomlin"
+      }
+    ],
+    "cinematographer": "Adam Stone",
+    "composer": "David Wingo",
+    "keywords": [
+      "helicopter",
+      "government",
+      "chase",
+      "parent child relationship",
+      "gas station",
+      "hostage"
+    ],
+    "similar_titles": [
+      "Superman/Batman: Public Enemies",
+      "Close Encounters of the Third Kind",
+      "Fire and Ice"
+    ]
   },
   {
     "slug": "archive",
@@ -1008,7 +1859,43 @@
     "overview": "2038: George Almore is working on a true human-equivalent AI, and his latest prototype is almost ready. This sensitive phase is also the riskiest as he has a goal that must be hidden at all costs—being reunited with his dead wife.",
     "tmdb_rating": 6.4,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/u9YEh2xVAPVTKoaMNlB5tH6pXkm.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/hmz9ySdCqW9FiHpM9JdSCkjQzFA.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/hmz9ySdCqW9FiHpM9JdSCkjQzFA.jpg",
+    "runtime": 109,
+    "tagline": "Death is not the end",
+    "revenue": 243279,
+    "cast": [
+      {
+        "name": "Theo James",
+        "character": "George Almore"
+      },
+      {
+        "name": "Stacy Martin",
+        "character": "Jules Almore / J3 / J2 (voice)"
+      },
+      {
+        "name": "Rhona Mitra",
+        "character": "Simone"
+      },
+      {
+        "name": "Peter Ferdinando",
+        "character": "Tagg"
+      }
+    ],
+    "cinematographer": "Laurie Rose",
+    "composer": "Steven Price",
+    "keywords": [
+      "android",
+      "jealousy",
+      "artificial intelligence (a.i.)",
+      "isolation",
+      "memory",
+      "transhumanism"
+    ],
+    "similar_titles": [
+      "Life Like",
+      "Wifelike",
+      "Simulant"
+    ]
   },
   {
     "slug": "the-signal",
@@ -1032,7 +1919,43 @@
     "overview": "On a road trip, Nic and two friends are drawn to an isolated area by a computer genius. When everything suddenly goes dark, Nic regains consciousness – only to find himself in a waking nightmare.",
     "tmdb_rating": 6.0,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/oxZh9qhkxfOczKmTang0j9a06Bx.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/r5v3gzfxtnO9bKebs5Ujee6LLP1.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/r5v3gzfxtnO9bKebs5Ujee6LLP1.jpg",
+    "runtime": 97,
+    "tagline": "R U Agitated?",
+    "budget": 4000000,
+    "revenue": 2665322,
+    "cast": [
+      {
+        "name": "Brenton Thwaites",
+        "character": "Nic Eastman"
+      },
+      {
+        "name": "Olivia Cooke",
+        "character": "Haley Peterson"
+      },
+      {
+        "name": "Beau Knapp",
+        "character": "Jonah Breck"
+      },
+      {
+        "name": "Laurence Fishburne",
+        "character": "Dr. Wallace Damon"
+      }
+    ],
+    "cinematographer": "David Lanzenberg",
+    "composer": "Nima Fakhrara",
+    "keywords": [
+      "hacker",
+      "virtual reality",
+      "road trip",
+      "super power",
+      "secret laboratory"
+    ],
+    "similar_titles": [
+      "The Zero Theorem",
+      "57 Seconds",
+      "eXistenZ"
+    ]
   },
   {
     "slug": "timecrimes",
@@ -1056,7 +1979,44 @@
     "overview": "A man accidentally gets into a time machine and travels back in time nearly an hour. Finding himself will be the first of a series of disasters of unforeseeable consequences.",
     "tmdb_rating": 7.0,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/anA2hEvG5SWrYETwcJ1SUPUfKDz.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/zdxQRP7mzczMJBwKnv8MCPRq7rQ.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/zdxQRP7mzczMJBwKnv8MCPRq7rQ.jpg",
+    "runtime": 92,
+    "tagline": "A trip back in time from the present to...",
+    "budget": 2600000,
+    "revenue": 553198,
+    "cast": [
+      {
+        "name": "Karra Elejalde",
+        "character": "Héctor"
+      },
+      {
+        "name": "Candela Fernández",
+        "character": "Clara"
+      },
+      {
+        "name": "Bárbara Goenaga",
+        "character": "La chica del bosque"
+      },
+      {
+        "name": "Nacho Vigalondo",
+        "character": "El Joven"
+      }
+    ],
+    "cinematographer": "Flavio Martínez Labiano",
+    "composer": "Eugenio Mira",
+    "keywords": [
+      "scissors",
+      "time travel",
+      "radio",
+      "surrealism",
+      "bicycle",
+      "woods"
+    ],
+    "similar_titles": [
+      "57 Seconds",
+      "Enter Nowhere",
+      "Frankenstein Unbound"
+    ]
   },
   {
     "slug": "europa-report",
@@ -1080,7 +2040,43 @@
     "overview": "A crew travels to Europa, Jupiter’s icy moon, to investigate signs of life in its subsurface ocean, but disaster cuts them off from Earth, leading to a tense and dangerous exploration.",
     "tmdb_rating": 6.3,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/9qngWwy9ijFgpz8JqdadOSgKcWR.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/tbsfaBjiAW5vfrV06R8KCOzVOYy.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/tbsfaBjiAW5vfrV06R8KCOzVOYy.jpg",
+    "runtime": 90,
+    "tagline": "Fear. Sacrifice. Contact.",
+    "revenue": 125687,
+    "cast": [
+      {
+        "name": "Anamaria Marinca",
+        "character": "Rosa Dasque"
+      },
+      {
+        "name": "Michael Nyqvist",
+        "character": "Andrei Blok"
+      },
+      {
+        "name": "Sharlto Copley",
+        "character": "James Corrigan"
+      },
+      {
+        "name": "Daniel Wu",
+        "character": "William Xu"
+      }
+    ],
+    "cinematographer": "Enrique Chediak",
+    "composer": "Bear McCreary",
+    "keywords": [
+      "spacecraft",
+      "jupiter",
+      "space travel",
+      "extraterrestrial life form",
+      "found footage",
+      "space adventure"
+    ],
+    "similar_titles": [
+      "Pitch Black",
+      "Spaceman",
+      "Voyagers"
+    ]
   },
   {
     "slug": "the-vast-of-night",
@@ -1104,7 +2100,42 @@
     "overview": "At the dawn of the space-race, two radio-obsessed teens discover a strange frequency over the airwaves in what becomes the most important night of their lives and in the history of their small town.",
     "tmdb_rating": 6.6,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/lVSMgZUBE4XTVaPBEBAczre4f1W.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/q2P9lYkctl5Ory71HEBMaFxbVlD.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/q2P9lYkctl5Ory71HEBMaFxbVlD.jpg",
+    "runtime": 91,
+    "tagline": "There's something in the sky.",
+    "cast": [
+      {
+        "name": "Sierra McCormick",
+        "character": "Fay Crocker"
+      },
+      {
+        "name": "Jake Horowitz",
+        "character": "Everett"
+      },
+      {
+        "name": "Bruce Davis",
+        "character": "Billy (voice)"
+      },
+      {
+        "name": "Gail Cronauer",
+        "character": "Mabel Blanche"
+      }
+    ],
+    "cinematographer": "M.I. Littin-Menz",
+    "composer": "Erick Alexander",
+    "keywords": [
+      "small town",
+      "new mexico",
+      "basketball",
+      "ufo",
+      "tape recorder",
+      "radio show"
+    ],
+    "similar_titles": [
+      "Fire in the Sky",
+      "The Andromeda Strain",
+      "Frequency"
+    ]
   },
   {
     "slug": "mr-nobody",
@@ -1128,7 +2159,44 @@
     "overview": "Nemo Nobody leads an ordinary existence with his wife and 3 children; one day, he wakes up as a mortal centenarian in the year 2092.",
     "tmdb_rating": 7.8,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/y9zcjxEilWr44c4vJbEaLTgE0Uw.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/qNkIONc4Rgmzo23ph7qWp9QfVnW.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/qNkIONc4Rgmzo23ph7qWp9QfVnW.jpg",
+    "runtime": 141,
+    "tagline": "Nothing is real, everything is possible.",
+    "budget": 47000000,
+    "revenue": 2331721,
+    "cast": [
+      {
+        "name": "Jared Leto",
+        "character": "Nemo Nobody (Adult / Old)"
+      },
+      {
+        "name": "Sarah Polley",
+        "character": "Adult Elise"
+      },
+      {
+        "name": "Diane Kruger",
+        "character": "Adult Anna"
+      },
+      {
+        "name": "Linh-Dan Pham",
+        "character": "Adult Jean"
+      }
+    ],
+    "cinematographer": "Christophe Beaucarne",
+    "composer": "Pierre van Dormael",
+    "keywords": [
+      "time travel",
+      "surrealism",
+      "time",
+      "choice",
+      "free will",
+      "multiple storylines"
+    ],
+    "similar_titles": [
+      "Primer",
+      "Her",
+      "2:22"
+    ]
   },
   {
     "slug": "solaris-2002",
@@ -1152,6 +2220,43 @@
     "overview": "A troubled psychologist is sent to investigate the crew of an isolated research station orbiting a bizarre planet.",
     "tmdb_rating": 6.0,
     "backdrop_url": "https://image.tmdb.org/t/p/w1280/avjG5EPgWXyLvsUId6hEn0iqT4A.jpg",
-    "poster_url": "https://image.tmdb.org/t/p/w500/drdrB1hEZmzFlK1xtW5HMxK3LUJ.jpg"
+    "poster_url": "https://image.tmdb.org/t/p/w500/drdrB1hEZmzFlK1xtW5HMxK3LUJ.jpg",
+    "runtime": 99,
+    "tagline": "How far will you go for a second chance?",
+    "budget": 47000000,
+    "revenue": 30002758,
+    "cast": [
+      {
+        "name": "George Clooney",
+        "character": "Chris Kelvin"
+      },
+      {
+        "name": "Natascha McElhone",
+        "character": "Rheya"
+      },
+      {
+        "name": "Viola Davis",
+        "character": "Gordon"
+      },
+      {
+        "name": "Jeremy Davies",
+        "character": "Snow"
+      }
+    ],
+    "cinematographer": "Steven Soderbergh",
+    "composer": "Cliff Martinez",
+    "keywords": [
+      "loss of sense of reality",
+      "based on novel or book",
+      "loss of loved one",
+      "clone",
+      "hallucination",
+      "space travel"
+    ],
+    "similar_titles": [
+      "Moon",
+      "Stowaway",
+      "Arrival"
+    ]
   }
 ]
