@@ -224,6 +224,18 @@
         "timestamp": "2026-12-20T02:57:41.159158+00:00",
         "reason": "Script generation failed (ALLOW_FALLBACK_PUBLISH=False): Gemini generation failed after 3 attempts: 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInf"
       }
+    ],
+    "2026-12-20": [
+      {
+        "network": "youtube",
+        "slug": "source-code",
+        "status": "published",
+        "timestamp": "2026-12-20T14:09:30.418766+00:00",
+        "video_id": "z_8X5YS8Lr4",
+        "watch_url": "https://www.youtube.com/watch?v=z_8X5YS8Lr4",
+        "privacy_status": "public",
+        "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
+      }
     ]
   }
 }

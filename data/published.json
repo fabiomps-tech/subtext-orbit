@@ -194,6 +194,20 @@
       "verdict": "Hidden Gem",
       "published_date_brt": "2026-12-18",
       "published_at": "2026-12-18T14:02:36.311899+00:00"
+    },
+    {
+      "slug": "source-code",
+      "movie_title": "Source Code",
+      "year": 2011,
+      "video_id": "z_8X5YS8Lr4",
+      "watch_url": "https://www.youtube.com/watch?v=z_8X5YS8Lr4",
+      "privacy_status": "public",
+      "title_used": "Source Code (2011), Reconsidered",
+      "scorecard_average": 8.8,
+      "verdict": "Hidden Gem",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2026-12-20",
+      "published_at": "2026-12-20T14:09:30.418314+00:00"
     }
   ]
 }
