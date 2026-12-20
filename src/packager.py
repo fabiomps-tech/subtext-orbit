@@ -73,6 +73,10 @@ def build_youtube_package(slug: str, cloud_mode: bool | None = None) -> Path:
         else f"This video is an original analytical essay in the '{CHANNEL_NICHE}' series. "
         f"Brief muted trailer excerpts are used solely as visual reference under fair use commentary."
     )
+    sources = "Film data: TMDb. This product uses the TMDB API but is not endorsed or certified by TMDB."
+    wiki_url = (brief.get("wikipedia") or {}).get("url", "")
+    if wiki_url:
+        sources += f"\nBackground reference: Wikipedia (CC BY-SA 4.0), {wiki_url}"
     catalog_line = f"\nExplore our full sci-fi dossier catalog: {SITE_URL}\n" if SITE_URL else ""
 
     description = (
@@ -92,6 +96,7 @@ def build_youtube_package(slug: str, cloud_mode: bool | None = None) -> Path:
         f"Studio / Distributor: {studio}\n\n"
         f"TRANSFORMATIVE COMMENTARY NOTICE\n"
         f"{visual_notice}\n\n"
+        f"SOURCES\n{sources}\n\n"
         f"#SciFiMovies #UnderratedSciFi #MindBendingMovies #{slug.replace('-', '')}"
     )
 

@@ -9,11 +9,13 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from .config import BASE_DIR, MUSIC_DIR, SITE_URL, YT_CHANNEL_ID, YT_DAILY_LIMIT
+from .config import BASE_DIR, MIN_PENDING_QUEUE, MUSIC_DIR, SITE_URL, YT_CHANNEL_ID, YT_DAILY_LIMIT
 from .state import get_today_publish_count, load_published, load_social_log, today_brt
 
 GITHUB_API = "https://api.github.com"
 REPORT_LABEL = "daily-report"
+FAILURE_WINDOW_DAYS = 3
+FAILURE_STATUSES = {"paused_channel_mismatch", "skipped_missing_oauth"}
 
 
 def _gh_request(
@@ -82,6 +84,27 @@ def _audit_workflows_24h(repo: str, token: str) -> tuple[dict[str, dict[str, int
     return counts, failures
 
 
+def _recent_publish_failures(social_log: dict[str, Any]) -> list[dict[str, Any]]:
+    """Group failures logged in the last days by slug and status, most recent first."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=FAILURE_WINDOW_DAYS)).isoformat()
+    grouped: dict[tuple[str, str], dict[str, Any]] = {}
+    for entries in social_log.get("daily", {}).values():
+        for entry in entries:
+            status = str(entry.get("status", ""))
+            stamp = str(entry.get("timestamp", ""))
+            if not (status.startswith("failed") or status in FAILURE_STATUSES) or stamp < cutoff:
+                continue
+            slug = str(entry.get("slug", "?"))
+            info = grouped.setdefault(
+                (slug, status), {"slug": slug, "status": status, "count": 0, "last": "", "reason": ""}
+            )
+            info["count"] += 1
+            if stamp >= info["last"]:
+                info["last"] = stamp
+                info["reason"] = " ".join(str(entry.get("reason", "")).split())[:200]
+    return sorted(grouped.values(), key=lambda i: i["last"], reverse=True)
+
+
 def run_daily_report(dry_run: bool = False) -> dict[str, Any]:
     """Audit last 24h runs, publications, paused networks, and site HTTP; open GitHub Issue."""
     day_brt = today_brt()
@@ -120,8 +143,8 @@ def run_daily_report(dry_run: bool = False) -> dict[str, Any]:
                     for it in q_items
                     if it.get("enabled", True) and it.get("status", "pending") not in {"published", "uploaded_unlisted"}
                 )
-                if pending_enabled < 5:
-                    attention.append(f"Fila baixa em queue.json: apenas {pending_enabled} filme(s) pendente(s)")
+                if pending_enabled < MIN_PENDING_QUEUE:
+                    attention.append(f"Fila baixa em queue.json: apenas {pending_enabled} filme(s) pendente(s) (mínimo {MIN_PENDING_QUEUE})")
         except Exception:
             pass
 
@@ -134,13 +157,9 @@ def run_daily_report(dry_run: bool = False) -> dict[str, Any]:
     if music_count == 0:
         attention.append("Nenhuma trilha de fundo encontrada em assets/music/ (vídeos saindo só com narração)")
 
-    fallback_today = [
-        it.get("movie_title", it.get("slug", "?"))
-        for it in today_items
-        if it.get("generation_source") == "deterministic_fallback"
-    ]
-    if fallback_today:
-        attention.append(f"Publicação(ões) de hoje gerada(s) via fallback sem IA: {', '.join(fallback_today)}")
+    publish_failures = _recent_publish_failures(social_log)
+    for info in publish_failures:
+        attention.append(f"{info['count']}x `{info['status']}` em **{info['slug']}** (últimos {FAILURE_WINDOW_DAYS} dias)")
 
     n_att = len(attention)
     if n_att == 0:
@@ -163,6 +182,11 @@ def run_daily_report(dry_run: bool = False) -> dict[str, Any]:
         for net, info in paused_networks.items()
     ] or ["- Nenhuma rede pausada."]
 
+    failure_lines = [
+        f"- ❌ **{i['slug']}** `{i['status']}` ({i['count']}x, última em {i['last'][:16]} UTC): {i['reason']}"
+        for i in publish_failures
+    ] or ["- Nenhuma falha registrada."]
+
     att_lines = [f"- ⚠️ {a}" for a in attention] or ["- ✅ Nenhum ponto de atenção."]
 
     body = "\n".join(
@@ -175,6 +199,9 @@ def run_daily_report(dry_run: bool = False) -> dict[str, Any]:
             "",
             "### Pontos de atenção",
             *att_lines,
+            "",
+            f"### Falhas de publicação (últimos {FAILURE_WINDOW_DAYS} dias)",
+            *failure_lines,
             "",
             "### Workflows (últimas 24h)",
             *wf_lines,

@@ -1,23 +1,19 @@
-"""Sci-fi video essay script generation via the Google GenAI Interactions API."""
+"""Sci-fi video essay scripts without AI: authored JSON first, deterministic builder second."""
 
 from __future__ import annotations
 
 import json
+import random
 import re
-import time
 import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from google import genai
-from google.genai import types
-
+from . import script_banks as banks
 from .config import (
     BLOCK_TITLES,
     CHANNEL_NICHE,
-    GEMINI_API_KEY,
-    GEMINI_MODEL,
     MAX_CLIP_DURATION,
     MIN_CLIP_DURATION,
     MIN_ORIGINAL_VISUAL_RATIO,
@@ -25,6 +21,7 @@ from .config import (
     SCORECARD_METRICS,
     SCORECARD_VERDICTS,
     SCRIPT_BLOCKS,
+    SCRIPTS_DIR,
     VISUAL_TYPES,
     get_project_dir,
 )
@@ -41,101 +38,16 @@ FORBIDDEN_CLICHES = [
     "buckle up",
 ]
 
-SCRIPT_RESPONSE_SCHEMA: dict[str, Any] = {
-    "type": "object",
-    "properties": {
-        "title_options": {
-            "type": "array",
-            "items": {"type": "string"},
-            "description": "3 high-CTR YouTube titles in English tailored to underrated sci-fi fans.",
-        },
-        "thumb_hook": {
-            "type": "string",
-            "description": "Punchy 2-to-4 word uppercase thumbnail hook in English (do not repeat movie title).",
-        },
-        "segments": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "id": {"type": "string"},
-                    "block": {"type": "string", "enum": SCRIPT_BLOCKS},
-                    "narration": {"type": "string"},
-                    "visual_type": {"type": "string", "enum": VISUAL_TYPES},
-                    "on_screen_text": {"type": "string"},
-                    "clip_duration_max": {"type": "number"},
-                    "concept_points": {
-                        "type": "array",
-                        "items": {"type": "string"},
-                    },
-                },
-                "required": [
-                    "id",
-                    "block",
-                    "narration",
-                    "visual_type",
-                    "on_screen_text",
-                    "clip_duration_max",
-                ],
-            },
-        },
-        "scorecard": {
-            "type": "object",
-            "properties": {
-                "scores": {
-                    "type": "object",
-                    "properties": {
-                        "Concept & Worldbuilding": {"type": "number"},
-                        "Mind-Bend Factor": {"type": "number"},
-                        "Pacing & Tension": {"type": "number"},
-                        "Rewatch Value": {"type": "number"},
-                    },
-                    "required": SCORECARD_METRICS,
-                },
-                "verdict": {"type": "string", "enum": SCORECARD_VERDICTS},
-                "verdict_summary": {"type": "string"},
-            },
-            "required": ["scores", "verdict", "verdict_summary"],
-        },
-    },
-    "required": ["title_options", "segments", "scorecard"],
-}
-
-SYSTEM_PROMPT = f"""You are the lead writer for an analytical English-language YouTube channel focused on "{CHANNEL_NICHE}".
-Your voiceover style is sharp, understated, atmospheric, and deeply informed about cinema craft and speculative fiction — closer to Every Frame a Painting meets a late-night sci-fi dossier.
-
-STRICT EDITORIAL RULES:
-1. Target an 8 to 10 minute video (~1,250 to 1,450 words across 24 to 30 segments).
-2. Write natural spoken English. NEVER use generic AI filler or clichés such as: {", ".join(FORBIDDEN_CLICHES)}.
-3. Follow the exact 6-block progression in order:
-   - hook (0-20s: 1-2 crisp segments explaining why almost nobody saw this film and why it hits harder than its reputation)
-   - premise_no_spoilers (set up the premise and central stakes WITHOUT spoiling twists or the ending)
-   - why_it_was_overlooked (release context, studio marketing misses, budget scale, or bad timing)
-   - concept_breakdown (deep analysis of the core sci-fi premise, rules, paradox, or worldbuilding)
-   - craft_and_tension (directing choices, performances, cinematography, sound design, pacing)
-   - verdict (final takeaway + explicit discussion of the Sci-Fi Scorecard and final verdict seal)
-4. Ground the analysis directly in the creator's thesis, notes, and release context from brief.json.
-5. Visual variety & Anti-Content-ID rules:
-   - Use all visual types strategically: title_card (early), trailer_clip, still_zoom, concept_card (especially in concept_breakdown), quote_card, and scorecard (in verdict).
-   - At least 50% of segments MUST use authored/original visuals (title_card, concept_card, quote_card, scorecard, still_zoom).
-   - Every segment's clip_duration_max MUST be <= 4.5 (between 3.0 and 4.5).
-   - For concept_card segments, include 3-4 concise bullet strings in concept_points.
-   - Keep on_screen_text concise (<= 110 chars) so it renders cleanly inside 1920x1080 HUD cards.
-6. Provide 3 strong, curiosity-driven English YouTube title options (high CTR, honest, no clickbait lies) and a punchy 2-to-4 word `thumb_hook` for the thumbnail (without repeating the movie title).
-"""
-
-
-def _strip_json_fences(raw_text: str) -> str:
-    """Remove optional markdown code fences around JSON output."""
-    cleaned = raw_text.strip()
-    if cleaned.startswith("```"):
-        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
-        cleaned = re.sub(r"\s*```$", "", cleaned)
-    return cleaned.strip()
+MAX_ON_SCREEN_CHARS = 110
+MIN_SEGMENTS = 18
+MAX_SEGMENTS = 24
+# en-US-ChristopherNeural at -5% measured ~152 words/min, so this range lands between 6.7 and 8.1 min.
+TARGET_MIN_WORDS = 1030
+TARGET_MAX_WORDS = 1230
 
 
 def _validate_and_normalize_script(data: dict[str, Any], brief: dict[str, Any]) -> dict[str, Any]:
-    """Enforce block order, clip duration caps, required cards, and >=45% original visuals."""
+    """Enforce block order, clip duration caps, required cards, and >=50% original visuals."""
     raw_segments = data.get("segments")
     if not isinstance(raw_segments, list) or not raw_segments:
         raise ValueError("Generated script contains no segments.")
@@ -161,7 +73,7 @@ def _validate_and_normalize_script(data: dict[str, Any], brief: dict[str, Any]) 
         if not narration:
             continue
 
-        on_screen = str(seg.get("on_screen_text", "")).strip() or narration[:90]
+        on_screen = _clip(str(seg.get("on_screen_text", "")).strip() or narration)
         concept_points = seg.get("concept_points")
         if isinstance(concept_points, list):
             concept_points = [str(p).strip() for p in concept_points if str(p).strip()][:4]
@@ -206,7 +118,7 @@ def _validate_and_normalize_script(data: dict[str, Any], brief: dict[str, Any]) 
         target = next((s for s in reversed(segments) if s["block"] == "verdict"), segments[-1])
         target["visual_type"] = "scorecard"
 
-    # Enforce >= 45% original visual ratio across segments
+    # Enforce >= 50% original visual ratio across segments
     min_original_count = max(1, int(len(segments) * MIN_ORIGINAL_VISUAL_RATIO + 0.9999))
     original_count = sum(1 for s in segments if s["visual_type"] in ORIGINAL_VISUAL_TYPES)
     if original_count < min_original_count:
@@ -275,208 +187,327 @@ def _validate_and_normalize_script(data: dict[str, Any], brief: dict[str, Any]) 
 
 
 def _build_varied_thumb_hook(title: str, slug: str) -> str:
-    """Return a short deterministic 2-to-4 word high-CTR thumbnail hook."""
-    hooks = [
-        "ZERO HYPE. PURE GENIUS.",
-        "MIND-BENDING PUZZLE",
-        "THE ENDING CHANGES ALL",
-        "FORGOTTEN SCI-FI GEM",
-        "SMARTEST SCI-FI TWIST",
-        "PURE PARANOIA CRAFT",
-    ]
-    seed = (slug or title).strip().lower().encode("utf-8")
-    return hooks[zlib.crc32(seed) % len(hooks)]
+    """Return a deterministic neutral thumbnail hook for authored scripts that omit one."""
+    hooks = banks.THUMB_HOOKS["general"]
+    return hooks[_seed(slug or title) % len(hooks)]
 
 
-def _build_varied_titles(title: str, year: int, subgenre: str, slug: str) -> list[str]:
-    """Return 3 deterministic, varied high-CTR YouTube title options for a sci-fi essay."""
-    sg = re.sub(r"\bAi\b", "AI", subgenre.strip().title() or "Sci-Fi")
-    templates = [
-        f"Why {title} ({year}) Outsmarts Modern Sci-Fi",
-        f"The Disturbing Genius of {title} ({year})",
-        f"How {title} Quietly Redefined {sg}",
-        f"{title} ({year}): The Smartest {sg} You Missed",
-        f"Inside the Mind-Bending Puzzle of {title} ({year})",
-        f"Why {title} Hits Harder Today Than in {year}",
-        f"The Overlooked Sci-Fi Gem Nobody Talks About: {title}",
-        f"What Big-Budget Sci-Fi Gets Wrong — And {title} Nailed",
-    ]
-    seed = (slug or title).strip().lower().encode("utf-8")
-    idx = zlib.crc32(seed) % len(templates)
-    return [
-        templates[idx],
-        templates[(idx + 2) % len(templates)],
-        templates[(idx + 5) % len(templates)],
-    ]
+def _seed(slug: str) -> int:
+    """Stable per-film seed (identical on every machine and run)."""
+    return zlib.crc32(slug.strip().lower().encode("utf-8"))
+
+
+def _pick_family(subgenre: str) -> str:
+    """Map a free-form subgenre label to one of the phrase-bank families."""
+    for family, pattern in banks.FAMILY_PATTERNS:
+        if re.search(pattern, subgenre, re.IGNORECASE):
+            return family
+    return "general"
+
+
+def _clip(text: str, limit: int = MAX_ON_SCREEN_CHARS) -> str:
+    """Shorten text at a word boundary so it fits the HUD cards."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[: limit - 3].rsplit(" ", 1)[0].rstrip(",;:.") + "..."
+
+
+def _sentences(text: str) -> list[str]:
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[\"'A-Z0-9])", " ".join(text.split())) if s.strip()]
+
+
+def _clean(text: str, max_words: int = 80) -> str:
+    """Normalize external text: drop cliché sentences, cap length, end with punctuation."""
+    kept: list[str] = []
+    count = 0
+    for sentence in _sentences(text):
+        if any(c in sentence.lower() for c in FORBIDDEN_CLICHES):
+            continue
+        count += len(sentence.split())
+        if kept and count > max_words:
+            break
+        kept.append(sentence)
+    result = " ".join(kept)
+    return result if not result or result[-1] in ".!?\"'" else result + "."
+
+
+_VERB_OPENERS = (
+    "accumulates|asks|balances|builds|delays|demonstrates|explores|frames|holds|intercuts|proves|questions|"
+    "raises|refuses|shows|treats|uses|struggled|suffered|marks|turns|gradually \\w+s|quietly \\w+s"
+)
+_PARTICIPLE_OPENERS = (
+    "admired|based|compared|crafted|delayed|dismissed|grouped|lumped|made|marketed|often grouped|produced|"
+    "recut|released|shot|sold|treated"
+)
+_NOUN_FRAGMENT = re.compile(r"^(a |an )?(?=[\w\s,-]{0,30}?\b(release|film|feature|indie|gem|title)\b)", re.IGNORECASE)
+
+
+def _to_sentence(note: str) -> str:
+    """Turn a telegraphic queue note ('Uses practical sets.') into a spoken sentence."""
+    note = _clean(note, max_words=60)
+    lowered = note[:1].lower() + note[1:]
+    if re.match(rf"^({_VERB_OPENERS})\b", note, re.IGNORECASE):
+        return f"It {lowered}"
+    if re.match(rf"^({_PARTICIPLE_OPENERS})\b", note, re.IGNORECASE):
+        return f"It {'is' if lowered.startswith('based') else 'was'} {lowered}"
+    if note.lower().startswith("same director as"):
+        return f"It comes from the {lowered}"
+    return note
+
+
+def _why_sentence(why: str) -> str:
+    """Like _to_sentence, plus noun fragments such as 'A small release in 2016 with...'."""
+    sentence = _to_sentence(why)
+    if sentence[:3] != "It " and _NOUN_FRAGMENT.match(sentence) and not re.match(r"^(its|the)\b", sentence, re.I):
+        body = sentence[:1].lower() + sentence[1:]
+        return f"It was {body}" if re.match(r"^an? ", body) else f"It was a {body}"
+    return sentence
+
+
+def _join(items: list[str], conj: str = "and") -> str:
+    if len(items) < 2:
+        return "".join(items)
+    return f"{', '.join(items[:-1])}{',' if len(items) > 2 else ''} {conj} {items[-1]}"
+
+
+def _money(amount: int) -> str:
+    """Format dollars for narration: 15000000 -> '15 million dollars'."""
+    if amount >= 1_000_000_000:
+        return f"{amount / 1_000_000_000:.1f} billion dollars"
+    if amount >= 1_000_000:
+        return f"{amount / 1_000_000:.1f}".removesuffix(".0") + " million dollars"
+    return f"{round(amount, -3):,} dollars"
+
+
+def _money_segment(budget: int, revenue: int) -> tuple[str, str] | None:
+    """Compare budget and box office, stating only what the two figures support."""
+    if budget < 10_000 or revenue < 10_000:
+        return None
+    ratio = revenue / budget
+    if ratio < 1:
+        reading = "Theaters alone never returned the production cost, and that kind of number follows a film around for years."
+    elif ratio < 2.5:
+        reading = (
+            "That looks respectable until you remember that cinemas keep a share of every ticket "
+            "and marketing is paid for separately. It is not the sort of result that gets a film talked about."
+        )
+    else:
+        reading = (
+            "So people did pay to see it. Being overlooked, in this case, is less about money and more about "
+            "how rarely it comes up when the best of the genre is discussed."
+        )
+    narration = (
+        f"The numbers help. TMDb lists a budget of about {_money(budget)} and a worldwide gross of about "
+        f"{_money(revenue)}. {reading}"
+    )
+    return narration, f"BUDGET ${budget:,} // BOX OFFICE ${revenue:,}"
+
+
+def _wikipedia_context(extract: str) -> str:
+    """Keep only production/reception sentences; plot sentences could spoil the film."""
+    wanted = re.compile(
+        r"premiered|released|grossed|box office|budget|critics|reviews|award|nominat|filmed|principal photography",
+        re.IGNORECASE,
+    )
+    plot = re.compile(r"\b(follows|tells the story|stars|plot|set in|revolves|centers)\b", re.IGNORECASE)
+    picked = [s for s in _sentences(extract) if wanted.search(s) and not plot.search(s)]
+    return _clean(" ".join(picked[:2]), max_words=55)
+
+
+def _build_scorecard(brief: dict[str, Any], family: str, rng: random.Random) -> dict[str, Any]:
+    """Derive the scorecard from the TMDb rating plus the family emphasis and a small seeded spread."""
+    rating = float(brief.get("tmdb_rating", 0) or 0)
+    base = 8.4 if rating <= 0 else min(9.0, max(7.2, rating + 1.2))
+    scores = {
+        metric: round(min(9.6, max(6.5, base + offset + rng.choice((-0.2, -0.1, 0.0, 0.1, 0.2)))), 1)
+        for metric, offset in zip(SCORECARD_METRICS, banks.SCORE_OFFSETS[family])
+    }
+    average = round(sum(scores.values()) / len(scores), 1)
+    verdict = "Hidden Gem" if average >= 8.5 else ("Worth Streaming" if average >= 7.2 else "Skip")
+    return {"scores": scores, "average": average, "verdict": verdict}
 
 
 def build_deterministic_script(brief: dict[str, Any]) -> dict[str, Any]:
-    """Build a structured 6-block analytical script without paid AI calls (zero-credit fallback)."""
-    slug = str(brief.get("slug", "")).strip()
+    """Build a 6-block, 18-24 segment essay from the brief and the phrase banks, without any AI call."""
+    slug = str(brief.get("slug") or brief.get("movie_title") or "untitled")
     title = str(brief.get("movie_title", "Untitled Sci-Fi")).strip()
     year = int(brief.get("year", 2010))
-    director = str(brief.get("director", "the director")).strip()
-    studio = str(brief.get("studio", "an independent distributor")).strip()
-    subgenre = str(brief.get("sci_fi_subgenre", "sci-fi thriller")).strip()
-    why_overlooked = str(brief.get("why_overlooked", "It released quietly with minimal marketing.")).strip()
-    thesis = str(brief.get("my_thesis", "Its central speculative concept carries lasting tension.")).strip()
-    notes = [str(n).strip() for n in (brief.get("my_notes") or []) if str(n).strip()]
-    overview = str(brief.get("overview", "")).strip()
+    director = str(brief.get("director") or "the director").strip()
+    subgenre = str(brief.get("sci_fi_subgenre") or "sci-fi thriller").strip()
+    thesis = _clean(str(brief.get("my_thesis") or f"{title} follows its premise further than most films dare."))
+    why = _why_sentence(str(brief.get("why_overlooked") or "It released quietly with minimal marketing."))
+    overview = _clean(str(brief.get("overview") or ""))
+    notes = [_to_sentence(str(n)) for n in (brief.get("my_notes") or []) if str(n).strip()][:6]
+    notes = [n for n in notes if n]
 
-    while len(notes) < 3:
-        notes.append(f"Lean storytelling keeps the focus tightly on {subgenre} consequences.")
+    family = _pick_family(subgenre)
+    rng = random.Random(_seed(slug))
+    # "a {sg}" templates need a noun phrase that reads well after the article "a".
+    spoken_subgenre = f"{banks.FAMILY_LABELS[family]} story"
+    ctx: dict[str, Any] = {"t": title, "y": year, "d": director, "sg": spoken_subgenre}
+    title_subgenre = re.sub(r"\bAi\b", "AI", subgenre.title())
 
-    premise_extra = (
-        overview
-        if overview
-        else f"Directed by {director}, the story drops ordinary characters into an escalating {subgenre} anomaly where every rule has real human stakes."
-    )
+    def say(bank: list[str], **extra: Any) -> str:
+        return rng.choice(bank).format(**ctx, **extra)
 
-    extra_note = (
-        f" {notes[3]}"
-        if len(notes) > 3 and notes[3] and notes[3] not in {notes[0], notes[1], notes[2]}
-        else ""
-    )
-    hook_idx = zlib.crc32(((slug or title).strip().lower()).encode("utf-8")) % 4
-    hook_openers = [
-        (
-            f"Most big-budget sci-fi fades the moment the credits roll. "
-            f"Yet back in {year}, {title} delivered a razor-sharp {subgenre} premise with a fraction of the hype."
-        ),
-        (
-            f"Every decade produces a handful of cerebral sci-fi films that audiences sleep on at release. "
-            f"{title}, released in {year}, is one of the sharpest examples in modern genre cinema."
-        ),
-        (
-            f"You do not need a two-hundred-million-dollar spectacle to bend an audience's perception of reality. "
-            f"In {year}, director {director} proved that with {title} — a lean {subgenre} standout that demands a second look."
-        ),
-        (
-            f"Some sci-fi stories rely on noisy exposition. {title} trusts its audience enough to let paranoia, "
-            f"subtext, and strict speculative rules do the heavy lifting."
-        ),
+    lenses = rng.sample(banks.LENSES[family], len(banks.LENSES[family]))
+    if family != "general":
+        # Broader lenses at the bottom of the stack, used only when the family bank runs out.
+        lenses = rng.sample(banks.LENSES["general"], 3) + lenses
+    comments = rng.sample(banks.NOTE_COMMENTS, len(banks.NOTE_COMMENTS))
+    note_intros = rng.sample(banks.NOTE_INTROS[2:], len(banks.NOTE_INTROS) - 2)
+    still_or_quote = ["still_zoom", "quote_card"] if rng.random() < 0.5 else ["quote_card", "still_zoom"]
+
+    blocks: dict[str, list[dict[str, Any]]] = {name: [] for name in SCRIPT_BLOCKS}
+
+    def add(block: str, narration: str, visual: str, text: str, points: list[str] | None = None,
+            optional: bool = False) -> None:
+        blocks[block].append(
+            {
+                "block": block,
+                "narration": narration,
+                "visual_type": visual,
+                "on_screen_text": _clip(text),
+                "clip_duration_max": rng.choice((3.4, 3.6, 3.8, 4.0, 4.2, 4.4)),
+                "concept_points": points or [],
+                "optional": optional,
+            }
+        )
+
+    def add_lens(block: str, visual: str = "concept_card", optional: bool = False) -> None:
+        headline, points, paragraph = lenses.pop()
+        add(block, paragraph.format(**ctx), visual, headline, [p.format(**ctx) for p in points], optional)
+
+    def add_note(block: str, note: str, index: int) -> None:
+        intro = banks.NOTE_INTROS[rng.randrange(2)] if index == 0 else note_intros.pop()
+        add(block, f"{intro.format(note=note)} {comments.pop()}", still_or_quote[index % 2], note)
+
+    # 1. Hook
+    add("hook", f"{say(banks.FAMILY_HOOKS[family])} {say(banks.HOOKS)}", "title_card", f"{title.upper()} ({year})")
+    add("hook", say(banks.HOOK_PROMISES, thesis=thesis), "still_zoom", thesis)
+
+    # 2. Premise
+    if not overview:
+        overview = f"{title} is a {subgenre} directed by {director}, and it wastes little time before the rules change."
+    add("premise_no_spoilers", say(banks.PREMISE_INTROS, overview=overview), "still_zoom",
+        f"{title} ({year}) // Directed by {director}")
+    add("premise_no_spoilers", say(banks.PREMISE_REACTIONS), "still_zoom", f"PREMISE // {title_subgenre}", optional=True)
+    add_lens("premise_no_spoilers")
+
+    # 3. Why it was overlooked
+    add("why_it_was_overlooked", f"{say(banks.OVERLOOKED_INTROS, why=why)} {say(banks.OVERLOOKED_REACTIONS)}",
+        "quote_card", why)
+    if money := _money_segment(int(brief.get("budget") or 0), int(brief.get("revenue") or 0)):
+        add("why_it_was_overlooked", money[0], "still_zoom", money[1])
+    if context := _wikipedia_context(str((brief.get("wikipedia") or {}).get("extract") or "")):
+        add("why_it_was_overlooked", f"For the record, here is how Wikipedia sums up that history. {context}",
+            "still_zoom", context, optional=True)
+    add("why_it_was_overlooked", say(banks.EXPECTATION_PARAGRAPHS), "still_zoom",
+        f"{brief.get('studio') or title_subgenre} // {year}")
+
+    # 4. Concept breakdown (first half of the notes)
+    split = (len(notes) + 1) // 2
+    headline, points, paragraph = lenses.pop()
+    add("concept_breakdown", f"{say(banks.CONCEPT_SPOILER_NOTES)} {paragraph.format(**ctx)}", "concept_card",
+        headline, [p.format(**ctx) for p in points])
+    for i, note in enumerate(notes[:split]):
+        add_note("concept_breakdown", note, i)
+    add_lens("concept_breakdown")
+    keywords = [str(k) for k in (brief.get("keywords") or [])][:6]
+    if len(keywords) >= 2:
+        add("concept_breakdown", say(banks.KEYWORD_PARAGRAPHS, kw=_join(keywords)), "concept_card",
+            "HOW VIEWERS TAG IT", [k.capitalize() for k in keywords[:4]], optional=True)
+
+    # 5. Craft and tension (remaining notes, crew, cast)
+    add("craft_and_tension", say(banks.DIRECTION_PARAGRAPHS), "still_zoom", f"DIRECTED BY {director.upper()}")
+    for i, note in enumerate(notes[split:], start=split):
+        add_note("craft_and_tension", note, i)
+    dp, composer = str(brief.get("cinematographer") or ""), str(brief.get("composer") or "")
+    if dp or composer:
+        kind = "both" if dp and composer else ("dp" if dp else "mu")
+        credit = " // ".join(x for x in (f"CINEMATOGRAPHY: {dp}" if dp else "", f"MUSIC: {composer}" if composer else "") if x)
+        add("craft_and_tension", say(banks.CRAFT_CREW[kind], dp=dp, mu=composer), "still_zoom", credit)
+    cast = [c for c in (brief.get("cast") or []) if isinstance(c, dict) and c.get("name")][:4]
+    if cast:
+        def role(member: dict[str, Any]) -> str:
+            character = re.split(r"\s*/\s*|\s*\(", str(member.get("character") or ""))[0].strip()
+            return f"{member['name']} as {character}" if character else str(member["name"])
+        add("craft_and_tension", say(banks.CAST_PARAGRAPHS, cast=f"The cast includes {_join([role(c) for c in cast])}"),
+            "quote_card", "CAST // " + ", ".join(str(c["name"]) for c in cast))
+    if tagline := _clean(str(brief.get("tagline") or ""), max_words=25):
+        add("craft_and_tension", say(banks.TAGLINE_PARAGRAPHS, tag=tagline), "quote_card", tagline, optional=True)
+
+    # 6. Verdict
+    scorecard = _build_scorecard(brief, family, rng)
+    scores = scorecard["scores"]
+    best, worst = max(scores, key=scores.get), min(scores, key=scores.get)
+    runtime = int(brief.get("runtime") or 0)
+    runtime_line = f" {say(banks.RUNTIME_LINES, rt=runtime)}" if runtime else ""
+    add("verdict", say(banks.AUDIENCE_PARAGRAPHS) + runtime_line, "still_zoom", f"WHO IS {title.upper()} FOR?")
+    add("verdict", say(banks.SCORE_PARAGRAPHS, hi=best.replace("&", "and"), hiv=scores[best],
+                       lo=worst.replace("&", "and"), lov=scores[worst], avg=scorecard["average"],
+                       v=scorecard["verdict"]),
+        "scorecard", f"FINAL VERDICT: {scorecard['verdict'].upper()} // {title.upper()} ({year})")
+    if similar := [str(s) for s in (brief.get("similar_titles") or [])][:3]:
+        add("verdict", say(banks.SIMILAR_PARAGRAPHS, sim=_join(similar)), "quote_card", "WATCH NEXT // " + ", ".join(similar))
+    add("verdict", say(banks.CLOSINGS), "still_zoom", "SUBTEXT ORBIT // What did we miss?")
+
+    # Fit the length target: sparse briefs gain lenses, rich briefs lose optional segments.
+    def totals() -> tuple[int, int]:
+        segs = [s for name in SCRIPT_BLOCKS for s in blocks[name]]
+        return len(segs), sum(len(s["narration"].split()) for s in segs)
+
+    targets = ["craft_and_tension", "concept_breakdown"]
+    while lenses and (totals()[0] < MIN_SEGMENTS or totals()[1] < TARGET_MIN_WORDS) and totals()[0] < MAX_SEGMENTS:
+        add_lens(targets[len(lenses) % 2])
+    for name in ("craft_and_tension", "premise_no_spoilers", "concept_breakdown", "why_it_was_overlooked"):
+        for seg in [s for s in reversed(blocks[name]) if s["optional"]]:
+            count, words = totals()
+            if count <= MAX_SEGMENTS and words <= TARGET_MAX_WORDS:
+                break
+            blocks[name].remove(seg)
+
+    # Still short at the segment cap: lengthen two segments with unused reactions.
+    used = " ".join(s["narration"] for name in SCRIPT_BLOCKS for s in blocks[name])
+    spare = [
+        (target, line)
+        for pair in zip(
+            [("premise_no_spoilers", x) for x in banks.PREMISE_REACTIONS if x not in used][:3],
+            [("why_it_was_overlooked", x) for x in banks.OVERLOOKED_REACTIONS if x not in used][:3],
+        )
+        for target, line in pair
     ]
+    while spare and totals()[1] < TARGET_MIN_WORDS:
+        target, line = spare.pop(0)
+        blocks[target][-1]["narration"] += f" {line}"
 
-    raw_segments = [
-        {
-            "block": "hook",
-            "narration": hook_openers[hook_idx],
-            "visual_type": "title_card",
-            "on_screen_text": f"{title.upper()} ({year}) // OVERLOOKED {subgenre.upper()}",
-            "clip_duration_max": 4.2,
-        },
-        {
-            "block": "hook",
-            "narration": f"Here is why {title} deserves a spot at the top of your watchlist, without spoiling its biggest turns.",
-            "visual_type": "trailer_clip",
-            "on_screen_text": f"{thesis[:105]}",
-            "clip_duration_max": 4.0,
-        },
-        {
-            "block": "premise_no_spoilers",
-            "narration": (
-                f"Keeping things strictly spoiler-free: {premise_extra} "
-                f"What makes the setup immediately gripping is how grounded the characters feel before the speculative premise tightens around them."
-            ),
-            "visual_type": "still_zoom",
-            "on_screen_text": f"PREMISE (NO SPOILERS): {title} ({year}) — {subgenre.title()}",
-            "clip_duration_max": 4.2,
-        },
-        {
-            "block": "why_it_was_overlooked",
-            "narration": (
-                f"So why did {title} fly under the radar when it arrived in {year}? "
-                f"{why_overlooked} Released through {studio}, it never got the massive promotional push reserved for franchise sequels."
-            ),
-            "visual_type": "quote_card",
-            "on_screen_text": why_overlooked[:110],
-            "clip_duration_max": 4.2,
-        },
-        {
-            "block": "concept_breakdown",
-            "narration": (
-                f"At its core, {title} works because {thesis} "
-                f"Instead of drowning the audience in empty jargon, {director} treats the sci-fi premise as a strict set of dramatic rules."
-            ),
-            "visual_type": "concept_card",
-            "on_screen_text": thesis[:105],
-            "clip_duration_max": 4.4,
-            "concept_points": notes[:4],
-        },
-        {
-            "block": "concept_breakdown",
-            "narration": (
-                f"Look closely at how those ideas stack together: {notes[0]} "
-                f"And just as importantly, {notes[1]}"
-            ),
-            "visual_type": "still_zoom",
-            "on_screen_text": notes[0][:105],
-            "clip_duration_max": 4.2,
-        },
-        {
-            "block": "craft_and_tension",
-            "narration": (
-                f"What elevates {title} beyond a clever Wikipedia summary is pure filmmaking craft. "
-                f"{notes[2]} Every scene uses restraint, pacing, and atmosphere to earn real suspense."
-            ),
-            "visual_type": "quote_card",
-            "on_screen_text": notes[2][:108],
-            "clip_duration_max": 4.2,
-        },
-        {
-            "block": "craft_and_tension",
-            "narration": (
-                f"Even on a modest scale, {director} builds dread through framing, sound texture, and choices that force the viewer to pay attention to small details."
-                f"{extra_note}"
-            ),
-            "visual_type": "trailer_clip",
-            "on_screen_text": f"Directed by {director} // {studio}",
-            "clip_duration_max": 4.0,
-        },
-        {
-            "block": "verdict",
-            "narration": (
-                f"On the Subtext Orbit Scorecard, {title} scores high for concept, mind-bend payoff, tension, and rewatch value. "
-                f"If you want smart {subgenre} cinema that respects your intelligence, this one is an easy Hidden Gem."
-            ),
-            "visual_type": "scorecard",
-            "on_screen_text": f"FINAL VERDICT: HIDDEN GEM — {title.upper()} ({year})",
-            "clip_duration_max": 4.5,
-        },
-    ]
-
-    rating = float(brief.get("tmdb_rating", 0) or 0)
-    base_score = 8.6 if rating <= 0 else round(min(9.5, max(7.6, rating + 1.2)), 1)
-
-    scores_map = {
-        "Concept & Worldbuilding": min(9.6, round(base_score + 0.4, 1)),
-        "Mind-Bend Factor": min(9.5, round(base_score + 0.3, 1)),
-        "Pacing & Tension": base_score,
-        "Rewatch Value": min(9.6, round(base_score + 0.5, 1)),
-    }
-    avg_score = round(sum(scores_map.values()) / len(scores_map), 1)
-    verdict = "Hidden Gem" if avg_score >= 8.5 else ("Worth Streaming" if avg_score >= 7.2 else "Skip")
+    family_titles = rng.sample(banks.TITLES_FAMILY[family], 2)
+    general_title = rng.choice(banks.TITLES_GENERAL)
+    title_templates = [general_title, *family_titles] if rng.random() < 0.4 else [*family_titles, general_title]
 
     payload = {
-        "title_options": _build_varied_titles(title, year, subgenre, slug),
-        "thumb_hook": _build_varied_thumb_hook(title, slug),
-        "segments": raw_segments,
-        "scorecard": {
-            "scores": scores_map,
-            "verdict": verdict,
-            "verdict_summary": thesis[:140],
-        },
+        "title_options": [tpl.format(t=title, y=year) for tpl in title_templates],
+        "thumb_hook": rng.choice(banks.THUMB_HOOKS[family]),
+        "segments": [s for name in SCRIPT_BLOCKS for s in blocks[name]],
+        "scorecard": {"scores": scores, "verdict": scorecard["verdict"], "verdict_summary": _clip(thesis, 140)},
     }
     return _validate_and_normalize_script(payload, brief)
 
 
-def generate_script(
-    slug: str,
-    model: str | None = None,
-    force: bool = False,
-    allow_fallback: bool = False,
-) -> Path:
-    """Generate script.json from brief.json via Gemini Interactions API (with optional zero-AI fallback)."""
+def _load_authored_script(slug: str, brief: dict[str, Any]) -> dict[str, Any] | None:
+    """Load and validate scripts/<slug>.json when the creator wrote one."""
+    path = SCRIPTS_DIR / f"{slug}.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(data, dict):
+        raise ValueError(f"{path.name} must contain a JSON object.")
+    return _validate_and_normalize_script(data, brief)
+
+
+def generate_script(slug: str, force: bool = False) -> Path:
+    """Write projects/<slug>/script.json: authored JSON first, deterministic builder second."""
     project_dir = get_project_dir(slug)
     brief_path = project_dir / "brief.json"
     script_path = project_dir / "script.json"
@@ -489,79 +520,29 @@ def generate_script(
         )
 
     brief = json.loads(brief_path.read_text(encoding="utf-8"))
-    chosen_model = model or GEMINI_MODEL
-    normalized: dict[str, Any] | None = None
-
-    generation_source = "gemini"
     generation_error: str | None = None
+    script: dict[str, Any] | None = None
+    try:
+        script = _load_authored_script(slug, brief)
+    except (ValueError, AttributeError) as exc:  # JSONDecodeError is a ValueError
+        generation_error = f"authored script rejected: {exc}"[:300]
+        print(f"[WARN] scripts/{slug}.json is invalid ({exc}); using the deterministic builder.")
 
-    if GEMINI_API_KEY:
-        user_prompt = (
-            "Write a complete 8-to-10 minute YouTube sci-fi video essay script as JSON matching the schema.\n\n"
-            f"MOVIE BRIEF:\n{json.dumps(brief, indent=2, ensure_ascii=False)}\n\n"
-            "Remember: return ONLY valid JSON matching the response schema, no spoilers in premise_no_spoilers, "
-            "clip_duration_max <= 4.5 on every segment, and at least 50% authored visuals."
-        )
-        client = genai.Client(api_key=GEMINI_API_KEY)
-        last_exc: Exception | None = None
-        for attempt in range(1, 4):
-            try:
-                print(
-                    f"Generating script with model={chosen_model} "
-                    f"(attempt {attempt}/3) for '{brief['movie_title']}'..."
-                )
-                response = client.models.generate_content(
-                    model=chosen_model,
-                    contents=user_prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=SYSTEM_PROMPT,
-                        response_mime_type="application/json",
-                        response_schema=SCRIPT_RESPONSE_SCHEMA,
-                    ),
-                )
-                raw_text = getattr(response, "text", None) or ""
-                if not raw_text.strip():
-                    raise RuntimeError("Gemini API returned empty response text.")
-                parsed = json.loads(_strip_json_fences(raw_text))
-                normalized = _validate_and_normalize_script(parsed, brief)
-                generation_source = "gemini"
-                generation_error = None
-                break
-            except Exception as exc:
-                last_exc = exc
-                generation_error = str(exc)[:300]
-                if attempt < 3:
-                    wait_s = 2 * attempt
-                    print(f"[WARN] Gemini attempt {attempt} failed ({exc}); retrying in {wait_s}s...")
-                    time.sleep(wait_s)
-        if normalized is None:
-            if not allow_fallback:
-                raise RuntimeError(f"Gemini generation failed after 3 attempts: {last_exc}") from last_exc
-            print(f"[WARN] Gemini generation failed ({last_exc}); using deterministic fallback script.")
-    elif not allow_fallback:
-        raise RuntimeError(
-            "GEMINI_API_KEY is missing. Copy .env.example to .env and set GEMINI_API_KEY."
-        )
+    if script is not None:
+        generation_source = "authored_json"
     else:
-        generation_error = "GEMINI_API_KEY is missing"
+        script = build_deterministic_script(brief)
+        generation_source = "deterministic_v2"
 
-    if normalized is None:
-        print(f"Generating deterministic zero-credit script for '{brief['movie_title']}'...")
-        normalized = build_deterministic_script(brief)
-        generation_source = "deterministic_fallback"
+    script["generation_source"] = generation_source
+    script["generation_error"] = generation_error
+    script_path.write_text(json.dumps(script, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    normalized["generation_source"] = generation_source
-    normalized["generation_error"] = generation_error
-
-    script_path.write_text(json.dumps(normalized, indent=2, ensure_ascii=False), encoding="utf-8")
-
-    stats = normalized["stats"]
-    sc = normalized["scorecard"]
-    print("\n=== SCRIPT GENERATED (STOPPING FOR MANUAL REVIEW) ===")
+    stats = script["stats"]
+    sc = script["scorecard"]
+    print(f"\n=== SCRIPT GENERATED ({generation_source}) ===")
     print(f"Saved: {script_path}")
     print(f"Segments: {stats['segment_count']} | Words: {stats['word_count']} (~{stats['estimated_runtime_min']} min)")
     print(f"Original visual segment ratio: {stats['original_visual_ratio'] * 100:.1f}%")
     print(f"Scorecard: {sc['scores']} -> Verdict: {sc['verdict']} ({sc['average']}/10)")
-    print("\nReview/edit script.json if desired, then run:")
-    print(f"  python main.py render --slug {slug}")
     return script_path

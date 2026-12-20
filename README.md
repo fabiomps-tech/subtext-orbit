@@ -29,7 +29,7 @@ scifi-dark-pipeline/
     ├── config.py            # CHANNEL_NICHE parametrizado, paleta sci-fi, validação de dependências
     ├── channel_setup.py     # 10 nomes sci-fi, checagem @handle no YouTube e geração de avatar/banner
     ├── ingest.py            # brief.json + download de trailer via yt-dlp
-    ├── script_gen.py        # Roteiro em inglês via Gemini API (Interactions API + JSON Schema)
+    ├── script_gen.py        # Roteiro em inglês sem IA: scripts/<slug>.json ou gerador determinístico
     ├── audio_gen.py         # Narração ElevenLabs + fallback gratuito edge-tts
     ├── visuals.py           # Cartões 1920x1080 (title, concept, quote, scorecard e stills HUD)
     ├── renderer.py          # Montagem FFmpeg (clips <= 4.5s mudos, >=45% gráficos, -24 dB, SRT)
@@ -81,7 +81,7 @@ pip install -r requirements.txt
    Copy-Item .env.example .env
    ```
 2. Preencha no `.env`:
-   - `GEMINI_API_KEY`: chave da Google AI Studio / Gemini API.
+   - `TMDB_API_KEY` (opcional): dados de elenco, equipe, orçamento e imagens oficiais. Nenhuma chave de IA é necessária.
    - `ELEVENLABS_API_KEY` (opcional): se ficar vazia, o pipeline usa automaticamente o fallback gratuito `edge-tts` com voz grave em inglês (`en-US-ChristopherNeural`).
 3. Para usar `upload-unlisted`:
    - No Google Cloud Console, ative a **YouTube Data API v3**, crie credenciais **OAuth 2.0 Client ID (Desktop app)** e salve o arquivo JSON como `client_secrets.json` na raiz de `scifi-dark-pipeline`.
@@ -135,7 +135,7 @@ ffprobe -version
      --notes "Shot over 5 nights with improvised natural dialogue" "Uses colored glowsticks as a clean visual state machine" "Escalates paranoia before revealing any sci-fi rules"
    ```
 
-3. **Gerar roteiro analítico via Gemini API (o comando PARA após salvar `script.json` para sua revisão):**
+3. **Gerar roteiro analítico sem IA (usa `scripts/<slug>.json` se existir; senão, o gerador determinístico):**
    ```powershell
    .\.venv\Scripts\python.exe main.py script --slug coherence
    ```

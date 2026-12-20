@@ -57,7 +57,7 @@ VIDEO_HEIGHT = 1080
 VIDEO_FPS = 30
 MIN_CLIP_DURATION = 3.0
 MAX_CLIP_DURATION = 4.5
-MIN_ORIGINAL_VISUAL_RATIO = 0.45
+MIN_ORIGINAL_VISUAL_RATIO = 0.50
 MUSIC_VOLUME_DB = -24.0
 
 # Editorial structure
@@ -110,8 +110,10 @@ SCORECARD_VERDICTS = [
 ]
 
 # API & Voice configuration (strip all credentials safely)
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+# Scripts are built locally (zero_ai): authored scripts/<slug>.json first, deterministic builder second.
+SCRIPT_MODE = "deterministic"
+SCRIPTS_DIR = BASE_DIR / "scripts"
+MIN_PENDING_QUEUE = 10
 ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY", "").strip()
 ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "onwK4e9ZLuTAKqWW03F9").strip() or "onwK4e9ZLuTAKqWW03F9"
 ELEVENLABS_MODEL_ID = os.getenv("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2").strip() or "eleven_multilingual_v2"
@@ -125,7 +127,6 @@ YT_CLIENT_SECRET = os.getenv("YT_CLIENT_SECRET", "").strip()
 YT_REFRESH_TOKEN = os.getenv("YT_REFRESH_TOKEN", "").strip()
 YT_DAILY_LIMIT = max(1, int(os.getenv("YT_DAILY_LIMIT", "1").strip() or "1"))
 YT_PRIVACY_STATUS = (os.getenv("YT_PRIVACY_STATUS", "unlisted").strip() or "unlisted").lower()
-ALLOW_FALLBACK_PUBLISH = os.getenv("ALLOW_FALLBACK_PUBLISH", "false").strip().lower() in {"1", "true", "yes"}
 YT_UPLOAD_CAPTIONS = os.getenv("YT_UPLOAD_CAPTIONS", "false").strip().lower() in {"1", "true", "yes"}
 TMDB_API_KEY = os.getenv("TMDB_API_KEY", "").strip()
 SITE_URL = os.getenv("SITE_URL", "https://fabiomps-tech.github.io/subtext-orbit/").strip()

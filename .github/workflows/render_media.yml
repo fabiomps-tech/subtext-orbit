@@ -45,13 +45,10 @@ jobs:
           YT_DAILY_LIMIT: ${{ vars.YT_DAILY_LIMIT }}
           YT_PRIVACY_STATUS: ${{ vars.YT_PRIVACY_STATUS }}
           SITE_URL: ${{ vars.SITE_URL }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          ALLOW_FALLBACK_PUBLISH: ${{ vars.ALLOW_FALLBACK_PUBLISH }}
           YT_UPLOAD_CAPTIONS: ${{ vars.YT_UPLOAD_CAPTIONS }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
           if [ -n "${{ github.event.inputs.slug }}" ]; then
@@ -72,8 +69,14 @@ jobs:
           done
           if ! git diff --cached --quiet; then
             git commit -m "chore(state): update published and social logs"
-            git pull --rebase origin main
-            git push origin main
+            # Retry on races with update_catalog.yml; on overlap keep this run's state (it records the upload).
+            for attempt in 1 2 3; do
+              git pull --rebase -X theirs origin main && git push origin main && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            echo "::error::Could not push state files after 3 attempts."
+            exit 1
           else
             echo "No state changes to commit."
           fi

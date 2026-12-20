@@ -4,18 +4,20 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib.error import URLError
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 from .config import (
     BASE_DIR,
     BRANDING_DIR,
     CHANNEL_NICHE,
+    MIN_PENDING_QUEUE,
     SITE_DIR,
     SITE_URL,
     TMDB_API_KEY,
@@ -58,27 +60,102 @@ def _tmdb_get(endpoint: str, params: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
-def fetch_tmdb_movie_details(title: str, year: int) -> dict[str, Any] | None:
-    """Fetch official movie overview, rating, and backdrop path from TMDb API."""
+def _extract_production_facts(detail: dict[str, Any]) -> dict[str, Any]:
+    """Map a /movie/{id} payload (credits, keywords, recommendations) to compact brief fields."""
+    credits = detail.get("credits") or {}
+    crew = credits.get("crew") or []
+
+    def crew_name(*jobs: str) -> str:
+        for job in jobs:
+            for member in crew:
+                if member.get("job") == job and member.get("name"):
+                    return str(member["name"]).strip()
+        return ""
+
+    cast = sorted(credits.get("cast") or [], key=lambda c: c.get("order", 999))
+    recommendations = (detail.get("recommendations") or {}).get("results") or []
+    # Stable sort: science-fiction recommendations first, TMDb order otherwise.
+    recommendations = sorted(recommendations, key=lambda r: 878 not in (r.get("genre_ids") or []))
+    own_title = str(detail.get("title", "")).strip().lower()
+    similar: list[str] = []
+    for rec in recommendations:
+        name = str(rec.get("title") or "").strip()
+        if name and name.lower() != own_title and name not in similar:
+            similar.append(name)
+
+    return {
+        "runtime": int(detail.get("runtime") or 0),
+        "tagline": str(detail.get("tagline") or "").strip(),
+        "budget": int(detail.get("budget") or 0),
+        "revenue": int(detail.get("revenue") or 0),
+        "cast": [
+            {"name": str(c["name"]).strip(), "character": str(c.get("character") or "").strip()}
+            for c in cast
+            if c.get("name")
+        ][:4],
+        "cinematographer": crew_name("Director of Photography", "Cinematography"),
+        "composer": crew_name("Original Music Composer", "Music"),
+        "keywords": [
+            str(k["name"]).strip() for k in ((detail.get("keywords") or {}).get("keywords") or []) if k.get("name")
+        ][:6],
+        "similar_titles": similar[:3],
+    }
+
+
+def fetch_tmdb_movie_details(title: str, year: int, tmdb_id: int | None = None) -> dict[str, Any] | None:
+    """Return official TMDb metadata plus production facts; empty values are omitted."""
     if not TMDB_API_KEY:
         return None
-    res = _tmdb_get(
-        "/search/movie",
-        {"query": title, "year": year, "include_adult": "false", "language": "en-US"},
+    if not tmdb_id:
+        res = _tmdb_get(
+            "/search/movie",
+            {"query": title, "year": year, "include_adult": "false", "language": "en-US"},
+        )
+        results = (res or {}).get("results") or []
+        if not results:
+            return None
+        tmdb_id = int(results[0]["id"])
+
+    detail = _tmdb_get(
+        f"/movie/{tmdb_id}",
+        {"append_to_response": "credits,keywords,recommendations", "language": "en-US"},
     )
-    results = (res or {}).get("results") or []
-    if not results:
+    if not detail:
         return None
-    best = results[0]
-    backdrop_path = best.get("backdrop_path") or ""
-    poster_path = best.get("poster_path") or ""
-    return {
-        "tmdb_id": best.get("id"),
-        "overview": str(best.get("overview", "")).strip(),
-        "tmdb_rating": round(float(best.get("vote_average", 0.0) or 0.0), 1),
+    backdrop_path = detail.get("backdrop_path") or ""
+    poster_path = detail.get("poster_path") or ""
+    facts = {
+        "tmdb_id": tmdb_id,
+        "overview": str(detail.get("overview") or "").strip(),
+        "tmdb_rating": round(float(detail.get("vote_average") or 0.0), 1),
         "backdrop_url": f"{TMDB_IMAGE_BASE}{backdrop_path}" if backdrop_path else "",
         "poster_url": f"https://image.tmdb.org/t/p/w500{poster_path}" if poster_path else "",
+        **_extract_production_facts(detail),
     }
+    return {k: v for k, v in facts.items() if v}
+
+
+def fetch_wikipedia_summary(title: str, year: int) -> dict[str, str] | None:
+    """Return {'extract', 'url'} for the film's English Wikipedia page, or None on any miss."""
+    for candidate in (f"{title} ({year} film)", f"{title} (film)", title):
+        page = quote(candidate.replace(" ", "_"), safe="")
+        req = Request(
+            f"https://en.wikipedia.org/api/rest_v1/page/summary/{page}",
+            headers={"Accept": "application/json", "User-Agent": "SubtextOrbitPipeline/1.0"},
+            method="GET",
+        )
+        try:
+            with urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except (OSError, ValueError):
+            continue
+        extract = str(data.get("extract") or "").strip()
+        # Guard against same-name novels, songs and other films.
+        is_film = re.search(rf"\b{year}\b", extract) and re.search(r"\bfilm\b", extract, re.IGNORECASE)
+        if data.get("type") == "standard" and is_film:
+            url = ((data.get("content_urls") or {}).get("desktop") or {}).get("page", "")
+            return {"extract": extract, "url": str(url)}
+    return None
 
 
 def fetch_tmdb_backdrops(tmdb_id: int, limit: int = 8) -> list[str]:
@@ -123,12 +200,17 @@ def _enrich_queue_with_tmdb(items: list[dict[str, Any]]) -> bool:
         return False
     changed = False
     for item in items:
-        if item.get("tmdb_id") and item.get("overview"):
+        if item.get("status") in {"published", "uploaded_unlisted"}:
             continue
-        details = fetch_tmdb_movie_details(str(item.get("movie_title", "")), int(item.get("year", 2010)))
+        if item.get("tmdb_id") and item.get("overview") and item.get("runtime"):
+            continue
+        details = fetch_tmdb_movie_details(
+            str(item.get("movie_title", "")), int(item.get("year", 2010)), item.get("tmdb_id")
+        )
         if details:
-            item.update({k: v for k, v in details.items() if v})
-            changed = True
+            if any(item.get(k) != v for k, v in details.items()):
+                item.update(details)
+                changed = True
     return changed
 
 
@@ -148,6 +230,30 @@ def _infer_scifi_subgenre(genre_names: list[str]) -> str:
     return "underrated sci-fi thriller"
 
 
+def _factual_notes(detail: dict[str, Any], crew: list[dict[str, Any]], genre_names: list[str]) -> list[str]:
+    """Build notes for auto-discovered films from verifiable TMDb credits only."""
+    def names(*jobs: str) -> str:
+        found = list(dict.fromkeys(str(c["name"]) for c in crew if c.get("job") in jobs and c.get("name")))
+        return " and ".join(found[:2])
+
+    notes: list[str] = []
+    if writers := names("Screenplay", "Writer"):
+        notes.append(f"The screenplay is credited to {writers}.")
+    if source := names("Novel", "Short Story", "Book", "Comic Book"):
+        notes.append(f"It adapts earlier work by {source}.")
+    if editor := names("Editor"):
+        notes.append(f"The editing, credited to {editor}, sets how quickly the rules reach the audience.")
+    if designer := names("Production Design"):
+        notes.append(f"Its physical world was designed by {designer}.")
+    others = [g.lower() for g in genre_names if g and g != "Science Fiction"]
+    if others:
+        notes.append(f"TMDb files it under {' and '.join(others[:2])} as well as science fiction.")
+    countries = [str(c.get("name")) for c in (detail.get("production_countries") or []) if c.get("name")]
+    if countries:
+        notes.append(f"The production is credited to {' and '.join(countries[:2])}.")
+    return notes[:4]
+
+
 def discover_underrated_scifi_tmdb(
     existing_slugs: set[str],
     existing_tmdb_ids: set[int],
@@ -158,7 +264,7 @@ def discover_underrated_scifi_tmdb(
         return []
 
     discovered: list[dict[str, Any]] = []
-    for page in (1, 2, 3):
+    for page in range(1, 16):
         if len(discovered) >= needed:
             break
         payload = _tmdb_get(
@@ -166,9 +272,9 @@ def discover_underrated_scifi_tmdb(
             {
                 "with_genres": "878",
                 "sort_by": "vote_average.desc",
-                "vote_count.gte": "250",
+                "vote_count.gte": "150",
                 "vote_count.lte": "4500",
-                "vote_average.gte": "6.6",
+                "vote_average.gte": "6.8",
                 "with_original_language": "en",
                 "primary_release_date.gte": "1975-01-01",
                 "primary_release_date.lte": "2024-12-31",
@@ -200,7 +306,13 @@ def discover_underrated_scifi_tmdb(
             if not slug or slug in existing_slugs:
                 continue
 
-            detail = _tmdb_get(f"/movie/{tmdb_id}", {"append_to_response": "credits"}) or {}
+            detail = _tmdb_get(
+                f"/movie/{tmdb_id}",
+                {"append_to_response": "credits,keywords,recommendations", "language": "en-US"},
+            )
+            if not detail:
+                continue
+            facts = _extract_production_facts(detail)
             crew = (detail.get("credits") or {}).get("crew") or []
             director = next(
                 (str(c.get("name")).strip() for c in crew if c.get("job") == "Director" and c.get("name")),
@@ -225,19 +337,14 @@ def discover_underrated_scifi_tmdb(
                     "trailer_url": "",
                     "sci_fi_subgenre": subgenre,
                     "why_overlooked": (
-                        f"Despite a strong {vote_avg}/10 viewer score across {vote_cnt:,} ratings, "
-                        f"{movie_title} ({year}) stayed outside mainstream blockbuster marketing."
+                        f"It holds a {vote_avg} out of 10 average on TMDb, but from only {vote_cnt:,} ratings, "
+                        f"a small audience next to the genre's best-known titles."
                     ),
                     "my_thesis": (
-                        f"Directed by {director}, {movie_title} uses {subgenre} framing to turn compact "
-                        f"speculative stakes into a sharp psychological test."
+                        f"{movie_title} is worth judging by how far it follows its own premise, "
+                        f"not by how loudly it was sold."
                     ),
-                    "my_notes": [
-                        overview,
-                        f"Director {director} relies on sustained mood and discipline instead of bloated spectacle.",
-                        f"Produced with {studio}, proving tight sci-fi concepts age better than trend chasing.",
-                        f"Holds a {vote_avg}/10 community rating from viewers drawn to cerebral genre craft.",
-                    ],
+                    "my_notes": _factual_notes(detail, crew, genre_names),
                     "enabled": True,
                     "status": "pending",
                     "tmdb_id": tmdb_id,
@@ -245,6 +352,7 @@ def discover_underrated_scifi_tmdb(
                     "tmdb_rating": vote_avg,
                     "backdrop_url": f"{TMDB_IMAGE_BASE}{backdrop_path}",
                     "poster_url": f"https://image.tmdb.org/t/p/w500{poster_path}" if poster_path else "",
+                    **{k: v for k, v in facts.items() if v},
                 }
             )
             existing_slugs.add(slug)
@@ -264,13 +372,14 @@ def refresh_catalog_and_build_site(queue_path: Path | str | None = DEFAULT_QUEUE
         for item in items
         if item.get("enabled", True) and str(item.get("status", "pending")).lower() == "pending"
     )
-    if pending_count < 5 and TMDB_API_KEY:
+    if pending_count < MIN_PENDING_QUEUE and TMDB_API_KEY:
         existing_slugs = {slugify(str(i.get("slug") or i.get("movie_title") or "")) for i in items}
+        existing_slugs |= {str(p.get("slug")) for p in load_published().get("items", [])}
         existing_tmdb_ids = {int(i["tmdb_id"]) for i in items if i.get("tmdb_id")}
         added = discover_underrated_scifi_tmdb(
             existing_slugs=existing_slugs,
             existing_tmdb_ids=existing_tmdb_ids,
-            needed=max(5 - pending_count, 3),
+            needed=max(MIN_PENDING_QUEUE - pending_count, 3),
         )
         if added:
             items.extend(added)

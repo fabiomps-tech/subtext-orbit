@@ -8,8 +8,8 @@ import sys
 from src.config import (
     CHANNEL_NICHE,
     ELEVENLABS_API_KEY,
-    GEMINI_API_KEY,
     MUSIC_DIR,
+    SCRIPT_MODE,
     ensure_base_dirs,
     get_font_path,
     validate_dependencies,
@@ -28,7 +28,7 @@ def cmd_doctor(_args: argparse.Namespace) -> int:
     print(f"yt-dlp           : {'OK' if deps['yt_dlp']['ok'] else 'MISSING'} ({deps['yt_dlp']['version'] or 'not found'})")
     print(f"HUD Font (bold)  : {get_font_path('bold') or 'Pillow default'}")
     print(f"HUD Font (mono)  : {get_font_path('mono') or 'Pillow default'}")
-    print(f"GEMINI_API_KEY   : {'SET' if GEMINI_API_KEY else 'NOT SET (.env)'}")
+    print(f"Script mode      : zero_ai ({SCRIPT_MODE}, no LLM API key needed)")
     print(f"ELEVENLABS_KEY   : {'SET' if ELEVENLABS_API_KEY else 'NOT SET (using free edge-tts fallback)'}")
 
     music_files = [
@@ -87,7 +87,7 @@ def cmd_init(args: argparse.Namespace) -> int:
 def cmd_script(args: argparse.Namespace) -> int:
     from src.script_gen import generate_script
 
-    generate_script(slug=args.slug, model=args.model, force=args.force)
+    generate_script(slug=args.slug, force=args.force)
     return 0
 
 
@@ -127,7 +127,6 @@ def cmd_batch(args: argparse.Namespace) -> int:
         only_slug=args.slug,
         tts_engine=args.tts_engine,
         music_path=args.music,
-        model=args.model,
         title_index=args.title_index,
         client_secrets=args.client_secrets,
         dry_run=args.dry_run,
@@ -164,7 +163,11 @@ def cmd_cloud_publish(args: argparse.Namespace) -> int:
         if not (deps["ffmpeg"]["ok"] and deps["ffprobe"]["ok"]):
             raise RuntimeError("ffmpeg and ffprobe are required for cloud-publish.")
     res = run_cloud_publish(queue_path=args.queue, dry_run=args.dry_run, only_slug=args.slug)
-    return 1 if res.get("status") == "paused_channel_mismatch" else 0
+    status = str(res.get("status", ""))
+    failed = status.startswith("failed_") or status in {"paused_channel_mismatch", "missing_oauth"}
+    if failed:
+        print(f"[ERROR] cloud-publish ended with status={status}: {res.get('reason', '')}", file=sys.stderr)
+    return 1 if failed else 0
 
 
 def cmd_daily_report(args: argparse.Namespace) -> int:
@@ -212,9 +215,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("--skip-download", action="store_true", help="Skip downloading trailer.mp4.")
     p_init.set_defaults(func=cmd_init)
 
-    p_script = sub.add_parser("script", help="Generate script.json via Gemini API and pause for review.")
+    p_script = sub.add_parser("script", help="Build script.json without AI (authored JSON or deterministic builder).")
     p_script.add_argument("--slug", required=True, help="Project slug under projects/.")
-    p_script.add_argument("--model", default=None, help="Override GEMINI_MODEL (default: gemini-4-hydrogen).")
     p_script.add_argument("--force", action="store_true", help="Overwrite existing script.json.")
     p_script.set_defaults(func=cmd_script)
 
@@ -244,7 +246,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_batch.add_argument("--slug", default=None, help="Process only this movie slug from the queue.")
     p_batch.add_argument("--tts-engine", choices=["auto", "elevenlabs", "edge"], default="auto", help="Narration TTS engine.")
     p_batch.add_argument("--music", default=None, help="Optional explicit path to background music track.")
-    p_batch.add_argument("--model", default=None, help="Override GEMINI_MODEL.")
     p_batch.add_argument("--title-index", type=int, default=0, help="Title option index (0, 1, or 2) for upload.")
     p_batch.add_argument("--client-secrets", default=None, help="Path to Google OAuth client_secrets.json.")
     p_batch.add_argument("--dry-run", action="store_true", help="Preview stages to run/skip without modifying files.")

@@ -118,7 +118,6 @@ def _execute_stage(
     *,
     tts_engine: str,
     music_path: str | None,
-    model: str | None,
     title_index: int,
     client_secrets: str | None,
     force: bool,
@@ -143,7 +142,7 @@ def _execute_stage(
         return None
 
     if stage == "script":
-        generate_script(slug=slug, model=model, force=force)
+        generate_script(slug=slug, force=force)
         return None
 
     if stage == "render":
@@ -169,7 +168,6 @@ def run_batch(
     only_slug: str | None = None,
     tts_engine: str = "auto",
     music_path: str | None = None,
-    model: str | None = None,
     title_index: int = 0,
     client_secrets: str | None = None,
     dry_run: bool = False,
@@ -254,7 +252,6 @@ def run_batch(
                     item,
                     tts_engine=tts_engine,
                     music_path=music_path,
-                    model=model,
                     title_index=title_index,
                     client_secrets=client_secrets,
                     force=force,

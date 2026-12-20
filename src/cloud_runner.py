@@ -9,9 +9,8 @@ from pathlib import Path
 from typing import Any
 
 from .audio_gen import generate_narration
-from .catalog import download_official_backdrop, fetch_tmdb_backdrops, fetch_tmdb_movie_details
+from .catalog import download_official_backdrop, fetch_tmdb_backdrops, fetch_tmdb_movie_details, fetch_wikipedia_summary
 from .config import (
-    ALLOW_FALLBACK_PUBLISH,
     CHANNEL_NICHE,
     MEDIA_OUT_DIR,
     TMDB_API_KEY,
@@ -38,6 +37,19 @@ from .state import (
 )
 from .uploader import ChannelLockError, upload_video
 from .visuals import render_youtube_thumbnail
+
+
+PRODUCTION_FACT_KEYS = (
+    "runtime",
+    "tagline",
+    "budget",
+    "revenue",
+    "cast",
+    "cinematographer",
+    "composer",
+    "keywords",
+    "similar_titles",
+)
 
 
 def _stage_media_for_orphan_branch(slug: str) -> None:
@@ -112,10 +124,14 @@ def run_cloud_publish(
     (project_dir / "cards").mkdir(parents=True, exist_ok=True)
 
     # Optional official TMDb API enrichment + multi-backdrop download
-    if TMDB_API_KEY and (not selected.get("overview") or not selected.get("tmdb_id")):
-        details = fetch_tmdb_movie_details(str(selected["movie_title"]), int(selected["year"]))
+    if TMDB_API_KEY and not (
+        selected.get("overview") and selected.get("tmdb_id") and selected.get("runtime")
+    ):
+        details = fetch_tmdb_movie_details(
+            str(selected["movie_title"]), int(selected["year"]), selected.get("tmdb_id")
+        )
         if details:
-            selected.update({k: v for k, v in details.items() if v})
+            selected.update(details)
 
     backdrops_dir = project_dir / "backdrops"
     backdrops_dir.mkdir(parents=True, exist_ok=True)
@@ -143,38 +159,39 @@ def run_cloud_publish(
         "my_notes": list(selected.get("my_notes", [])),
         "overview": selected.get("overview", ""),
         "tmdb_rating": selected.get("tmdb_rating", 0),
+        **{k: selected[k] for k in PRODUCTION_FACT_KEYS if selected.get(k)},
+        "wikipedia": fetch_wikipedia_summary(str(selected["movie_title"]), int(selected["year"])) or {},
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     (project_dir / "brief.json").write_text(json.dumps(brief, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    stage = "script_gen"
     try:
-        generate_script(slug=slug, force=True, allow_fallback=ALLOW_FALLBACK_PUBLISH)
-    except Exception as exc:
-        msg = f"Script generation failed (ALLOW_FALLBACK_PUBLISH={ALLOW_FALLBACK_PUBLISH}): {exc}"
-        print(f"[ERROR] {msg}")
-        log_publish_attempt("youtube", slug, "failed_script_gen", {"reason": msg[:300]})
-        return {"status": "failed_script_gen", "slug": slug, "reason": msg}
+        generate_script(slug=slug, force=True)
 
-    generate_narration(slug=slug, engine="edge")
-    render_project_video(slug=slug, cloud_mode=True)
-    build_youtube_package(slug=slug, cloud_mode=True)
+        stage = "narration"
+        generate_narration(slug=slug, engine="edge")
 
-    script_data = json.loads((project_dir / "script.json").read_text(encoding="utf-8"))
-    scorecard = script_data.get("scorecard", {})
-    gen_source = str(script_data.get("generation_source", "unknown"))
+        stage = "render"
+        render_project_video(slug=slug, cloud_mode=True)
+        build_youtube_package(slug=slug, cloud_mode=True)
 
-    thumb_backdrop = next((p for p in sorted((project_dir / "backdrops").glob("bg_*.jpg"))), None)
-    if not thumb_backdrop and (project_dir / "backdrop.jpg").exists():
-        thumb_backdrop = project_dir / "backdrop.jpg"
-    thumbnail_path = render_youtube_thumbnail(
-        brief=brief,
-        scorecard=scorecard,
-        out_path=project_dir / "thumbnail.jpg",
-        backdrop_path=thumb_backdrop,
-        thumb_hook=script_data.get("thumb_hook"),
-    )
+        script_data = json.loads((project_dir / "script.json").read_text(encoding="utf-8"))
+        scorecard = script_data.get("scorecard", {})
+        gen_source = str(script_data.get("generation_source", "unknown"))
 
-    try:
+        thumb_backdrop = next((p for p in sorted((project_dir / "backdrops").glob("bg_*.jpg"))), None)
+        if not thumb_backdrop and (project_dir / "backdrop.jpg").exists():
+            thumb_backdrop = project_dir / "backdrop.jpg"
+        thumbnail_path = render_youtube_thumbnail(
+            brief=brief,
+            scorecard=scorecard,
+            out_path=project_dir / "thumbnail.jpg",
+            backdrop_path=thumb_backdrop,
+            thumb_hook=script_data.get("thumb_hook"),
+        )
+
+        stage = "upload"
         upload_res = upload_video(
             slug=slug,
             title_index=0,
@@ -183,7 +200,14 @@ def run_cloud_publish(
             thumbnail_path=thumbnail_path,
         )
     except ChannelLockError as exc:
+        # upload_video already paused the network and logged the mismatch.
         return {"status": "paused_channel_mismatch", "slug": slug, "reason": str(exc)}
+    except Exception as exc:
+        status = f"failed_{stage}"
+        reason = f"{type(exc).__name__}: {exc}"[:300]
+        print(f"[ERROR] {status} for '{slug}': {reason}")
+        log_publish_attempt("youtube", slug, status, {"reason": reason})
+        return {"status": status, "slug": slug, "reason": reason}
 
     record_published(
         slug=slug,
