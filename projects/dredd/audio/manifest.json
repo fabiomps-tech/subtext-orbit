@@ -1,0 +1,223 @@
+{
+  "slug": "dredd",
+  "engine": "edge-tts",
+  "total_duration_sec": 419.784,
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_01.mp3",
+      "duration_sec": 20.904,
+      "start_sec": 0.0,
+      "end_sec": 20.904
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_02.mp3",
+      "duration_sec": 14.736,
+      "start_sec": 20.904,
+      "end_sec": 35.64
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_03.mp3",
+      "duration_sec": 28.296,
+      "start_sec": 35.64,
+      "end_sec": 63.936
+    },
+    {
+      "id": "seg_04",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_04.mp3",
+      "duration_sec": 8.4,
+      "start_sec": 63.936,
+      "end_sec": 72.336
+    },
+    {
+      "id": "seg_05",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_05.mp3",
+      "duration_sec": 26.952,
+      "start_sec": 72.336,
+      "end_sec": 99.288
+    },
+    {
+      "id": "seg_06",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_06.mp3",
+      "duration_sec": 19.728,
+      "start_sec": 99.288,
+      "end_sec": 119.016
+    },
+    {
+      "id": "seg_07",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_07.mp3",
+      "duration_sec": 16.488,
+      "start_sec": 119.016,
+      "end_sec": 135.504
+    },
+    {
+      "id": "seg_08",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_08.mp3",
+      "duration_sec": 14.016,
+      "start_sec": 135.504,
+      "end_sec": 149.52
+    },
+    {
+      "id": "seg_09",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_09.mp3",
+      "duration_sec": 28.824,
+      "start_sec": 149.52,
+      "end_sec": 178.344
+    },
+    {
+      "id": "seg_10",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_10.mp3",
+      "duration_sec": 12.744,
+      "start_sec": 178.344,
+      "end_sec": 191.088
+    },
+    {
+      "id": "seg_11",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_11.mp3",
+      "duration_sec": 13.584,
+      "start_sec": 191.088,
+      "end_sec": 204.672
+    },
+    {
+      "id": "seg_12",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_12.mp3",
+      "duration_sec": 16.656,
+      "start_sec": 204.672,
+      "end_sec": 221.328
+    },
+    {
+      "id": "seg_13",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_13.mp3",
+      "duration_sec": 19.176,
+      "start_sec": 221.328,
+      "end_sec": 240.504
+    },
+    {
+      "id": "seg_14",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_14.mp3",
+      "duration_sec": 18.936,
+      "start_sec": 240.504,
+      "end_sec": 259.44
+    },
+    {
+      "id": "seg_15",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_15.mp3",
+      "duration_sec": 20.448,
+      "start_sec": 259.44,
+      "end_sec": 279.888
+    },
+    {
+      "id": "seg_16",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_16.mp3",
+      "duration_sec": 13.776,
+      "start_sec": 279.888,
+      "end_sec": 293.664
+    },
+    {
+      "id": "seg_17",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_17.mp3",
+      "duration_sec": 13.824,
+      "start_sec": 293.664,
+      "end_sec": 307.488
+    },
+    {
+      "id": "seg_18",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_18.mp3",
+      "duration_sec": 15.096,
+      "start_sec": 307.488,
+      "end_sec": 322.584
+    },
+    {
+      "id": "seg_19",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_19.mp3",
+      "duration_sec": 24.384,
+      "start_sec": 322.584,
+      "end_sec": 346.968
+    },
+    {
+      "id": "seg_20",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_20.mp3",
+      "duration_sec": 12.6,
+      "start_sec": 346.968,
+      "end_sec": 359.568
+    },
+    {
+      "id": "seg_21",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_21.mp3",
+      "duration_sec": 15.432,
+      "start_sec": 359.568,
+      "end_sec": 375.0
+    },
+    {
+      "id": "seg_22",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_22.mp3",
+      "duration_sec": 18.072,
+      "start_sec": 375.0,
+      "end_sec": 393.072
+    },
+    {
+      "id": "seg_23",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_23.mp3",
+      "duration_sec": 15.816,
+      "start_sec": 393.072,
+      "end_sec": 408.888
+    },
+    {
+      "id": "seg_24",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/dredd/audio/seg_24.mp3",
+      "duration_sec": 10.896,
+      "start_sec": 408.888,
+      "end_sec": 419.784
+    }
+  ]
+}

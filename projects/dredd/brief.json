@@ -1,0 +1,62 @@
+{
+  "slug": "dredd",
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "movie_title": "Dredd",
+  "year": 2012,
+  "director": "Pete Travis",
+  "studio": "Lionsgate",
+  "trailer_url": "",
+  "sci_fi_subgenre": "cyberpunk vertical action",
+  "why_overlooked": "It failed at the box office in 2012 and only became a cult favorite years later on home video.",
+  "my_thesis": "Dredd turns a comic-book icon into a tight, brutal action film set in a single 200-story tower.",
+  "my_notes": [
+    "The whole story takes place inside one mega-block.",
+    "The drug Slo-Mo is shown in extreme slow motion with saturated colors.",
+    "Karl Urban never removes the helmet, just like in the comics.",
+    "The script was written by Alex Garland, director of Ex Machina and Annihilation."
+  ],
+  "overview": "In the future, America is a dystopian wasteland. The latest scourge is Ma-Ma, a prostitute-turned-drug pusher with a dangerous new drug and aims to take over the city. The only possibility of stopping her is an elite group of urban police called Judges, who combine the duties of judge, jury and executioner to deliver a brutal brand of swift justice. But even the top-ranking Judge, Dredd, discovers that taking down Ma-Ma isn’t as easy as it seems in this explosive adaptation of the hugely popular comic series.",
+  "tmdb_rating": 6.9,
+  "runtime": 96,
+  "tagline": "Judgement is coming.",
+  "budget": 50000000,
+  "revenue": 41037742,
+  "cast": [
+    {
+      "name": "Karl Urban",
+      "character": "Judge Dredd"
+    },
+    {
+      "name": "Olivia Thirlby",
+      "character": "Cassandra Anderson"
+    },
+    {
+      "name": "Lena Headey",
+      "character": "Ma-Ma"
+    },
+    {
+      "name": "Wood Harris",
+      "character": "Kay"
+    }
+  ],
+  "cinematographer": "Anthony Dod Mantle",
+  "composer": "Paul Leonard-Morgan",
+  "keywords": [
+    "metropolis",
+    "corruption",
+    "police",
+    "judge",
+    "gangster",
+    "crime fighter"
+  ],
+  "similar_titles": [
+    "Judge Dredd",
+    "Code 8 Part II",
+    "Afterburn"
+  ],
+  "wikipedia": {
+    "extract": "Dredd is a 2012 science fiction action film directed by Pete Travis and written and produced by Alex Garland. It is based on the 2000 AD comic strip Judge Dredd and its eponymous character created by John Wagner and Carlos Ezquerra. Karl Urban stars as Judge Dredd, a law enforcer given the power of judge, jury, and executioner in a vast, dystopic metropolis called Mega-City One that lies in a post-apocalyptic wasteland. Dredd and his rookie partner, Judge Anderson, are forced to bring order to a 200-storey high-rise block of apartments and deal with its resident drug lord, Ma-Ma.",
+    "url": "https://en.wikipedia.org/wiki/Dredd"
+  },
+  "created_at": "2026-12-21T14:01:18.469059+00:00"
+}
