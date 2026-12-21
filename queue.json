@@ -517,7 +517,7 @@
       "The script was written by Alex Garland, director of Ex Machina and Annihilation."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 49049,
     "overview": "In the future, America is a dystopian wasteland. The latest scourge is Ma-Ma, a prostitute-turned-drug pusher with a dangerous new drug and aims to take over the city. The only possibility of stopping her is an elite group of urban police called Judges, who combine the duties of judge, jury and executioner to deliver a brutal brand of swift justice. But even the top-ranking Judge, Dredd, discovers that taking down Ma-Ma isn’t as easy as it seems in this explosive adaptation of the hugely popular comic series.",
     "tmdb_rating": 6.9,
@@ -559,7 +559,12 @@
       "Judge Dredd",
       "Code 8 Part II",
       "Afterburn"
-    ]
+    ],
+    "video_id": "BJFW6oqkffc",
+    "watch_url": "https://www.youtube.com/watch?v=BJFW6oqkffc",
+    "studio_url": "https://studio.youtube.com/video/BJFW6oqkffc/edit",
+    "last_error": null,
+    "updated_at": "2026-12-21T14:04:58.109459+00:00"
   },
   {
     "slug": "possessor",

@@ -208,6 +208,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2026-12-20",
       "published_at": "2026-12-20T14:09:30.418314+00:00"
+    },
+    {
+      "slug": "dredd",
+      "movie_title": "Dredd",
+      "year": 2012,
+      "video_id": "BJFW6oqkffc",
+      "watch_url": "https://www.youtube.com/watch?v=BJFW6oqkffc",
+      "privacy_status": "public",
+      "title_used": "The System in Dredd Works Perfectly. That's the Horror",
+      "scorecard_average": 8.4,
+      "verdict": "Worth Streaming",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2026-12-21",
+      "published_at": "2026-12-21T14:04:58.108245+00:00"
     }
   ]
 }
