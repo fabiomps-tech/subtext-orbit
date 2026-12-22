@@ -1,0 +1,62 @@
+{
+  "slug": "possessor",
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "movie_title": "Possessor",
+  "year": 2020,
+  "director": "Brandon Cronenberg",
+  "studio": "Neon / Elevation Pictures",
+  "trailer_url": "",
+  "sci_fi_subgenre": "neural cyberpunk thriller",
+  "why_overlooked": "Pandemic-era boutique release whose uncompromising premise kept mainstream audiences away.",
+  "my_thesis": "Possessor weaponizes corporate consciousness-hijacking to show how erasing identity for work leaves neither host nor assassin intact.",
+  "my_notes": [
+    "Neural calibration relies on mundane personal objects to force a pilot into a stranger's habits.",
+    "Corporate espionage is carried out through practical mirrors, latex, and clinical isolation pods.",
+    "Christopher Abbott and Andrea Riseborough share mannerisms so the mental tug-of-war feels physical.",
+    "Shows body-swap tech not as liberation, but as total dissociation from human attachment."
+  ],
+  "overview": "Tasya Vos, an elite corporate assassin, uses brain-implant technology to take control of other people’s bodies to terminate high profile targets. As she sinks deeper into her latest assignment, Vos becomes trapped inside a mind that threatens to obliterate her.",
+  "tmdb_rating": 6.4,
+  "runtime": 103,
+  "tagline": "No body is safe.",
+  "budget": 2500000,
+  "revenue": 911000,
+  "cast": [
+    {
+      "name": "Andrea Riseborough",
+      "character": "Tasya Vos"
+    },
+    {
+      "name": "Christopher Abbott",
+      "character": "Colin Tate"
+    },
+    {
+      "name": "Jennifer Jason Leigh",
+      "character": "Girder"
+    },
+    {
+      "name": "Sean Bean",
+      "character": "John Parse"
+    }
+  ],
+  "cinematographer": "Karim Hussain",
+  "composer": "Jim Williams",
+  "keywords": [
+    "mind control",
+    "assassin",
+    "gun",
+    "dystopia",
+    "possession",
+    "hallucination"
+  ],
+  "similar_titles": [
+    "Repo Men",
+    "Books of Blood",
+    "Death Machine"
+  ],
+  "wikipedia": {
+    "extract": "Possessor is a 2020 science fiction psychological horror film written and directed by Brandon Cronenberg. It stars Andrea Riseborough and Christopher Abbott, with Rossif Sutherland, Tuppence Middleton, Sean Bean, and Jennifer Jason Leigh in supporting roles. Riseborough portrays an assassin who performs her assignments through possessing the bodies of other individuals, but finds herself fighting to control the body of her current host (Abbott).",
+    "url": "https://en.wikipedia.org/wiki/Possessor_(film)"
+  },
+  "created_at": "2026-12-22T14:01:05.125952+00:00"
+}
