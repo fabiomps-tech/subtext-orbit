@@ -583,7 +583,7 @@
       "Shows body-swap tech not as liberation, but as total dissociation from human attachment."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 435615,
     "overview": "Tasya Vos, an elite corporate assassin, uses brain-implant technology to take control of other people’s bodies to terminate high profile targets. As she sinks deeper into her latest assignment, Vos becomes trapped inside a mind that threatens to obliterate her.",
     "tmdb_rating": 6.4,
@@ -625,7 +625,12 @@
       "Repo Men",
       "Books of Blood",
       "Death Machine"
-    ]
+    ],
+    "video_id": "wquahPMZp98",
+    "watch_url": "https://www.youtube.com/watch?v=wquahPMZp98",
+    "studio_url": "https://studio.youtube.com/video/wquahPMZp98/edit",
+    "last_error": null,
+    "updated_at": "2026-12-22T14:05:36.026182+00:00"
   },
   {
     "slug": "snowpiercer",
