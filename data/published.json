@@ -236,6 +236,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2026-12-22",
       "published_at": "2026-12-22T14:05:36.024977+00:00"
+    },
+    {
+      "slug": "snowpiercer",
+      "movie_title": "Snowpiercer",
+      "year": 2013,
+      "video_id": "VLhARgxIzWA",
+      "watch_url": "https://www.youtube.com/watch?v=VLhARgxIzWA",
+      "privacy_status": "public",
+      "title_used": "Who Is the World of Snowpiercer Built For?",
+      "scorecard_average": 8.4,
+      "verdict": "Worth Streaming",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2026-12-23",
+      "published_at": "2026-12-23T14:05:40.448943+00:00"
     }
   ]
 }
