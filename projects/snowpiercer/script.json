@@ -1,0 +1,295 @@
+{
+  "slug": "snowpiercer",
+  "movie_title": "Snowpiercer",
+  "year": 2013,
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "title_options": [
+    "Who Is the World of Snowpiercer Built For?",
+    "Snowpiercer: A Dystopia That Feels Too Close",
+    "Give Snowpiercer One Evening. Here's Why"
+  ],
+  "thumb_hook": "WHO GETS TO LIVE?",
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "The worst societies in fiction are not broken. They run exactly as designed. You can learn a lot about science fiction from the titles people forget to mention. Today that title is Snowpiercer, a dystopian story directed by Bong Joon-ho.",
+      "visual_type": "title_card",
+      "on_screen_text": "SNOWPIERCER (2013)",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "One sentence has been sitting at the top of my notes for this one. Snowpiercer is the blueprint for Parasite: class warfare told as a journey from the back of a train to the front. Everything that follows is an attempt to back that up.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Snowpiercer is the blueprint for Parasite: class warfare told as a journey from the back of a train to the...",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "The setup, with no twists given away. In a future where a failed global-warming experiment kills off most life on the planet, a class system evolves aboard the Snowpiercer; a train that travels around the globe via a perpetual-motion engine.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Snowpiercer (2013) // Directed by Bong Joon-ho",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_04",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "That is the doorway. What matters is how quickly it stops feeling like a premise and starts feeling like a problem that belongs to someone.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "PREMISE // Class-War Climate Dystopia",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_05",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "The most uncomfortable figures in a story like this are seldom the villains. They are the reasonable people, the ones with a family, a job, and a good excuse. The subgenre keeps asking how many small compromises it takes to keep a cruel machine running, and the number is always low.",
+      "visual_type": "concept_card",
+      "on_screen_text": "COMPLICITY IS QUIET",
+      "clip_duration_max": 4.4,
+      "concept_points": [
+        "Small compromises",
+        "Good reasons",
+        "Same outcome"
+      ]
+    },
+    {
+      "id": "seg_06",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "The reason it stayed under the radar is not much of a mystery. A distribution dispute limited its US theatrical release before Bong Joon-ho became world-famous with Parasite. That is how reputations get made, by timing and packaging, long before anyone sits down to argue about the work.",
+      "visual_type": "quote_card",
+      "on_screen_text": "A distribution dispute limited its US theatrical release before Bong Joon-ho became world-famous with...",
+      "clip_duration_max": 3.6,
+      "concept_points": []
+    },
+    {
+      "id": "seg_07",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "The numbers help. TMDb lists a budget of about 39.2 million dollars and a worldwide gross of about 86.8 million dollars. That looks respectable until you remember that cinemas keep a share of every ticket and marketing is paid for separately. It is not the sort of result that gets a film talked about.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "BUDGET $39,200,000 // BOX OFFICE $86,758,912",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_08",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "Expectation matters more than we like to admit. A viewer who arrives for a dystopian story will forgive a slow scene. A viewer who was promised something else will spend that scene checking the time. Snowpiercer needs the first kind of viewer.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "RADiUS-TWC // 2013",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_09",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Now we get to the machinery. This is not a plot summary, though some of the design, including late choices, will be on the table. There is a tension at the center of this kind of film. Surviving the system and changing it call for different people. One needs caution, the other needs risk. Follow the lead character with that in mind, and note the exact moment when one goal starts to eat the other.",
+      "visual_type": "concept_card",
+      "on_screen_text": "SURVIVAL VERSUS CHANGE",
+      "clip_duration_max": 3.4,
+      "concept_points": [
+        "Stay alive",
+        "Or change the rules",
+        "Rarely both"
+      ]
+    },
+    {
+      "id": "seg_10",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Here is the first thing in my notebook. Each train car is a new world, from the slums at the back to luxury at the front. Take that away and you would still have a plot. I am not sure you would still have this film.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Each train car is a new world, from the slums at the back to luxury at the front.",
+      "clip_duration_max": 3.6,
+      "concept_points": []
+    },
+    {
+      "id": "seg_11",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Next observation. The story moves forward literally, car by car, like levels in a game. Hold on to that one while you watch, because it colors the scenes around it as well.",
+      "visual_type": "quote_card",
+      "on_screen_text": "The story moves forward literally, car by car, like levels in a game.",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_12",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Every invented future carries the date it was made. Snowpiercer comes from 2013, and you can read the worries of that moment in what it chooses to exaggerate. The interesting test is how little you need to adjust the picture for it to say something about the present.",
+      "visual_type": "concept_card",
+      "on_screen_text": "TOMORROW IS ABOUT TODAY",
+      "clip_duration_max": 4.0,
+      "concept_points": [
+        "Set in the future",
+        "Written in 2013",
+        "Still readable now"
+      ]
+    },
+    {
+      "id": "seg_13",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Look up its TMDb keywords and you find new year's eve, rebellion, cold, parent child relationship, winter, and brothel. Read as a list, it is almost a summary of the film's obsessions. The question I would ask is which of those is the subject, and which are only the scenery.",
+      "visual_type": "concept_card",
+      "on_screen_text": "HOW VIEWERS TAG IT",
+      "clip_duration_max": 3.6,
+      "concept_points": [
+        "New year's eve",
+        "Rebellion",
+        "Cold",
+        "Parent child relationship"
+      ]
+    },
+    {
+      "id": "seg_14",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "These stories love to turn inequality into geography. Put the powerful in one place and everyone else in another, and you no longer need a speech about injustice. The map makes the argument. Every time someone in Snowpiercer crosses a boundary, the film is telling you what that line is worth.",
+      "visual_type": "concept_card",
+      "on_screen_text": "GEOGRAPHY IS CLASS",
+      "clip_duration_max": 3.4,
+      "concept_points": [
+        "Who lives where",
+        "Who may move",
+        "Who guards the line"
+      ]
+    },
+    {
+      "id": "seg_15",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Bong Joon-ho has to solve the problem every dystopian story faces, which is how to make an idea visible. Ideas do not photograph. Faces, rooms, and objects do. So when Snowpiercer lingers on something ordinary, assume there is a reason, and ask what it is standing in for.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "DIRECTED BY BONG JOON-HO",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_16",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "There is another layer to this. It was Bong Joon-ho's first English-language film. That gives the audience something concrete to hold while the larger idea does its work.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "It was Bong Joon-ho's first English-language film.",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_17",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Add this to the picture. The climate premise starts from a failed attempt to stop global warming. Plenty of films would have underlined that with a speech. It lands better when you find it yourself.",
+      "visual_type": "quote_card",
+      "on_screen_text": "The climate premise starts from a failed attempt to stop global warming.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_18",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Image and sound carry a lot of weight in this kind of story. Here the photography is by Hong Kyung-pyo and the score is by Marco Beltrami. Notice when the two agree with each other, and, more interesting, when one of them seems to know something the other is hiding.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "CINEMATOGRAPHY: Hong Kyung-pyo // MUSIC: Marco Beltrami",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_19",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "None of this works without people to anchor it. The cast includes Chris Evans as Curtis, Song Kang-ho as Namgoong Minsu, Ed Harris as Wilford, and John Hurt as Gilliam. The job for a cast in this genre is strange. They have to make the unreal feel routine, and then make the routine feel as if it is about to give way.",
+      "visual_type": "quote_card",
+      "on_screen_text": "CAST // Chris Evans, Song Kang-ho, Ed Harris, John Hurt",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_20",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "The official tagline reads, Fight your way to the front. It is a piece of marketing, but try it again after the film. Some lines change meaning once you know what they were pointing at.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Fight your way to the front.",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_21",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "Who is this for? If you want constant motion and every answer delivered on schedule, there are easier choices. If you like leaving a film with an argument still running in your head, Snowpiercer belongs on your list. At 127 minutes, it deserves a single uninterrupted sitting.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "WHO IS SNOWPIERCER FOR?",
+      "clip_duration_max": 3.6,
+      "concept_points": []
+    },
+    {
+      "id": "seg_22",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "On to the scorecard, which weighs the general audience score against our own priorities. Snowpiercer does best in Pacing and Tension, with 8.6. It gives up some ground in Mind-Bend Factor, with 8.2. Overall that is 8.4 out of ten. Verdict, Worth Streaming.",
+      "visual_type": "scorecard",
+      "on_screen_text": "FINAL VERDICT: WORTH STREAMING // SNOWPIERCER (2013)",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_23",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "For a double feature, the TMDb recommendations suggest Demolition Man, Fortress, and The Handmaid's Tale. Put any of them beside Snowpiercer and you will start seeing choices that were invisible when you watched it alone.",
+      "visual_type": "quote_card",
+      "on_screen_text": "WATCH NEXT // Demolition Man, Fortress, The Handmaid's Tale",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_24",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "So, has Snowpiercer been overlooked, or fairly judged? Make your argument in the comments. And if there is another film that deserves this treatment, name it. This is Subtext Orbit.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "SUBTEXT ORBIT // What did we miss?",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    }
+  ],
+  "scorecard": {
+    "scores": {
+      "Concept & Worldbuilding": 8.5,
+      "Mind-Bend Factor": 8.2,
+      "Pacing & Tension": 8.6,
+      "Rewatch Value": 8.3
+    },
+    "average": 8.4,
+    "verdict": "Worth Streaming",
+    "verdict_summary": "Snowpiercer is the blueprint for Parasite: class warfare told as a journey from the back of a train to the front."
+  },
+  "stats": {
+    "segment_count": 24,
+    "word_count": 1060,
+    "estimated_runtime_min": 7.31,
+    "original_visual_ratio": 1.0
+  },
+  "generated_at": "2026-12-23T14:01:37.556163+00:00",
+  "generation_source": "deterministic_v2",
+  "generation_error": null
+}
