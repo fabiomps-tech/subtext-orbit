@@ -250,6 +250,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2026-12-23",
       "published_at": "2026-12-23T14:05:40.448943+00:00"
+    },
+    {
+      "slug": "event-horizon",
+      "movie_title": "Event Horizon",
+      "year": 1997,
+      "video_id": "PCoUlqG0qbM",
+      "watch_url": "https://www.youtube.com/watch?v=PCoUlqG0qbM",
+      "privacy_status": "public",
+      "title_used": "How Event Horizon Films the Impossible",
+      "scorecard_average": 8.0,
+      "verdict": "Worth Streaming",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2026-12-24",
+      "published_at": "2026-12-24T14:06:12.296267+00:00"
     }
   ]
 }

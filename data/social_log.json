@@ -272,6 +272,18 @@
         "privacy_status": "public",
         "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
       }
+    ],
+    "2026-12-24": [
+      {
+        "network": "youtube",
+        "slug": "event-horizon",
+        "status": "published",
+        "timestamp": "2026-12-24T14:06:12.296954+00:00",
+        "video_id": "PCoUlqG0qbM",
+        "watch_url": "https://www.youtube.com/watch?v=PCoUlqG0qbM",
+        "privacy_status": "public",
+        "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
+      }
     ]
   }
 }

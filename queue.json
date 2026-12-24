@@ -715,7 +715,7 @@
       "Treats grief hallucinations as an invasive diagnostic tool used by an unknown dimension."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 8413,
     "overview": "In 2047, a group of astronauts are sent to investigate and salvage the starship Event Horizon which disappeared mysteriously seven years before on its maiden voyage. However, it soon becomes evident that something sinister resides in its corridors.",
     "tmdb_rating": 6.6,
@@ -757,7 +757,12 @@
       "Iron Lung",
       "The Thing",
       "Prometheus"
-    ]
+    ],
+    "video_id": "PCoUlqG0qbM",
+    "watch_url": "https://www.youtube.com/watch?v=PCoUlqG0qbM",
+    "studio_url": "https://studio.youtube.com/video/PCoUlqG0qbM/edit",
+    "last_error": null,
+    "updated_at": "2026-12-24T14:06:12.297417+00:00"
   },
   {
     "slug": "color-out-of-space",
