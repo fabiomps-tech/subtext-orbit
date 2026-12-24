@@ -1,0 +1,62 @@
+{
+  "slug": "event-horizon",
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "movie_title": "Event Horizon",
+  "year": 1997,
+  "director": "Paul W. S. Anderson",
+  "studio": "Paramount Pictures",
+  "trailer_url": "",
+  "sci_fi_subgenre": "cosmic sci-fi horror",
+  "why_overlooked": "Recut heavily under studio pressure and dismissed by critics on release before gaining cult stature on home video.",
+  "my_thesis": "Event Horizon pairs faster-than-light folding physics with haunted-house architecture to explore a universe hostile to human sanity.",
+  "my_notes": [
+    "The gravity drive core resembles a rotating medieval torture engine wrapped in gothic steel.",
+    "Explores wormhole travel through a simple folded-paper metaphor that turns ominous later.",
+    "Corridor lighting and rescue checklists keep the first act grounded in industrial procedure.",
+    "Treats grief hallucinations as an invasive diagnostic tool used by an unknown dimension."
+  ],
+  "overview": "In 2047, a group of astronauts are sent to investigate and salvage the starship Event Horizon which disappeared mysteriously seven years before on its maiden voyage. However, it soon becomes evident that something sinister resides in its corridors.",
+  "tmdb_rating": 6.6,
+  "runtime": 96,
+  "tagline": "Infinite space. Infinite terror.",
+  "budget": 60000000,
+  "revenue": 26700000,
+  "cast": [
+    {
+      "name": "Laurence Fishburne",
+      "character": "Miller"
+    },
+    {
+      "name": "Sam Neill",
+      "character": "Weir"
+    },
+    {
+      "name": "Kathleen Quinlan",
+      "character": "Peters"
+    },
+    {
+      "name": "Joely Richardson",
+      "character": "Starck"
+    }
+  ],
+  "cinematographer": "Adrian Biddle",
+  "composer": "Michael Kamen",
+  "keywords": [
+    "space marine",
+    "nightmare",
+    "insanity",
+    "delusion",
+    "hallucination",
+    "space travel"
+  ],
+  "similar_titles": [
+    "Iron Lung",
+    "The Thing",
+    "Prometheus"
+  ],
+  "wikipedia": {
+    "extract": "Event Horizon is a 1997 science fiction horror film directed by Paul Anderson and written by Philip Eisner. The film stars Laurence Fishburne, Sam Neill, Kathleen Quinlan, and Joely Richardson. Set in 2047, it follows the crew of the rescue vessel Lewis and Clark, led by Captain Miller (Fishburne), who are sent to investigate the Event Horizon, a spaceship that mysteriously vanished seven years prior during its maiden voyage to Proxima Centauri and has reappeared in orbit around Neptune. Accompanied by the ship's designer, Dr. Weir (Neill), they board the derelict ship to search for survivors and determine what happened after its experimental gravity drive, meant for faster-than-light travel by folding space-time, was activated.",
+    "url": "https://en.wikipedia.org/wiki/Event_Horizon_(film)"
+  },
+  "created_at": "2026-12-24T14:01:51.990971+00:00"
+}

@@ -1,0 +1,427 @@
+1
+00:00:00,000 --> 00:00:05,781
+The universe owes us no explanation, and
+a few brave films refuse to pretend
+
+2
+00:00:05,781 --> 00:00:11,148
+otherwise. There is a particular pleasure
+in finding a film that most people
+
+3
+00:00:11,148 --> 00:00:16,929
+walked past. Event Horizon came out in
+1997, directed by Paul W. S. Anderson,
+
+4
+00:00:16,929 --> 00:00:20,232
+and it still has something sharp to say.
+
+5
+00:00:20,232 --> 00:00:26,657
+One sentence has been sitting at the top
+of my notes for this one. Event Horizon
+
+6
+00:00:26,657 --> 00:00:29,869
+pairs faster-than-light folding physics
+with haunted-house architecture to
+
+7
+00:00:29,869 --> 00:00:34,688
+explore a universe hostile to human sanity.
+Everything that follows is an
+
+8
+00:00:34,688 --> 00:00:36,696
+attempt to back that up.
+
+9
+00:00:36,696 --> 00:00:43,180
+First, the ground we are standing on,
+spoiler free. In 2047, a group of
+
+10
+00:00:43,180 --> 00:00:48,738
+astronauts are sent to investigate and salvage
+the starship Event Horizon which
+
+11
+00:00:48,738 --> 00:00:53,833
+disappeared mysteriously seven years before
+on its maiden voyage. However, it
+
+12
+00:00:53,833 --> 00:00:58,464
+soon becomes evident that something
+sinister resides in its corridors.
+
+13
+00:00:58,464 --> 00:01:03,804
+On paper that could lead to a dozen ordinary
+films. The difference is in which
+
+14
+00:01:03,804 --> 00:01:07,008
+part of it the story decides
+to care about.
+
+15
+00:01:07,008 --> 00:01:12,134
+In this territory the mind goes before the
+body. Perception slips, then trust,
+
+16
+00:01:12,134 --> 00:01:18,442
+then the group that depended on it. So do
+not only watch for the monster. Watch
+
+17
+00:01:18,442 --> 00:01:23,568
+for the first time somebody in Event Horizon
+says something slightly wrong, and
+
+18
+00:01:23,568 --> 00:01:26,328
+nobody else in the room corrects them.
+
+19
+00:01:26,328 --> 00:01:31,908
+So what went wrong with the audience? It
+was recut heavily under studio pressure
+
+20
+00:01:31,908 --> 00:01:37,090
+and dismissed by critics on release before
+gaining cult stature on home video.
+
+21
+00:01:37,090 --> 00:01:42,272
+Release context fades, though. Today it
+sits in a library next to everything
+
+22
+00:01:42,272 --> 00:01:46,656
+else, and it can finally be
+judged on its own terms.
+
+23
+00:01:46,656 --> 00:01:52,842
+The numbers help. TMDb lists a budget
+of about 60 million dollars and a
+
+24
+00:01:52,842 --> 00:01:58,144
+worldwide gross of about 26.7 million dollars.
+Theaters alone never returned the
+
+25
+00:01:58,144 --> 00:02:03,888
+production cost, and that kind of number
+follows a film around for years.
+
+26
+00:02:03,888 --> 00:02:09,401
+Expectation matters more than we like
+to admit. A viewer who arrives for a
+
+27
+00:02:09,401 --> 00:02:14,521
+cosmic horror story will forgive a slow
+scene. A viewer who was promised
+
+28
+00:02:14,521 --> 00:02:19,641
+something else will spend that scene checking
+the time. Event Horizon needs the
+
+29
+00:02:19,641 --> 00:02:21,216
+first kind of viewer.
+
+30
+00:02:21,216 --> 00:02:27,019
+From here on I will talk about ideas and
+structure, and a few observations touch
+
+31
+00:02:27,019 --> 00:02:32,821
+later scenes. If you want to go in completely
+blind, this is your exit. Nobody
+
+32
+00:02:32,821 --> 00:02:38,237
+in a cosmic horror story is dragged into
+the dark. They walk, one reasonable
+
+33
+00:02:38,237 --> 00:02:44,040
+step at a time, because the next answer
+is always just ahead. That makes the
+
+34
+00:02:44,040 --> 00:02:49,455
+dread personal. You would probably open
+the next door too, and Event Horizon is
+
+35
+00:02:49,455 --> 00:02:50,616
+counting on it.
+
+36
+00:02:50,616 --> 00:02:56,328
+Here is the first thing in my notebook.
+The gravity drive core resembles a
+
+37
+00:02:56,328 --> 00:03:01,632
+rotating medieval torture engine wrapped
+in gothic steel. It sounds like a small
+
+38
+00:03:01,632 --> 00:03:06,936
+thing. Small things are how a film convinces
+you that somebody was paying
+
+39
+00:03:06,936 --> 00:03:07,344
+attention.
+
+40
+00:03:07,344 --> 00:03:12,808
+There is another layer to this. It explores
+wormhole travel through a simple
+
+41
+00:03:12,808 --> 00:03:17,432
+folded-paper metaphor that turns ominous
+later. Plenty of films would have
+
+42
+00:03:17,432 --> 00:03:22,896
+underlined that with a speech. It lands
+better when you find it yourself.
+
+43
+00:03:22,896 --> 00:03:28,884
+Isolation is the engine. Once there is
+no outside voice to say this is not
+
+44
+00:03:28,884 --> 00:03:34,073
+normal, a small group can talk itself into
+anything. Notice how Event Horizon
+
+45
+00:03:34,073 --> 00:03:40,460
+closes the exits, and I mean the social
+ones as much as the physical ones. That
+
+46
+00:03:40,460 --> 00:03:42,456
+narrowing is the real countdown.
+
+47
+00:03:42,456 --> 00:03:49,808
+You can see the spread of ideas in the way
+viewers tag it. On TMDb the keywords
+
+48
+00:03:49,808 --> 00:03:53,700
+include space marine, nightmare, insanity,
+delusion, hallucination, and space
+
+49
+00:03:53,700 --> 00:03:59,322
+travel. That is a useful map. It tells
+you which conversations people were
+
+50
+00:03:59,322 --> 00:04:04,944
+having after the credits, and how far
+they had drifted from the marketing.
+
+51
+00:04:04,944 --> 00:04:10,793
+There is a practical problem here. The literature
+keeps saying a thing cannot be
+
+52
+00:04:10,793 --> 00:04:17,478
+described, and cinema has to point a camera
+at it anyway. The way out is usually
+
+53
+00:04:17,478 --> 00:04:22,074
+indirect, through color, sound, and space
+that feels subtly incorrect. Judge
+
+54
+00:04:22,074 --> 00:04:25,416
+Event Horizon by how it handles that trap.
+
+55
+00:04:25,416 --> 00:04:31,220
+And a word about Paul W. S. Anderson.
+Directing a cosmic horror story means
+
+56
+00:04:31,220 --> 00:04:37,438
+deciding, shot by shot, how much the audience
+is allowed to know. Too much and
+
+57
+00:04:37,438 --> 00:04:43,241
+the tension dies. Too little and people
+give up. Follow Event Horizon as a
+
+58
+00:04:43,241 --> 00:04:48,216
+sequence of those decisions and it
+becomes a small lesson in control.
+
+59
+00:04:48,216 --> 00:04:53,295
+One more from the notebook. Corridor lighting
+and rescue checklists keep the
+
+60
+00:04:53,295 --> 00:04:58,375
+first act grounded in industrial procedure.
+You could build an entire video
+
+61
+00:04:58,375 --> 00:05:02,184
+around that single choice,
+and I was tempted to.
+
+62
+00:05:02,184 --> 00:05:06,808
+Something else worth flagging. It treats
+grief hallucinations as an invasive
+
+63
+00:05:06,808 --> 00:05:12,693
+diagnostic tool used by an unknown dimension.
+I keep coming back to this point,
+
+64
+00:05:12,693 --> 00:05:16,896
+because it tells you what the
+film thinks is important.
+
+65
+00:05:16,896 --> 00:05:21,863
+The camera belongs to Adrian Biddle. The
+music belongs to Michael Kamen. Between
+
+66
+00:05:21,863 --> 00:05:27,977
+them they decide how much air you get
+in each scene, and in a cosmic horror
+
+67
+00:05:27,977 --> 00:05:31,416
+story, controlling the air
+is most of the job.
+
+68
+00:05:31,416 --> 00:05:36,367
+Then there are the performances. The cast
+includes Laurence Fishburne as Miller,
+
+69
+00:05:36,367 --> 00:05:42,142
+Sam Neill as Weir, Kathleen Quinlan as Peters,
+and Joely Richardson as Starck. A
+
+70
+00:05:42,142 --> 00:05:48,331
+concept like this collapses if the actors
+treat it as a concept. Watch how they
+
+71
+00:05:48,331 --> 00:05:53,694
+listen, not only how they speak, because
+belief in an impossible situation is
+
+72
+00:05:53,694 --> 00:05:55,344
+built in the reactions.
+
+73
+00:05:55,344 --> 00:06:01,102
+The official tagline reads, Infinite space.
+Infinite terror. It is a piece of
+
+74
+00:06:01,102 --> 00:06:07,303
+marketing, but try it again after the film.
+Some lines change meaning once you
+
+75
+00:06:07,303 --> 00:06:09,960
+know what they were pointing at.
+
+76
+00:06:09,960 --> 00:06:15,343
+Should you watch it? If you enjoy cosmic
+horror story stories that leave you
+
+77
+00:06:15,343 --> 00:06:21,496
+some of the work, yes. If you need every
+thread tied, go in knowing that, and
+
+78
+00:06:21,496 --> 00:06:27,263
+you may still come out impressed. It runs
+96 minutes, so the commitment is one
+
+79
+00:06:27,263 --> 00:06:27,648
+evening.
+
+80
+00:06:27,648 --> 00:06:33,908
+Time for the Subtext Orbit scorecard. It
+starts from the audience rating and
+
+81
+00:06:33,908 --> 00:06:40,168
+adjusts for what this channel cares about.
+The strongest mark goes to Concept
+
+82
+00:06:40,168 --> 00:06:46,909
+and Worldbuilding, at 8.2. The lowest is
+Rewatch Value, at 7.7. That averages to
+
+83
+00:06:46,909 --> 00:06:50,280
+8.0, and the verdict is Worth Streaming.
+
+84
+00:06:50,280 --> 00:06:55,566
+For a double feature, the TMDb recommendations
+suggest Iron Lung, The Thing, and
+
+85
+00:06:55,566 --> 00:07:00,852
+Prometheus. Put any of them beside Event
+Horizon and you will start seeing
+
+86
+00:07:00,852 --> 00:07:04,512
+choices that were invisible
+when you watched it alone.
+
+87
+00:07:04,512 --> 00:07:10,445
+That is the case for Event Horizon. If
+you have seen it, tell me which scene
+
+88
+00:07:10,445 --> 00:07:16,008
+stayed with you, and whether I have been
+too kind. This has been Subtext Orbit.
