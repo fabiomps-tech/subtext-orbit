@@ -2308,6 +2308,11 @@
     "overview": "HBO's decade-long television adaptation of J.K. Rowling's Harry Potter novels, dedicating one full season to each book, beginning with an eight-episode adaptation of Philosopher's Stone.",
     "runtime": 480,
     "enabled": true,
-    "status": "pending"
+    "status": "published",
+    "video_id": "6qiyyixryig",
+    "watch_url": "https://www.youtube.com/watch?v=6qiyyixryig",
+    "studio_url": "https://studio.youtube.com/video/6qiyyixryig/edit",
+    "last_error": null,
+    "updated_at": "2026-12-25T16:54:12.874443+00:00"
   }
 ]

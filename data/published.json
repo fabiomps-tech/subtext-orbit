@@ -278,6 +278,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2026-12-25",
       "published_at": "2026-12-25T14:05:35.017047+00:00"
+    },
+    {
+      "slug": "harry-potter-hbo-series",
+      "movie_title": "Harry Potter (HBO Series)",
+      "year": 2026,
+      "video_id": "6qiyyixryig",
+      "watch_url": "https://www.youtube.com/watch?v=6qiyyixryig",
+      "privacy_status": "public",
+      "title_used": "Why Critics Are Divided Over HBO's Harry Potter Series (2026)",
+      "scorecard_average": 7.3,
+      "verdict": "Worth Streaming",
+      "generation_source": "authored_json",
+      "published_date_brt": "2026-12-25",
+      "published_at": "2026-12-25T16:54:12.873363+00:00"
     }
   ]
 }
