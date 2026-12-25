@@ -48,7 +48,8 @@ def build_youtube_package(slug: str, cloud_mode: bool | None = None) -> Path:
             continue
         seen_blocks.add(block)
         ts = "00:00" if not chapters else _format_chapter_ts(float(seg["start_sec"]))
-        title = BLOCK_TITLES.get(block, seg.get("block_title", block))
+        seg_script = next((s for s in script.get("segments", []) if s.get("id") == seg.get("id")), {})
+        title = seg_script.get("block_title") or seg.get("block_title") or BLOCK_TITLES.get(block, block)
         chapters.append((ts, title))
 
     title_options: list[str] = script.get("title_options", [])[:3]
@@ -79,41 +80,51 @@ def build_youtube_package(slug: str, cloud_mode: bool | None = None) -> Path:
         sources += f"\nBackground reference: Wikipedia (CC BY-SA 4.0), {wiki_url}"
     catalog_line = f"\nExplore our full sci-fi dossier catalog: {SITE_URL}\n" if SITE_URL else ""
 
-    description = (
-        f"{movie_title} ({year}) is one of the most overlooked {subgenre} films in modern sci-fi — "
-        f"and its central concept deserves a closer look.\n\n"
-        f"In this spoiler-conscious breakdown on {channel_name}, we examine why {movie_title} slipped "
-        f"under the radar on release, dissect its speculative mechanics, and evaluate how director "
-        f"{director}'s craft holds up today.{catalog_line}\n"
-        f"CHAPTERS\n{chapters_text}\n\n"
-        f"SCI-FI SCORECARD ({movie_title})\n"
-        f"{score_lines}\n"
-        f"Final Verdict: {scorecard.get('verdict', 'Hidden Gem')} "
-        f"(Overall {scorecard.get('average', 8.0)}/10)\n\n"
-        f"FILM CREDITS\n"
-        f"Title: {movie_title} ({year})\n"
-        f"Director: {director}\n"
-        f"Studio / Distributor: {studio}\n\n"
-        f"TRANSFORMATIVE COMMENTARY NOTICE\n"
-        f"{visual_notice}\n\n"
-        f"SOURCES\n{sources}\n\n"
-        f"#SciFiMovies #UnderratedSciFi #MindBendingMovies #{slug.replace('-', '')}"
-    )
+    custom_desc = str(script.get("custom_description") or "").strip()
+    if custom_desc:
+        description = (
+            custom_desc.replace("{chapters}", chapters_text).replace("{scorecard}", score_lines)
+        )
+    else:
+        description = (
+            f"{movie_title} ({year}) is one of the most overlooked {subgenre} films in modern sci-fi — "
+            f"and its central concept deserves a closer look.\n\n"
+            f"In this spoiler-conscious breakdown on {channel_name}, we examine why {movie_title} slipped "
+            f"under the radar on release, dissect its speculative mechanics, and evaluate how director "
+            f"{director}'s craft holds up today.{catalog_line}\n"
+            f"CHAPTERS\n{chapters_text}\n\n"
+            f"SCI-FI SCORECARD ({movie_title})\n"
+            f"{score_lines}\n"
+            f"Final Verdict: {scorecard.get('verdict', 'Hidden Gem')} "
+            f"(Overall {scorecard.get('average', 8.0)}/10)\n\n"
+            f"FILM CREDITS\n"
+            f"Title: {movie_title} ({year})\n"
+            f"Director: {director}\n"
+            f"Studio / Distributor: {studio}\n\n"
+            f"TRANSFORMATIVE COMMENTARY NOTICE\n"
+            f"{visual_notice}\n\n"
+            f"SOURCES\n{sources}\n\n"
+            f"#SciFiMovies #UnderratedSciFi #MindBendingMovies #{slug.replace('-', '')}"
+        )
 
-    tags = [
-        movie_title,
-        f"{movie_title} {year}",
-        f"{movie_title} explained",
-        f"{movie_title} review",
-        f"{movie_title} analysis",
-        "underrated sci-fi movies",
-        "mind-bending sci-fi thrillers",
-        "overlooked sci-fi",
-        subgenre,
-        f"{director} movies",
-        "sci-fi video essay",
-        "hidden gem sci-fi",
-    ]
+    custom_tags = script.get("custom_tags")
+    if isinstance(custom_tags, list) and custom_tags:
+        tags = [str(t).strip() for t in custom_tags if str(t).strip()]
+    else:
+        tags = [
+            movie_title,
+            f"{movie_title} {year}",
+            f"{movie_title} explained",
+            f"{movie_title} review",
+            f"{movie_title} analysis",
+            "underrated sci-fi movies",
+            "mind-bending sci-fi thrillers",
+            "overlooked sci-fi",
+            subgenre,
+            f"{director} movies",
+            "sci-fi video essay",
+            "hidden gem sci-fi",
+        ]
 
     txt_content = (
         "=== 3 HIGH-CTR ENGLISH TITLE OPTIONS ===\n"

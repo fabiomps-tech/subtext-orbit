@@ -11,6 +11,7 @@ from typing import Any
 from .audio_gen import generate_narration
 from .catalog import download_official_backdrop, fetch_tmdb_backdrops, fetch_tmdb_movie_details, fetch_wikipedia_summary
 from .config import (
+    ASSETS_DIR,
     CHANNEL_NICHE,
     MEDIA_OUT_DIR,
     TMDB_API_KEY,
@@ -135,6 +136,13 @@ def run_cloud_publish(
 
     backdrops_dir = project_dir / "backdrops"
     backdrops_dir.mkdir(parents=True, exist_ok=True)
+    local_backdrops_dir = ASSETS_DIR / "backdrops" / slug
+    if local_backdrops_dir.exists():
+        for idx, src_img in enumerate(sorted(local_backdrops_dir.glob("*")), start=1):
+            if src_img.is_file() and src_img.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
+                dest = backdrops_dir / f"bg_{idx:02d}{src_img.suffix.lower()}"
+                if not dest.exists():
+                    shutil.copy2(src_img, dest)
     if TMDB_API_KEY and selected.get("tmdb_id"):
         urls = fetch_tmdb_backdrops(int(selected["tmdb_id"]), limit=8)
         for idx, b_url in enumerate(urls, start=1):
@@ -180,7 +188,10 @@ def run_cloud_publish(
         scorecard = script_data.get("scorecard", {})
         gen_source = str(script_data.get("generation_source", "unknown"))
 
-        thumb_backdrop = next((p for p in sorted((project_dir / "backdrops").glob("bg_*.jpg"))), None)
+        thumb_backdrop = next(
+            (p for p in sorted((project_dir / "backdrops").glob("bg_*")) if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}),
+            None,
+        )
         if not thumb_backdrop and (project_dir / "backdrop.jpg").exists():
             thumb_backdrop = project_dir / "backdrop.jpg"
         thumbnail_path = render_youtube_thumbnail(

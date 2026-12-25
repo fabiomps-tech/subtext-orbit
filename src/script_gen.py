@@ -84,7 +84,7 @@ def _validate_and_normalize_script(data: dict[str, Any], brief: dict[str, Any]) 
             {
                 "id": f"seg_{i:02d}",
                 "block": block,
-                "block_title": BLOCK_TITLES[block],
+                "block_title": str(seg.get("block_title") or BLOCK_TITLES[block]).strip(),
                 "narration": narration,
                 "visual_type": visual_type,
                 "on_screen_text": on_screen,
@@ -162,7 +162,7 @@ def _validate_and_normalize_script(data: dict[str, Any], brief: dict[str, Any]) 
         brief["movie_title"], brief.get("slug", "")
     )
 
-    return {
+    result = {
         "slug": brief["slug"],
         "movie_title": brief["movie_title"],
         "year": brief["year"],
@@ -184,6 +184,11 @@ def _validate_and_normalize_script(data: dict[str, Any], brief: dict[str, Any]) 
         },
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
+    if isinstance(data.get("custom_description"), str) and data["custom_description"].strip():
+        result["custom_description"] = data["custom_description"].strip()
+    if isinstance(data.get("custom_tags"), list) and data["custom_tags"]:
+        result["custom_tags"] = [str(t).strip() for t in data["custom_tags"] if str(t).strip()]
+    return result
 
 
 def _build_varied_thumb_hook(title: str, slug: str) -> str:
