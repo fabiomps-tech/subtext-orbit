@@ -1,0 +1,281 @@
+{
+  "slug": "color-out-of-space",
+  "movie_title": "Color Out of Space",
+  "year": 2019,
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "title_options": [
+    "The Quiet Before the Dread in Color Out of Space",
+    "Color Out of Space (2019) and the Door You Shouldn't Open",
+    "Color Out of Space (2019) Is Better Than Its Reputation"
+  ],
+  "thumb_hook": "WRONG DOOR",
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "The universe owes us no explanation, and a few brave films refuse to pretend otherwise. 2019 gave us Color Out of Space. It did not give Color Out of Space the audience it was built for. That gap between the film and its reputation is what we are opening up here.",
+      "visual_type": "title_card",
+      "on_screen_text": "COLOR OUT OF SPACE (2019)",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "This is the idea we are going to test. Color Out of Space shows how to film the 'indescribable' from Lovecraft by making a color itself the invading alien. Stay with me, because the evidence is in the details.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Color Out of Space shows how to film the 'indescribable' from Lovecraft by making a color itself the...",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "The setup, with no twists given away. The Gardner family moves to a remote farmstead in rural New England to escape the hustle of the 21st century. They are busy adapting to their new life when a meteorite crashes into their front yard, melts into the earth, and infects both the land and the properties of space-time with a strange, otherworldly colour. To their horror, the family discovers this alien force is gradually mutating every life form that it touches—including them.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Color Out of Space (2019) // Directed by Richard Stanley",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_04",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "It sounds tidy when you summarize it. It does not stay tidy, and that is as much as I will say about the plot.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "PREMISE // Cosmic Horror Mutation",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_05",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "If you need every question closed, this subgenre will test your patience. An explained horror is a smaller horror. The skill is in giving enough pattern to prove there is a logic, while leaving enough missing to suggest we are not equipped to read it.",
+      "visual_type": "concept_card",
+      "on_screen_text": "NO CLEAN EXPLANATION",
+      "clip_duration_max": 4.0,
+      "concept_points": [
+        "Answers shrink fear",
+        "Gaps grow it",
+        "The balance is the craft"
+      ]
+    },
+    {
+      "id": "seg_06",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "How does a film like this get missed? It was a small independent release with a limited theatrical run, known mostly to Lovecraft fans and Nicolas Cage followers. Release context fades, though. Today it sits in a library next to everything else, and it can finally be judged on its own terms.",
+      "visual_type": "quote_card",
+      "on_screen_text": "It was a small independent release with a limited theatrical run, known mostly to Lovecraft fans and...",
+      "clip_duration_max": 3.6,
+      "concept_points": []
+    },
+    {
+      "id": "seg_07",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "The numbers help. TMDb lists a budget of about 6 million dollars and a worldwide gross of about 1 million dollars. Theaters alone never returned the production cost, and that kind of number follows a film around for years.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "BUDGET $6,000,000 // BOX OFFICE $1,023,510",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_08",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "Films in this corner of the genre also ask for something unfashionable, your full attention. Half-watched, Color Out of Space will look thin. Give it a dark room and no phone, and you are watching a different film.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "RLJE Films // 2019",
+      "clip_duration_max": 3.6,
+      "concept_points": []
+    },
+    {
+      "id": "seg_09",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Now we get to the machinery. This is not a plot summary, though some of the design, including late choices, will be on the table. Isolation is the engine. Once there is no outside voice to say this is not normal, a small group can talk itself into anything. Notice how Color Out of Space closes the exits, and I mean the social ones as much as the physical ones. That narrowing is the real countdown.",
+      "visual_type": "concept_card",
+      "on_screen_text": "ISOLATION DOES THE WORK",
+      "clip_duration_max": 4.2,
+      "concept_points": [
+        "No help coming",
+        "No outside view",
+        "No second opinion"
+      ]
+    },
+    {
+      "id": "seg_10",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Here is the first thing in my notebook. It is based on H. P. Lovecraft's 1927 short story. Hold on to that one while you watch, because it colors the scenes around it as well.",
+      "visual_type": "quote_card",
+      "on_screen_text": "It is based on H. P. Lovecraft's 1927 short story.",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_11",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Consider this as well. The alien presence is shown as a shifting magenta light rather than a creature. Plenty of films would have underlined that with a speech. It lands better when you find it yourself.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "The alien presence is shown as a shifting magenta light rather than a creature.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_12",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Cosmic horror runs on an insult. The thing out there does not hate you. It may not register that you exist. Evil can be fought or bargained with, but indifference cannot. Keep that distinction close while watching Color Out of Space, because it changes what counts as a threat.",
+      "visual_type": "concept_card",
+      "on_screen_text": "INDIFFERENCE, NOT EVIL",
+      "clip_duration_max": 3.6,
+      "concept_points": [
+        "It does not hate you",
+        "It does not notice you",
+        "That is worse"
+      ]
+    },
+    {
+      "id": "seg_13",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "You can see the spread of ideas in the way viewers tag it. On TMDb the keywords include farm, hermit, mutation, barn, meteorite, and cabin. That is a useful map. It tells you which conversations people were having after the credits, and how far they had drifted from the marketing.",
+      "visual_type": "concept_card",
+      "on_screen_text": "HOW VIEWERS TAG IT",
+      "clip_duration_max": 4.0,
+      "concept_points": [
+        "Farm",
+        "Hermit",
+        "Mutation",
+        "Barn"
+      ]
+    },
+    {
+      "id": "seg_14",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Richard Stanley has to solve the problem every cosmic horror story faces, which is how to make an idea visible. Ideas do not photograph. Faces, rooms, and objects do. So when Color Out of Space lingers on something ordinary, assume there is a reason, and ask what it is standing in for.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "DIRECTED BY RICHARD STANLEY",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_15",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "One more from the notebook. Time and space start to distort around the farm as the contamination spreads. I keep coming back to this point, because it tells you what the film thinks is important.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Time and space start to distort around the farm as the contamination spreads.",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_16",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Something else worth flagging. Nicolas Cage's escalating performance mirrors the family's breakdown. That gives the audience something concrete to hold while the larger idea does its work.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Nicolas Cage's escalating performance mirrors the family's breakdown.",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_17",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "On the craft side, two names deserve credit. Steve Annis is the cinematographer, and Colin Stetson wrote the music. Try one scene with your attention only on the light, then another only on the sound. You will learn how much of the mood was never in the dialogue.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "CINEMATOGRAPHY: Steve Annis // MUSIC: Colin Stetson",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_18",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Look at who is carrying it. The cast includes Nicolas Cage as Nathan Gardner, Joely Richardson as Theresa Gardner, Madeleine Arthur as Lavinia Gardner, and Elliot Knight as Ward Phillips. Speculative cinema asks actors to respond to things that were not in the room. The measure of the work is whether you ever stop to think about that while watching.",
+      "visual_type": "quote_card",
+      "on_screen_text": "CAST // Nicolas Cage, Joely Richardson, Madeleine Arthur, Elliot Knight",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_19",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "The official tagline reads, It will consume you. It is a piece of marketing, but try it again after the film. Some lines change meaning once you know what they were pointing at.",
+      "visual_type": "quote_card",
+      "on_screen_text": "It will consume you.",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_20",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "Who is this for? If you want constant motion and every answer delivered on schedule, there are easier choices. If you like leaving a film with an argument still running in your head, Color Out of Space belongs on your list. At 111 minutes, it deserves a single uninterrupted sitting.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "WHO IS COLOR OUT OF SPACE FOR?",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_21",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "On to the scorecard, which weighs the general audience score against our own priorities. Color Out of Space does best in Concept and Worldbuilding, with 7.7. It gives up some ground in Pacing and Tension, with 7.3. Overall that is 7.5 out of ten. Verdict, Worth Streaming.",
+      "visual_type": "scorecard",
+      "on_screen_text": "FINAL VERDICT: WORTH STREAMING // COLOR OUT OF SPACE (2019)",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_22",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "For a double feature, the TMDb recommendations suggest The Void, Arcadian, and The Mist. Put any of them beside Color Out of Space and you will start seeing choices that were invisible when you watched it alone.",
+      "visual_type": "quote_card",
+      "on_screen_text": "WATCH NEXT // The Void, Arcadian, The Mist",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_23",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "Give Color Out of Space an evening and then come back to disagree with me. That is what the comments are for. This was Subtext Orbit, and there is always another film waiting in the dark.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "SUBTEXT ORBIT // What did we miss?",
+      "clip_duration_max": 3.6,
+      "concept_points": []
+    }
+  ],
+  "scorecard": {
+    "scores": {
+      "Concept & Worldbuilding": 7.7,
+      "Mind-Bend Factor": 7.6,
+      "Pacing & Tension": 7.3,
+      "Rewatch Value": 7.3
+    },
+    "average": 7.5,
+    "verdict": "Worth Streaming",
+    "verdict_summary": "Color Out of Space shows how to film the 'indescribable' from Lovecraft by making a color itself the invading alien."
+  },
+  "stats": {
+    "segment_count": 23,
+    "word_count": 1040,
+    "estimated_runtime_min": 7.17,
+    "original_visual_ratio": 1.0
+  },
+  "generated_at": "2026-12-25T14:01:05.965660+00:00",
+  "generation_source": "deterministic_v2",
+  "generation_error": null
+}
