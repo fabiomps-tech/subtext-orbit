@@ -1,0 +1,169 @@
+{
+  "slug": "harry-potter-hbo-series",
+  "engine": "edge-tts",
+  "total_duration_sec": 362.616,
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Why Everyone Is Arguing About HBO's Harry Potter",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_01.mp3",
+      "duration_sec": 18.432,
+      "start_sec": 0.0,
+      "end_sec": 18.432
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Why Everyone Is Arguing About HBO's Harry Potter",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_02.mp3",
+      "duration_sec": 17.688,
+      "start_sec": 18.432,
+      "end_sec": 36.12
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "The $200M Christmas Day Premiere",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_03.mp3",
+      "duration_sec": 17.208,
+      "start_sec": 36.12,
+      "end_sec": 53.328
+    },
+    {
+      "id": "seg_04",
+      "block": "premise_no_spoilers",
+      "block_title": "The $200M Christmas Day Premiere",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_04.mp3",
+      "duration_sec": 18.504,
+      "start_sec": 53.328,
+      "end_sec": 71.832
+    },
+    {
+      "id": "seg_05",
+      "block": "why_it_was_overlooked",
+      "block_title": "The Backlash & Remake Fatigue",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_05.mp3",
+      "duration_sec": 19.632,
+      "start_sec": 71.832,
+      "end_sec": 91.464
+    },
+    {
+      "id": "seg_06",
+      "block": "why_it_was_overlooked",
+      "block_title": "The Backlash & Remake Fatigue",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_06.mp3",
+      "duration_sec": 19.968,
+      "start_sec": 91.464,
+      "end_sec": 111.432
+    },
+    {
+      "id": "seg_07",
+      "block": "why_it_was_overlooked",
+      "block_title": "The Backlash & Remake Fatigue",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_07.mp3",
+      "duration_sec": 21.576,
+      "start_sec": 111.432,
+      "end_sec": 133.008
+    },
+    {
+      "id": "seg_08",
+      "block": "why_it_was_overlooked",
+      "block_title": "The Backlash & Remake Fatigue",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_08.mp3",
+      "duration_sec": 20.232,
+      "start_sec": 133.008,
+      "end_sec": 153.24
+    },
+    {
+      "id": "seg_09",
+      "block": "concept_breakdown",
+      "block_title": "What Critics Hate vs. What Works",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_09.mp3",
+      "duration_sec": 20.544,
+      "start_sec": 153.24,
+      "end_sec": 173.784
+    },
+    {
+      "id": "seg_10",
+      "block": "concept_breakdown",
+      "block_title": "What Critics Hate vs. What Works",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_10.mp3",
+      "duration_sec": 19.536,
+      "start_sec": 173.784,
+      "end_sec": 193.32
+    },
+    {
+      "id": "seg_11",
+      "block": "concept_breakdown",
+      "block_title": "What Critics Hate vs. What Works",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_11.mp3",
+      "duration_sec": 20.664,
+      "start_sec": 193.32,
+      "end_sec": 213.984
+    },
+    {
+      "id": "seg_12",
+      "block": "concept_breakdown",
+      "block_title": "What Critics Hate vs. What Works",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_12.mp3",
+      "duration_sec": 19.008,
+      "start_sec": 213.984,
+      "end_sec": 232.992
+    },
+    {
+      "id": "seg_13",
+      "block": "craft_and_tension",
+      "block_title": "The New Cast & Succession Pedigree",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_13.mp3",
+      "duration_sec": 21.144,
+      "start_sec": 232.992,
+      "end_sec": 254.136
+    },
+    {
+      "id": "seg_14",
+      "block": "craft_and_tension",
+      "block_title": "The New Cast & Succession Pedigree",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_14.mp3",
+      "duration_sec": 23.016,
+      "start_sec": 254.136,
+      "end_sec": 277.152
+    },
+    {
+      "id": "seg_15",
+      "block": "craft_and_tension",
+      "block_title": "The New Cast & Succession Pedigree",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_15.mp3",
+      "duration_sec": 22.32,
+      "start_sec": 277.152,
+      "end_sec": 299.472
+    },
+    {
+      "id": "seg_16",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_16.mp3",
+      "duration_sec": 15.672,
+      "start_sec": 299.472,
+      "end_sec": 315.144
+    },
+    {
+      "id": "seg_17",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_17.mp3",
+      "duration_sec": 26.664,
+      "start_sec": 315.144,
+      "end_sec": 341.808
+    },
+    {
+      "id": "seg_18",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/harry-potter-hbo-series/audio/seg_18.mp3",
+      "duration_sec": 20.808,
+      "start_sec": 341.808,
+      "end_sec": 362.616
+    }
+  ]
+}
