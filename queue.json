@@ -781,7 +781,7 @@
       "Nicolas Cage's escalating performance mirrors the family's breakdown."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 548473,
     "overview": "The Gardner family moves to a remote farmstead in rural New England to escape the hustle of the 21st century. They are busy adapting to their new life when a meteorite crashes into their front yard, melts into the earth, and infects both the land and the properties of space-time with a strange, otherworldly colour. To their horror, the family discovers this alien force is gradually mutating every life form that it touches—including them.",
     "tmdb_rating": 6.1,
@@ -823,7 +823,12 @@
       "The Void",
       "Arcadian",
       "The Mist"
-    ]
+    ],
+    "video_id": "Ee8wptfHlGM",
+    "watch_url": "https://www.youtube.com/watch?v=Ee8wptfHlGM",
+    "studio_url": "https://studio.youtube.com/video/Ee8wptfHlGM/edit",
+    "last_error": null,
+    "updated_at": "2026-12-25T14:05:35.018272+00:00"
   },
   {
     "slug": "children-of-men",

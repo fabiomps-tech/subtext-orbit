@@ -264,6 +264,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2026-12-24",
       "published_at": "2026-12-24T14:06:12.296267+00:00"
+    },
+    {
+      "slug": "color-out-of-space",
+      "movie_title": "Color Out of Space",
+      "year": 2019,
+      "video_id": "Ee8wptfHlGM",
+      "watch_url": "https://www.youtube.com/watch?v=Ee8wptfHlGM",
+      "privacy_status": "public",
+      "title_used": "The Quiet Before the Dread in Color Out of Space",
+      "scorecard_average": 7.5,
+      "verdict": "Worth Streaming",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2026-12-25",
+      "published_at": "2026-12-25T14:05:35.017047+00:00"
     }
   ]
 }

@@ -284,6 +284,18 @@
         "privacy_status": "public",
         "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
       }
+    ],
+    "2026-12-25": [
+      {
+        "network": "youtube",
+        "slug": "color-out-of-space",
+        "status": "published",
+        "timestamp": "2026-12-25T14:05:35.017767+00:00",
+        "video_id": "Ee8wptfHlGM",
+        "watch_url": "https://www.youtube.com/watch?v=Ee8wptfHlGM",
+        "privacy_status": "public",
+        "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
+      }
     ]
   }
 }
