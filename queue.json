@@ -847,7 +847,7 @@
       "Theo acts as a reluctant courier rather than an action hero, heightening every close call."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 9693,
     "overview": "In 2027, in a chaotic world in which humans can no longer procreate, a former activist agrees to help transport a miraculously pregnant woman to a sanctuary at sea, where her child's birth may help scientists save the future of humankind.",
     "tmdb_rating": 7.6,
@@ -889,7 +889,12 @@
       "The Long Walk",
       "Predestination",
       "The Running Man"
-    ]
+    ],
+    "video_id": "xRL4oNlHXrU",
+    "watch_url": "https://www.youtube.com/watch?v=xRL4oNlHXrU",
+    "studio_url": "https://studio.youtube.com/video/xRL4oNlHXrU/edit",
+    "last_error": null,
+    "updated_at": "2026-12-26T14:04:54.549549+00:00"
   },
   {
     "slug": "chronicle",

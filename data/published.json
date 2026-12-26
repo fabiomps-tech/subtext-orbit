@@ -292,6 +292,20 @@
       "generation_source": "authored_json",
       "published_date_brt": "2026-12-25",
       "published_at": "2026-12-25T16:54:12.873363+00:00"
+    },
+    {
+      "slug": "children-of-men",
+      "movie_title": "Children of Men",
+      "year": 2006,
+      "video_id": "xRL4oNlHXrU",
+      "watch_url": "https://www.youtube.com/watch?v=xRL4oNlHXrU",
+      "privacy_status": "public",
+      "title_used": "The System in Children of Men Works Perfectly. That's the Horror",
+      "scorecard_average": 9.0,
+      "verdict": "Hidden Gem",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2026-12-26",
+      "published_at": "2026-12-26T14:04:54.548823+00:00"
     }
   ]
 }
