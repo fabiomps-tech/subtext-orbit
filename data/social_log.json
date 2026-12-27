@@ -318,6 +318,18 @@
         "privacy_status": "public",
         "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
       }
+    ],
+    "2026-12-27": [
+      {
+        "network": "youtube",
+        "slug": "chronicle",
+        "status": "published",
+        "timestamp": "2026-12-27T14:05:45.739680+00:00",
+        "video_id": "KRNjnE1kcl0",
+        "watch_url": "https://www.youtube.com/watch?v=KRNjnE1kcl0",
+        "privacy_status": "public",
+        "channel_id": "UC35M3RlW8aN14pA_VqGj9yg"
+      }
     ]
   }
 }

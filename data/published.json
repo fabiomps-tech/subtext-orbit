@@ -306,6 +306,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2026-12-26",
       "published_at": "2026-12-26T14:04:54.548823+00:00"
+    },
+    {
+      "slug": "chronicle",
+      "movie_title": "Chronicle",
+      "year": 2012,
+      "video_id": "KRNjnE1kcl0",
+      "watch_url": "https://www.youtube.com/watch?v=KRNjnE1kcl0",
+      "privacy_status": "public",
+      "title_used": "The Case for Chronicle (2012)",
+      "scorecard_average": 8.3,
+      "verdict": "Worth Streaming",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2026-12-27",
+      "published_at": "2026-12-27T14:05:45.738729+00:00"
     }
   ]
 }

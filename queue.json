@@ -913,7 +913,7 @@
       "The story is about loneliness more than about heroism."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 76726,
     "overview": "Three high school students make an incredible discovery, leading to their developing uncanny powers beyond their understanding. As they learn to control their abilities and use them to their advantage, their lives start to spin out of control, and their darker sides begin to take over.",
     "tmdb_rating": 6.9,
@@ -955,7 +955,12 @@
       "The Incredible Hulk",
       "Fast Color",
       "The Trial of the Incredible Hulk"
-    ]
+    ],
+    "video_id": "KRNjnE1kcl0",
+    "watch_url": "https://www.youtube.com/watch?v=KRNjnE1kcl0",
+    "studio_url": "https://studio.youtube.com/video/KRNjnE1kcl0/edit",
+    "last_error": null,
+    "updated_at": "2026-12-27T14:05:45.740277+00:00"
   },
   {
     "slug": "sunshine",
