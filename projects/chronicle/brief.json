@@ -1,0 +1,62 @@
+{
+  "slug": "chronicle",
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "movie_title": "Chronicle",
+  "year": 2012,
+  "director": "Josh Trank",
+  "studio": "20th Century Fox",
+  "trailer_url": "",
+  "sci_fi_subgenre": "found-footage superpower origin",
+  "why_overlooked": "Lumped in with the wave of cheap found-footage films, despite being one of the smartest takes on superpowers.",
+  "my_thesis": "Chronicle asks what would really happen if an isolated teenager suddenly gained unlimited power.",
+  "my_notes": [
+    "The camera itself starts floating once the main character can move objects with his mind.",
+    "Powers grow like a muscle, becoming stronger with use.",
+    "It was made for a fraction of a typical superhero budget.",
+    "The story is about loneliness more than about heroism."
+  ],
+  "overview": "Three high school students make an incredible discovery, leading to their developing uncanny powers beyond their understanding. As they learn to control their abilities and use them to their advantage, their lives start to spin out of control, and their darker sides begin to take over.",
+  "tmdb_rating": 6.9,
+  "runtime": 84,
+  "tagline": "What are you capable of?",
+  "budget": 15000000,
+  "revenue": 145000000,
+  "cast": [
+    {
+      "name": "Dane DeHaan",
+      "character": "Andrew Detmer"
+    },
+    {
+      "name": "Alex Russell",
+      "character": "Matt Garetty"
+    },
+    {
+      "name": "Michael B. Jordan",
+      "character": "Steve Montgomery"
+    },
+    {
+      "name": "Michael Kelly",
+      "character": "Richard Detmer"
+    }
+  ],
+  "cinematographer": "Matthew Jensen",
+  "composer": "Youssef Guezoum",
+  "keywords": [
+    "friendship",
+    "flying",
+    "seattle, washington",
+    "telekinesis",
+    "coming of age",
+    "outcast"
+  ],
+  "similar_titles": [
+    "The Incredible Hulk",
+    "Fast Color",
+    "The Trial of the Incredible Hulk"
+  ],
+  "wikipedia": {
+    "extract": "Chronicle is a 2012 American science fiction thriller film directed by Josh Trank in his feature-length directorial debut, and written by Max Landis. It follows three Seattle high school seniors—bullied Andrew, his cousin Matt, and the popular Steve —who form a bond after gaining telekinetic powers from an unknown object and using them for fun, until Andrew begins going down a darker path.",
+    "url": "https://en.wikipedia.org/wiki/Chronicle_(film)"
+  },
+  "created_at": "2026-12-27T14:01:13.672755+00:00"
+}
