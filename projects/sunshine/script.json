@@ -1,0 +1,295 @@
+{
+  "slug": "sunshine",
+  "movie_title": "Sunshine",
+  "year": 2007,
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "title_options": [
+    "What Everyone Missed About Sunshine (2007)",
+    "How Sunshine Turns Distance Into Dread",
+    "The Loneliest Idea in Sunshine (2007)"
+  ],
+  "thumb_hook": "NO RESCUE COMING",
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Out there, nobody is late. They are simply too far away. If somebody handed you Sunshine with no poster and no trailer, I think you would talk about it for a week. Instead, plenty of science fiction fans have never pressed play. Let's look at why.",
+      "visual_type": "title_card",
+      "on_screen_text": "SUNSHINE (2007)",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "So here is the argument, up front. Sunshine frames a mission to reignite the dying sun as an encounter with cosmic awe so overwhelming it breaks human rationality. By the end you can decide whether I have earned it.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Sunshine frames a mission to reignite the dying sun as an encounter with cosmic awe so overwhelming it...",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "Let's keep the surprises intact and stick to the starting point. Fifty years into the future, the sun is dying, and Earth is threatened by arctic temperatures. A team of astronauts is sent to revive the Sun — but the mission fails. Seven years later, a new team is sent to finish the mission as mankind’s last hope.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Sunshine (2007) // Directed by Danny Boyle",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_04",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "If that is enough to interest you, pause here, watch the film, and come back. The rest of this will mean more.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "PREMISE // Deep-Space Psychological Thriller",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_05",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "Long isolation is hard to film because nothing happens. The good versions make routine itself feel unstable. The same corridor, the same meal, the same voice, until a person starts to lose their outline. Look at how Sunshine uses repetition to show someone wearing thin.",
+      "visual_type": "concept_card",
+      "on_screen_text": "SILENCE AND ROUTINE",
+      "clip_duration_max": 3.8,
+      "concept_points": [
+        "Same corridor",
+        "Same meal",
+        "A thinner self"
+      ]
+    },
+    {
+      "id": "seg_06",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "Why did it slip past so many people? Limited platform distribution and divisive genre shifts in its final act obscured its extraordinary hard-sci-fi craftsmanship. That is how reputations get made, by timing and packaging, long before anyone sits down to argue about the work.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Limited platform distribution and divisive genre shifts in its final act obscured its extraordinary...",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_07",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "The numbers help. TMDb lists a budget of about 50 million dollars and a worldwide gross of about 34.8 million dollars. Theaters alone never returned the production cost, and that kind of number follows a film around for years.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "BUDGET $50,000,000 // BOX OFFICE $34,800,000",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_08",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "There is also the problem of description. Try to explain a deep space story to a friend in one line and you will either flatten it or spoil it. Films like Sunshine travel by recommendation, and recommendation is slow.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Fox Searchlight Pictures // 2007",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_09",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Now we get to the machinery. This is not a plot summary, though some of the design, including late choices, will be on the table. Space does not need a monster. Distance is enough. Help is too far away to matter, messages arrive late, and every decision belongs to whoever happens to be in the room. Sunshine works in that silence, where being right and being in time are two separate problems.",
+      "visual_type": "concept_card",
+      "on_screen_text": "DISTANCE IS THE VILLAIN",
+      "clip_duration_max": 3.4,
+      "concept_points": [
+        "No rescue",
+        "Delayed messages",
+        "Decisions made alone"
+      ]
+    },
+    {
+      "id": "seg_10",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Let's get specific. The golden thermal shield turns sunlight into both life-giver and lethal radiation hazard. Hold on to that one while you watch, because it colors the scenes around it as well.",
+      "visual_type": "quote_card",
+      "on_screen_text": "The golden thermal shield turns sunlight into both life-giver and lethal radiation hazard.",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_11",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Consider this as well. It gradually isolates crew members as cascading mathematical errors force impossible triage. Put that next to the premise and you can see the argument of the film taking shape.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "It gradually isolates crew members as cascading mathematical errors force impossible triage.",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_12",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Constraints write the best suspense. A fixed amount of air, a fixed amount of fuel, one part that cannot be replaced. You do not need to follow the science in detail. You only need to know the number is going down, and Sunshine benefits whenever it keeps that number in view.",
+      "visual_type": "concept_card",
+      "on_screen_text": "ENGINEERING AS SUSPENSE",
+      "clip_duration_max": 4.0,
+      "concept_points": [
+        "Limited air",
+        "Limited fuel",
+        "No spare parts"
+      ]
+    },
+    {
+      "id": "seg_13",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Look up its TMDb keywords and you find space marine, saving the world, bomb, sun, space suit, and sunlight. Read as a list, it is almost a summary of the film's obsessions. The question I would ask is which of those is the subject, and which are only the scenery.",
+      "visual_type": "concept_card",
+      "on_screen_text": "HOW VIEWERS TAG IT",
+      "clip_duration_max": 3.4,
+      "concept_points": [
+        "Space marine",
+        "Saving the world",
+        "Bomb",
+        "Sun"
+      ]
+    },
+    {
+      "id": "seg_14",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Ask why these people left. A journey this long is never only professional. Somebody is running toward an answer, and somebody is running away from a house, a loss, or a version of themselves. The gap between the stated reason and the real one is where the drama sits.",
+      "visual_type": "concept_card",
+      "on_screen_text": "LEAVING IS ALSO ESCAPE",
+      "clip_duration_max": 3.8,
+      "concept_points": [
+        "What they travel toward",
+        "What they left behind",
+        "Which one is true?"
+      ]
+    },
+    {
+      "id": "seg_15",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "And a word about Danny Boyle. Directing a deep space story means deciding, shot by shot, how much the audience is allowed to know. Too much and the tension dies. Too little and people give up. Follow Sunshine as a sequence of those decisions and it becomes a small lesson in control.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "DIRECTED BY DANNY BOYLE",
+      "clip_duration_max": 3.6,
+      "concept_points": []
+    },
+    {
+      "id": "seg_16",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Add this to the picture. Mercury's transit past the hull delivers pure visual scale without dialogue. It sounds like a small thing. Small things are how a film convinces you that somebody was paying attention.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Mercury's transit past the hull delivers pure visual scale without dialogue.",
+      "clip_duration_max": 3.6,
+      "concept_points": []
+    },
+    {
+      "id": "seg_17",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Something else worth flagging. It raises the question of whether surviving past extinction thresholds breeds religious mania. Take that away and you would still have a plot. I am not sure you would still have this film.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "It raises the question of whether surviving past extinction thresholds breeds religious mania.",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_18",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "The camera belongs to Alwin H. Küchler. The music belongs to John Murphy. Between them they decide how much air you get in each scene, and in a deep space story, controlling the air is most of the job.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "CINEMATOGRAPHY: Alwin H. Küchler // MUSIC: John Murphy",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_19",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "None of this works without people to anchor it. The cast includes Cillian Murphy as Capa, Rose Byrne as Cassie, Chris Evans as Mace, and Michelle Yeoh as Corazon. The job for a cast in this genre is strange. They have to make the unreal feel routine, and then make the routine feel as if it is about to give way.",
+      "visual_type": "quote_card",
+      "on_screen_text": "CAST // Cillian Murphy, Rose Byrne, Chris Evans, Michelle Yeoh",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_20",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Even the tagline is worth a second look. If it dies, so do we. Before the film, it sounds like a hook. Afterward, ask yourself whether it was a promise, a warning, or a misdirection.",
+      "visual_type": "quote_card",
+      "on_screen_text": "If it dies, so do we.",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_21",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "Who is this for? If you want constant motion and every answer delivered on schedule, there are easier choices. If you like leaving a film with an argument still running in your head, Sunshine belongs on your list. You will need 108 minutes and, ideally, a dark room.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "WHO IS SUNSHINE FOR?",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_22",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "Let's put numbers on it, knowing that numbers are a blunt instrument. Concept and Worldbuilding leads with 8.9. Pacing and Tension trails with 8.1. The average lands at 8.4 out of ten, which on this channel means Worth Streaming.",
+      "visual_type": "scorecard",
+      "on_screen_text": "FINAL VERDICT: WORTH STREAMING // SUNSHINE (2007)",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_23",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "For a double feature, the TMDb recommendations suggest Alien, Terminator 3: Rise of the Machines, and Long Distance. Put any of them beside Sunshine and you will start seeing choices that were invisible when you watched it alone.",
+      "visual_type": "quote_card",
+      "on_screen_text": "WATCH NEXT // Alien, Terminator 3: Rise of the Machines, Long Distance",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_24",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "That is the case for Sunshine. If you have seen it, tell me which scene stayed with you, and whether I have been too kind. This has been Subtext Orbit.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "SUBTEXT ORBIT // What did we miss?",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    }
+  ],
+  "scorecard": {
+    "scores": {
+      "Concept & Worldbuilding": 8.9,
+      "Mind-Bend Factor": 8.3,
+      "Pacing & Tension": 8.1,
+      "Rewatch Value": 8.4
+    },
+    "average": 8.4,
+    "verdict": "Worth Streaming",
+    "verdict_summary": "Sunshine frames a mission to reignite the dying sun as an encounter with cosmic awe so overwhelming it breaks human rationality."
+  },
+  "stats": {
+    "segment_count": 24,
+    "word_count": 1034,
+    "estimated_runtime_min": 7.13,
+    "original_visual_ratio": 1.0
+  },
+  "generated_at": "2026-12-28T14:01:05.307922+00:00",
+  "generation_source": "deterministic_v2",
+  "generation_error": null
+}

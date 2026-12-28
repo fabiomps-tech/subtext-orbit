@@ -1,0 +1,62 @@
+{
+  "slug": "sunshine",
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "movie_title": "Sunshine",
+  "year": 2007,
+  "director": "Danny Boyle",
+  "studio": "Fox Searchlight Pictures",
+  "trailer_url": "",
+  "sci_fi_subgenre": "deep-space psychological thriller",
+  "why_overlooked": "Limited platform distribution and divisive genre shifts in its final act obscured its extraordinary hard-sci-fi craftsmanship.",
+  "my_thesis": "Sunshine frames a mission to reignite the dying sun as an encounter with cosmic awe so overwhelming it breaks human rationality.",
+  "my_notes": [
+    "The golden thermal shield turns sunlight into both life-giver and lethal radiation hazard.",
+    "Gradually isolates crew members as cascading mathematical errors force impossible triage.",
+    "Mercury's transit past the hull delivers pure visual scale without dialogue.",
+    "Raises the question of whether surviving past extinction thresholds breeds religious mania."
+  ],
+  "overview": "Fifty years into the future, the sun is dying, and Earth is threatened by arctic temperatures. A team of astronauts is sent to revive the Sun — but the mission fails. Seven years later, a new team is sent to finish the mission as mankind’s last hope.",
+  "tmdb_rating": 7.0,
+  "runtime": 108,
+  "tagline": "If it dies, so do we.",
+  "budget": 50000000,
+  "revenue": 34800000,
+  "cast": [
+    {
+      "name": "Cillian Murphy",
+      "character": "Capa"
+    },
+    {
+      "name": "Rose Byrne",
+      "character": "Cassie"
+    },
+    {
+      "name": "Chris Evans",
+      "character": "Mace"
+    },
+    {
+      "name": "Michelle Yeoh",
+      "character": "Corazon"
+    }
+  ],
+  "cinematographer": "Alwin H. Küchler",
+  "composer": "John Murphy",
+  "keywords": [
+    "space marine",
+    "saving the world",
+    "bomb",
+    "sun",
+    "space suit",
+    "sunlight"
+  ],
+  "similar_titles": [
+    "Alien",
+    "Terminator 3: Rise of the Machines",
+    "Long Distance"
+  ],
+  "wikipedia": {
+    "extract": "Sunshine is a 2007 science fiction psychological thriller film directed by Danny Boyle and written by Alex Garland. It features an ensemble cast, including Rose Byrne, Cliff Curtis, Chris Evans, Troy Garity, Cillian Murphy, Hiroyuki Sanada, Benedict Wong, and Michelle Yeoh. Set in 2057 as a global freeze threatens human extinction, the film follows the crew of a spacecraft on a mission to deliver a stellar bomb intended to reignite the dying Sun.",
+    "url": "https://en.wikipedia.org/wiki/Sunshine_(2007_film)"
+  },
+  "created_at": "2026-12-28T14:01:05.305964+00:00"
+}
