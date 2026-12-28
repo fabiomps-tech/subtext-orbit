@@ -979,7 +979,7 @@
       "Raises the question of whether surviving past extinction thresholds breeds religious mania."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 1272,
     "overview": "Fifty years into the future, the sun is dying, and Earth is threatened by arctic temperatures. A team of astronauts is sent to revive the Sun — but the mission fails. Seven years later, a new team is sent to finish the mission as mankind’s last hope.",
     "tmdb_rating": 7.0,
@@ -1021,7 +1021,12 @@
       "Alien",
       "Terminator 3: Rise of the Machines",
       "Long Distance"
-    ]
+    ],
+    "video_id": "zzxpzWruiyc",
+    "watch_url": "https://www.youtube.com/watch?v=zzxpzWruiyc",
+    "studio_url": "https://studio.youtube.com/video/zzxpzWruiyc/edit",
+    "last_error": null,
+    "updated_at": "2026-12-28T14:05:07.968962+00:00"
   },
   {
     "slug": "vivarium",

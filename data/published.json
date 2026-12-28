@@ -320,6 +320,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2026-12-27",
       "published_at": "2026-12-27T14:05:45.738729+00:00"
+    },
+    {
+      "slug": "sunshine",
+      "movie_title": "Sunshine",
+      "year": 2007,
+      "video_id": "zzxpzWruiyc",
+      "watch_url": "https://www.youtube.com/watch?v=zzxpzWruiyc",
+      "privacy_status": "public",
+      "title_used": "What Everyone Missed About Sunshine (2007)",
+      "scorecard_average": 8.4,
+      "verdict": "Worth Streaming",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2026-12-28",
+      "published_at": "2026-12-28T14:05:07.967945+00:00"
     }
   ]
 }
