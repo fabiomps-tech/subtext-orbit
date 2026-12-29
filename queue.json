@@ -1045,7 +1045,7 @@
       "The story works as a dark allegory about routine and parenthood."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 458305,
     "overview": "A young woman and her fiancé are in search of the perfect starter home. After following a mysterious real estate agent to a new housing development, the couple finds themselves trapped in a maze of identical houses and forced to raise an otherworldly child.",
     "tmdb_rating": 6.1,
@@ -1087,7 +1087,12 @@
       "Eraserhead",
       "A Quiet Place Part II",
       "Books of Blood"
-    ]
+    ],
+    "video_id": "_aP3JbocA7g",
+    "watch_url": "https://www.youtube.com/watch?v=_aP3JbocA7g",
+    "studio_url": "https://studio.youtube.com/video/_aP3JbocA7g/edit",
+    "last_error": null,
+    "updated_at": "2026-12-29T14:06:13.039479+00:00"
   },
   {
     "slug": "arrival",

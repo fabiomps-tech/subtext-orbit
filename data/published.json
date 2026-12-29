@@ -334,6 +334,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2026-12-28",
       "published_at": "2026-12-28T14:05:07.967945+00:00"
+    },
+    {
+      "slug": "vivarium",
+      "movie_title": "Vivarium",
+      "year": 2019,
+      "video_id": "_aP3JbocA7g",
+      "watch_url": "https://www.youtube.com/watch?v=_aP3JbocA7g",
+      "privacy_status": "public",
+      "title_used": "Vivarium (2019) Came and Went. It Shouldn't Have",
+      "scorecard_average": 7.5,
+      "verdict": "Worth Streaming",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2026-12-29",
+      "published_at": "2026-12-29T14:06:13.037724+00:00"
     }
   ]
 }
