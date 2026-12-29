@@ -1,0 +1,62 @@
+{
+  "slug": "vivarium",
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "movie_title": "Vivarium",
+  "year": 2019,
+  "director": "Lorcan Finnegan",
+  "studio": "Saban Films",
+  "trailer_url": "",
+  "sci_fi_subgenre": "suburban alien trap",
+  "why_overlooked": "Its release landed in the first weeks of the 2020 pandemic lockdowns, and its claustrophobic premise felt too close to home.",
+  "my_thesis": "Vivarium turns the dream of the perfect suburban house into an alien experiment with no exit.",
+  "my_notes": [
+    "Every house in the development is identical, down to the clouds in the sky.",
+    "The couple is handed a child to raise with no explanation of what it is.",
+    "Saturated green colors make the neighborhood feel artificial on purpose.",
+    "The story works as a dark allegory about routine and parenthood."
+  ],
+  "overview": "A young woman and her fiancé are in search of the perfect starter home. After following a mysterious real estate agent to a new housing development, the couple finds themselves trapped in a maze of identical houses and forced to raise an otherworldly child.",
+  "tmdb_rating": 6.1,
+  "runtime": 99,
+  "tagline": "You're home. Forever.",
+  "budget": 4000000,
+  "revenue": 488000,
+  "cast": [
+    {
+      "name": "Imogen Poots",
+      "character": "Gemma"
+    },
+    {
+      "name": "Jesse Eisenberg",
+      "character": "Tom"
+    },
+    {
+      "name": "Senan Jennings",
+      "character": "Young Boy"
+    },
+    {
+      "name": "Éanna Hardwicke",
+      "character": "Older Boy"
+    }
+  ],
+  "cinematographer": "MacGregor",
+  "composer": "Kristian Eidnes Andersen",
+  "keywords": [
+    "baby",
+    "suburbia",
+    "suburb",
+    "trapped",
+    "body bag",
+    "real estate agent"
+  ],
+  "similar_titles": [
+    "Eraserhead",
+    "A Quiet Place Part II",
+    "Books of Blood"
+  ],
+  "wikipedia": {
+    "extract": "Vivarium is a 2019 science fiction psychological thriller film directed by Lorcan Finnegan, from a story by Finnegan and Garret Shanley. Shanley also wrote the screenplay. An international co-production of Ireland, Denmark and Belgium, it stars Imogen Poots, Jesse Eisenberg, Jonathan Aris, and Éanna Hardwicke.",
+    "url": "https://en.wikipedia.org/wiki/Vivarium_(film)"
+  },
+  "created_at": "2026-12-29T14:01:20.891711+00:00"
+}
