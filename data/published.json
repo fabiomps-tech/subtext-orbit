@@ -348,6 +348,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2026-12-29",
       "published_at": "2026-12-29T14:06:13.037724+00:00"
+    },
+    {
+      "slug": "arrival",
+      "movie_title": "Arrival",
+      "year": 2016,
+      "video_id": "Mx-O338Icx4",
+      "watch_url": "https://www.youtube.com/watch?v=Mx-O338Icx4",
+      "privacy_status": "public",
+      "title_used": "Arrival (2016): Contact Without a Dictionary",
+      "scorecard_average": 8.9,
+      "verdict": "Hidden Gem",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2026-12-30",
+      "published_at": "2026-12-30T14:58:45.554098+00:00"
     }
   ]
 }
