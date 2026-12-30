@@ -1,0 +1,62 @@
+{
+  "slug": "arrival",
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "movie_title": "Arrival",
+  "year": 2016,
+  "director": "Denis Villeneuve",
+  "studio": "Paramount Pictures",
+  "trailer_url": "",
+  "sci_fi_subgenre": "first contact linguistics",
+  "why_overlooked": "Admired by critics, but many viewers still see it as 'the slow alien movie' and never gave it a chance.",
+  "my_thesis": "Arrival shows first contact as a language problem, and suggests that learning a new language can change how you see time.",
+  "my_notes": [
+    "Based on the short story 'Story of Your Life' by Ted Chiang.",
+    "The aliens write in circular symbols with no beginning or end.",
+    "The hero is a linguist, not a soldier or a scientist.",
+    "The editing gives hints about time long before the story explains them."
+  ],
+  "overview": "Taking place after alien crafts land around the world, an expert linguist is recruited by the military to determine whether they come in peace or are a threat.",
+  "tmdb_rating": 7.6,
+  "runtime": 116,
+  "tagline": "Why are they here?",
+  "budget": 47000000,
+  "revenue": 203388186,
+  "cast": [
+    {
+      "name": "Amy Adams",
+      "character": "Louise Banks"
+    },
+    {
+      "name": "Jeremy Renner",
+      "character": "Ian Donnelly"
+    },
+    {
+      "name": "Forest Whitaker",
+      "character": "Colonel Weber"
+    },
+    {
+      "name": "Michael Stuhlbarg",
+      "character": "Agent Halpern"
+    }
+  ],
+  "cinematographer": "Bradford Young",
+  "composer": "Jóhann Jóhannsson",
+  "keywords": [
+    "spacecraft",
+    "extraterrestrial technology",
+    "loss",
+    "time",
+    "alien",
+    "language"
+  ],
+  "similar_titles": [
+    "Solaris",
+    "Moon",
+    "Stowaway"
+  ],
+  "wikipedia": {
+    "extract": "Arrival is a 2016 American science fiction drama film directed by Denis Villeneuve and written by Eric Heisserer, based on the 1998 novella \"Story of Your Life\" by Ted Chiang. The film stars Amy Adams as Louise Banks, a linguist engaged by the United States Army to discover how to communicate with extraterrestrials who have arrived on Earth, before tensions lead to war. Jeremy Renner, Forest Whitaker, and Michael Stuhlbarg appear in supporting roles.",
+    "url": "https://en.wikipedia.org/wiki/Arrival_(film)"
+  },
+  "created_at": "2026-12-30T14:53:31.744239+00:00"
+}

@@ -1,0 +1,223 @@
+{
+  "slug": "arrival",
+  "engine": "edge-tts",
+  "total_duration_sec": 424.344,
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_01.mp3",
+      "duration_sec": 15.912,
+      "start_sec": 0.0,
+      "end_sec": 15.912
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_02.mp3",
+      "duration_sec": 14.808,
+      "start_sec": 15.912,
+      "end_sec": 30.72
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_03.mp3",
+      "duration_sec": 14.208,
+      "start_sec": 30.72,
+      "end_sec": 44.928
+    },
+    {
+      "id": "seg_04",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_04.mp3",
+      "duration_sec": 8.112,
+      "start_sec": 44.928,
+      "end_sec": 53.04
+    },
+    {
+      "id": "seg_05",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_05.mp3",
+      "duration_sec": 26.16,
+      "start_sec": 53.04,
+      "end_sec": 79.2
+    },
+    {
+      "id": "seg_06",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_06.mp3",
+      "duration_sec": 18.672,
+      "start_sec": 79.2,
+      "end_sec": 97.872
+    },
+    {
+      "id": "seg_07",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_07.mp3",
+      "duration_sec": 21.552,
+      "start_sec": 97.872,
+      "end_sec": 119.424
+    },
+    {
+      "id": "seg_08",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_08.mp3",
+      "duration_sec": 14.376,
+      "start_sec": 119.424,
+      "end_sec": 133.8
+    },
+    {
+      "id": "seg_09",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_09.mp3",
+      "duration_sec": 31.848,
+      "start_sec": 133.8,
+      "end_sec": 165.648
+    },
+    {
+      "id": "seg_10",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_10.mp3",
+      "duration_sec": 14.544,
+      "start_sec": 165.648,
+      "end_sec": 180.192
+    },
+    {
+      "id": "seg_11",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_11.mp3",
+      "duration_sec": 12.12,
+      "start_sec": 180.192,
+      "end_sec": 192.312
+    },
+    {
+      "id": "seg_12",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_12.mp3",
+      "duration_sec": 18.072,
+      "start_sec": 192.312,
+      "end_sec": 210.384
+    },
+    {
+      "id": "seg_13",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_13.mp3",
+      "duration_sec": 21.744,
+      "start_sec": 210.384,
+      "end_sec": 232.128
+    },
+    {
+      "id": "seg_14",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_14.mp3",
+      "duration_sec": 19.416,
+      "start_sec": 232.128,
+      "end_sec": 251.544
+    },
+    {
+      "id": "seg_15",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_15.mp3",
+      "duration_sec": 21.672,
+      "start_sec": 251.544,
+      "end_sec": 273.216
+    },
+    {
+      "id": "seg_16",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_16.mp3",
+      "duration_sec": 14.688,
+      "start_sec": 273.216,
+      "end_sec": 287.904
+    },
+    {
+      "id": "seg_17",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_17.mp3",
+      "duration_sec": 13.896,
+      "start_sec": 287.904,
+      "end_sec": 301.8
+    },
+    {
+      "id": "seg_18",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_18.mp3",
+      "duration_sec": 18.888,
+      "start_sec": 301.8,
+      "end_sec": 320.688
+    },
+    {
+      "id": "seg_19",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_19.mp3",
+      "duration_sec": 25.776,
+      "start_sec": 320.688,
+      "end_sec": 346.464
+    },
+    {
+      "id": "seg_20",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_20.mp3",
+      "duration_sec": 14.304,
+      "start_sec": 346.464,
+      "end_sec": 360.768
+    },
+    {
+      "id": "seg_21",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_21.mp3",
+      "duration_sec": 19.632,
+      "start_sec": 360.768,
+      "end_sec": 380.4
+    },
+    {
+      "id": "seg_22",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_22.mp3",
+      "duration_sec": 18.36,
+      "start_sec": 380.4,
+      "end_sec": 398.76
+    },
+    {
+      "id": "seg_23",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_23.mp3",
+      "duration_sec": 13.44,
+      "start_sec": 398.76,
+      "end_sec": 412.2
+    },
+    {
+      "id": "seg_24",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/arrival/audio/seg_24.mp3",
+      "duration_sec": 12.144,
+      "start_sec": 412.2,
+      "end_sec": 424.344
+    }
+  ]
+}

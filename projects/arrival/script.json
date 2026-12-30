@@ -1,0 +1,295 @@
+{
+  "slug": "arrival",
+  "movie_title": "Arrival",
+  "year": 2016,
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "title_options": [
+    "Arrival (2016): Contact Without a Dictionary",
+    "How Arrival Films the Unknown",
+    "Arrival (2016) Is Better Than Its Reputation"
+  ],
+  "thumb_hook": "THEY ARE WATCHING",
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "Meeting the unknown sounds thrilling, right up to the moment it looks back. What do you do with a film that asks for attention instead of demanding it? In the case of Arrival, released in 2016, too many people did nothing at all.",
+      "visual_type": "title_card",
+      "on_screen_text": "ARRIVAL (2016)",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "narration": "The short version of this whole essay fits in a line. Arrival shows first contact as a language problem, and suggests that learning a new language can change how you see time. The long version is far more interesting.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Arrival shows first contact as a language problem, and suggests that learning a new language can change...",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "First, the ground we are standing on, spoiler free. Taking place after alien crafts land around the world, an expert linguist is recruited by the military to determine whether they come in peace or are a threat.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Arrival (2016) // Directed by Denis Villeneuve",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_04",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "It sounds tidy when you summarize it. It does not stay tidy, and that is as much as I will say about the plot.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "PREMISE // First Contact Linguistics",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_05",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "narration": "Notice who gets to explain events. Contact stories are full of people who saw something and people whose job is to decide what was seen. The distance between those two groups creates a second mystery, one about power, and it often outlasts the first. That is the doorway. What matters is how quickly it stops feeling like a premise and starts feeling like a problem that belongs to someone.",
+      "visual_type": "concept_card",
+      "on_screen_text": "WHO CONTROLS THE STORY?",
+      "clip_duration_max": 3.8,
+      "concept_points": [
+        "Witnesses",
+        "Officials",
+        "The official version"
+      ]
+    },
+    {
+      "id": "seg_06",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "So what went wrong with the audience? It was admired by critics, but many viewers still see it as 'the slow alien movie' and never gave it a chance. That is how reputations get made, by timing and packaging, long before anyone sits down to argue about the work.",
+      "visual_type": "quote_card",
+      "on_screen_text": "It was admired by critics, but many viewers still see it as 'the slow alien movie' and never gave it a chance.",
+      "clip_duration_max": 3.6,
+      "concept_points": []
+    },
+    {
+      "id": "seg_07",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "The numbers help. TMDb lists a budget of about 47 million dollars and a worldwide gross of about 203.4 million dollars. So people did pay to see it. Being overlooked, in this case, is less about money and more about how rarely it comes up when the best of the genre is discussed.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "BUDGET $47,000,000 // BOX OFFICE $203,388,186",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_08",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "narration": "Films in this corner of the genre also ask for something unfashionable, your full attention. Half-watched, Arrival will look thin. Give it a dark room and no phone, and you are watching a different film.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "Paramount Pictures // 2016",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_09",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "From here on I will talk about ideas and structure, and a few observations touch later scenes. If you want to go in completely blind, this is your exit. Every story of this kind eventually tests empathy. It is easy to feel generous toward something harmless and far away. It is harder when it is close, hungry, frightened, or simply different. Look for the scene in Arrival where curiosity and fear trade places. Everything turns there.",
+      "visual_type": "concept_card",
+      "on_screen_text": "EMPATHY HAS LIMITS",
+      "clip_duration_max": 3.4,
+      "concept_points": [
+        "Curiosity",
+        "Fear",
+        "The point where one wins"
+      ]
+    },
+    {
+      "id": "seg_10",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Here is the first thing in my notebook. It is based on the short story 'Story of Your Life' by Ted Chiang. Take that away and you would still have a plot. I am not sure you would still have this film.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "It is based on the short story 'Story of Your Life' by Ted Chiang.",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_11",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Add this to the picture. The aliens write in circular symbols with no beginning or end. Put that next to the premise and you can see the argument of the film taking shape.",
+      "visual_type": "quote_card",
+      "on_screen_text": "The aliens write in circular symbols with no beginning or end.",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_12",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "Stories about the unknown visitor are rarely about the visitor. They are about the response. Who reaches for a weapon, who reaches for a notebook, who reaches for a phone. In Arrival, the behavior around the mystery tells you as much as the mystery itself.",
+      "visual_type": "concept_card",
+      "on_screen_text": "CONTACT IS A MIRROR",
+      "clip_duration_max": 3.4,
+      "concept_points": [
+        "They arrive",
+        "We react",
+        "The reaction is the story"
+      ]
+    },
+    {
+      "id": "seg_13",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "The community on TMDb files this one under spacecraft, extraterrestrial technology, loss, time, alien, and language. Labels are blunt tools, but put several together and a shape appears. Arrival sits where those ideas overlap, and that overlap is harder to advertise than any one of them.",
+      "visual_type": "concept_card",
+      "on_screen_text": "HOW VIEWERS TAG IT",
+      "clip_duration_max": 3.6,
+      "concept_points": [
+        "Spacecraft",
+        "Extraterrestrial technology",
+        "Loss",
+        "Time"
+      ]
+    },
+    {
+      "id": "seg_14",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "narration": "There is something honest about putting an unprepared person next to the inexplicable. No prophecy, no special training, only bad timing. It keeps the scale human. When Arrival stays close to one confused point of view, the unknown feels larger, not smaller.",
+      "visual_type": "concept_card",
+      "on_screen_text": "ORDINARY PEOPLE, WRONG NIGHT",
+      "clip_duration_max": 3.6,
+      "concept_points": [
+        "No chosen one",
+        "No training",
+        "Just proximity"
+      ]
+    },
+    {
+      "id": "seg_15",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "And a word about Denis Villeneuve. Directing a first contact story means deciding, shot by shot, how much the audience is allowed to know. Too much and the tension dies. Too little and people give up. Follow Arrival as a sequence of those decisions and it becomes a small lesson in control.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "DIRECTED BY DENIS VILLENEUVE",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_16",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "One more from the notebook. The hero is a linguist, not a soldier or a scientist. It sounds like a small thing. Small things are how a film convinces you that somebody was paying attention.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "The hero is a linguist, not a soldier or a scientist.",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_17",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "This is a detail I would not want you to miss. The editing gives hints about time long before the story explains them. That gives the audience something concrete to hold while the larger idea does its work.",
+      "visual_type": "quote_card",
+      "on_screen_text": "The editing gives hints about time long before the story explains them.",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_18",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "On the craft side, two names deserve credit. Bradford Young is the cinematographer, and Jóhann Jóhannsson wrote the music. Try one scene with your attention only on the light, then another only on the sound. You will learn how much of the mood was never in the dialogue.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "CINEMATOGRAPHY: Bradford Young // MUSIC: Jóhann Jóhannsson",
+      "clip_duration_max": 3.6,
+      "concept_points": []
+    },
+    {
+      "id": "seg_19",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Then there are the performances. The cast includes Amy Adams as Louise Banks, Jeremy Renner as Ian Donnelly, Forest Whitaker as Colonel Weber, and Michael Stuhlbarg as Agent Halpern. A concept like this collapses if the actors treat it as a concept. Watch how they listen, not only how they speak, because belief in an impossible situation is built in the reactions.",
+      "visual_type": "quote_card",
+      "on_screen_text": "CAST // Amy Adams, Jeremy Renner, Forest Whitaker, Michael Stuhlbarg",
+      "clip_duration_max": 3.8,
+      "concept_points": []
+    },
+    {
+      "id": "seg_20",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "narration": "Even the tagline is worth a second look. Why are they here? Before the film, it sounds like a hook. Afterward, ask yourself whether it was a promise, a warning, or a misdirection.",
+      "visual_type": "quote_card",
+      "on_screen_text": "Why are they here?",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    },
+    {
+      "id": "seg_21",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "Who is this for? If you want constant motion and every answer delivered on schedule, there are easier choices. If you like leaving a film with an argument still running in your head, Arrival belongs on your list. You will need 116 minutes and, ideally, a dark room.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "WHO IS ARRIVAL FOR?",
+      "clip_duration_max": 3.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_22",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "Let's put numbers on it, knowing that numbers are a blunt instrument. Concept and Worldbuilding leads with 9.2. Pacing and Tension trails with 8.4. The average lands at 8.9 out of ten, which on this channel means Hidden Gem.",
+      "visual_type": "scorecard",
+      "on_screen_text": "FINAL VERDICT: HIDDEN GEM // ARRIVAL (2016)",
+      "clip_duration_max": 4.0,
+      "concept_points": []
+    },
+    {
+      "id": "seg_23",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "For a double feature, the TMDb recommendations suggest Solaris, Moon, and Stowaway. Put any of them beside Arrival and you will start seeing choices that were invisible when you watched it alone.",
+      "visual_type": "quote_card",
+      "on_screen_text": "WATCH NEXT // Solaris, Moon, Stowaway",
+      "clip_duration_max": 4.4,
+      "concept_points": []
+    },
+    {
+      "id": "seg_24",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "narration": "Give Arrival an evening and then come back to disagree with me. That is what the comments are for. This was Subtext Orbit, and there is always another film waiting in the dark.",
+      "visual_type": "still_zoom",
+      "on_screen_text": "SUBTEXT ORBIT // What did we miss?",
+      "clip_duration_max": 4.2,
+      "concept_points": []
+    }
+  ],
+  "scorecard": {
+    "scores": {
+      "Concept & Worldbuilding": 9.2,
+      "Mind-Bend Factor": 9.1,
+      "Pacing & Tension": 8.4,
+      "Rewatch Value": 9.0
+    },
+    "average": 8.9,
+    "verdict": "Hidden Gem",
+    "verdict_summary": "Arrival shows first contact as a language problem, and suggests that learning a new language can change how you see time."
+  },
+  "stats": {
+    "segment_count": 24,
+    "word_count": 1053,
+    "estimated_runtime_min": 7.26,
+    "original_visual_ratio": 1.0
+  },
+  "generated_at": "2026-12-30T14:53:31.746996+00:00",
+  "generation_source": "deterministic_v2",
+  "generation_error": null
+}
