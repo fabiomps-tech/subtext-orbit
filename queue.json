@@ -1177,7 +1177,7 @@
       "Same director as District 9."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 68724,
     "overview": "In the year 2159, two classes of people exist: the very wealthy who live on a pristine man-made space station called Elysium, and the rest, who live on an overpopulated, ruined Earth. Secretary Rhodes, a hard line government official, will stop at nothing to enforce anti-immigration laws and preserve the luxurious lifestyle of the citizens of Elysium. That doesn’t stop the people of Earth from trying to get in, by any means they can. When unlucky Max is backed into a corner, he agrees to take on a daunting mission that, if successful, will not only save his life, but could bring equality to these polarized worlds.",
     "tmdb_rating": 6.5,
@@ -1219,7 +1219,12 @@
       "1984",
       "They Live",
       "Soldier"
-    ]
+    ],
+    "video_id": "SJOsEclTN5U",
+    "watch_url": "https://www.youtube.com/watch?v=SJOsEclTN5U",
+    "studio_url": "https://studio.youtube.com/video/SJOsEclTN5U/edit",
+    "last_error": null,
+    "updated_at": "2026-12-31T14:05:12.670940+00:00"
   },
   {
     "slug": "the-endless",

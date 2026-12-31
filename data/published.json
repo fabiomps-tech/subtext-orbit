@@ -362,6 +362,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2026-12-30",
       "published_at": "2026-12-30T14:58:45.554098+00:00"
+    },
+    {
+      "slug": "elysium",
+      "movie_title": "Elysium",
+      "year": 2013,
+      "video_id": "SJOsEclTN5U",
+      "watch_url": "https://www.youtube.com/watch?v=SJOsEclTN5U",
+      "privacy_status": "public",
+      "title_used": "Elysium (2013) and the Cost of Hope",
+      "scorecard_average": 8.1,
+      "verdict": "Worth Streaming",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2026-12-31",
+      "published_at": "2026-12-31T14:05:12.670114+00:00"
     }
   ]
 }
