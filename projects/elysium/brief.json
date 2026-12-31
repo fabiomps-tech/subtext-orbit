@@ -1,0 +1,62 @@
+{
+  "slug": "elysium",
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "movie_title": "Elysium",
+  "year": 2013,
+  "director": "Neill Blomkamp",
+  "studio": "TriStar Pictures",
+  "trailer_url": "",
+  "sci_fi_subgenre": "orbital class-divide sci-fi",
+  "why_overlooked": "Compared unfavorably to District 9 on release, so many viewers skipped it.",
+  "my_thesis": "Elysium turns inequality into geography: the rich live in orbit while everyone else stays on a ruined Earth.",
+  "my_notes": [
+    "The space station is a ring-shaped habitat with gardens and mansions.",
+    "Medical pods that cure any disease exist only for the rich.",
+    "The exoskeleton suit is bolted directly onto the hero's body.",
+    "Same director as District 9."
+  ],
+  "overview": "In the year 2159, two classes of people exist: the very wealthy who live on a pristine man-made space station called Elysium, and the rest, who live on an overpopulated, ruined Earth. Secretary Rhodes, a hard line government official, will stop at nothing to enforce anti-immigration laws and preserve the luxurious lifestyle of the citizens of Elysium. That doesn’t stop the people of Earth from trying to get in, by any means they can. When unlucky Max is backed into a corner, he agrees to take on a daunting mission that, if successful, will not only save his life, but could bring equality to these polarized worlds.",
+  "tmdb_rating": 6.5,
+  "runtime": 109,
+  "tagline": "He can save us all.",
+  "budget": 115000000,
+  "revenue": 286140700,
+  "cast": [
+    {
+      "name": "Matt Damon",
+      "character": "Max"
+    },
+    {
+      "name": "Jodie Foster",
+      "character": "Delacourt"
+    },
+    {
+      "name": "Sharlto Copley",
+      "character": "Kruger"
+    },
+    {
+      "name": "Diego Luna",
+      "character": "Julio"
+    }
+  ],
+  "cinematographer": "Trent Opaloch",
+  "composer": "Ryan Amon",
+  "keywords": [
+    "future",
+    "capitalism",
+    "dystopia",
+    "space station",
+    "class conflict",
+    "late stage capitalism"
+  ],
+  "similar_titles": [
+    "1984",
+    "They Live",
+    "Soldier"
+  ],
+  "wikipedia": {
+    "extract": "Elysium is a 2013 American dystopian science fiction action film written, co-produced, and directed by Neill Blomkamp. It was Blomkamp's second directorial effort. The film stars Matt Damon and Jodie Foster alongside Sharlto Copley, Alice Braga, Diego Luna, Wagner Moura, and William Fichtner. It takes place on a ravaged Earth and a luxurious artificial world called Elysium.",
+    "url": "https://en.wikipedia.org/wiki/Elysium_(2013_film)"
+  },
+  "created_at": "2026-12-31T14:01:33.810013+00:00"
+}
