@@ -376,6 +376,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2026-12-31",
       "published_at": "2026-12-31T14:05:12.670114+00:00"
+    },
+    {
+      "slug": "the-endless",
+      "movie_title": "The Endless",
+      "year": 2017,
+      "video_id": "0ETxD4emXQM",
+      "watch_url": "https://www.youtube.com/watch?v=0ETxD4emXQM",
+      "privacy_status": "public",
+      "title_used": "Give The Endless One Evening. Here's Why",
+      "scorecard_average": 7.9,
+      "verdict": "Worth Streaming",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2027-01-01",
+      "published_at": "2027-01-01T14:05:19.445326+00:00"
     }
   ]
 }
