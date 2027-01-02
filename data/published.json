@@ -390,6 +390,20 @@
       "generation_source": "deterministic_v2",
       "published_date_brt": "2027-01-01",
       "published_at": "2027-01-01T14:05:19.445326+00:00"
+    },
+    {
+      "slug": "oblivion",
+      "movie_title": "Oblivion",
+      "year": 2013,
+      "video_id": "BJJQiiQ7ODg",
+      "watch_url": "https://www.youtube.com/watch?v=BJJQiiQ7ODg",
+      "privacy_status": "public",
+      "title_used": "How Oblivion Makes You Doubt What's Real",
+      "scorecard_average": 8.3,
+      "verdict": "Worth Streaming",
+      "generation_source": "deterministic_v2",
+      "published_date_brt": "2027-01-02",
+      "published_at": "2027-01-02T14:05:37.393672+00:00"
     }
   ]
 }

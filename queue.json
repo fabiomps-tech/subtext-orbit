@@ -1309,7 +1309,7 @@
       "The mystery is built around what the main character is allowed to remember."
     ],
     "enabled": true,
-    "status": "pending",
+    "status": "published",
     "tmdb_id": 75612,
     "overview": "Jack Harper is one of the last few drone repairmen stationed on Earth. Part of a massive operation to extract vital resources after decades of war with a terrifying threat known as the Scavs, Jack’s mission is nearly complete. His existence is brought crashing down when he rescues a beautiful  stranger from a downed spacecraft. Her arrival triggers a chain of events that  forces him to question everything he knows and puts the fate of humanity in his hands.",
     "tmdb_rating": 6.7,
@@ -1351,7 +1351,12 @@
       "Guardians of the Galaxy",
       "Valerian and the City of a Thousand Planets",
       "Star Trek Into Darkness"
-    ]
+    ],
+    "video_id": "BJJQiiQ7ODg",
+    "watch_url": "https://www.youtube.com/watch?v=BJJQiiQ7ODg",
+    "studio_url": "https://studio.youtube.com/video/BJJQiiQ7ODg/edit",
+    "last_error": null,
+    "updated_at": "2027-01-02T14:05:37.395153+00:00"
   },
   {
     "slug": "alita-battle-angel",
