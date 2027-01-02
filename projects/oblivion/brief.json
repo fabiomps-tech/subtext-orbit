@@ -1,0 +1,62 @@
+{
+  "slug": "oblivion",
+  "channel_niche": "Underrated & Mind-Bending Sci-Fi",
+  "movie_title": "Oblivion",
+  "year": 2013,
+  "director": "Joseph Kosinski",
+  "studio": "Universal Pictures",
+  "trailer_url": "",
+  "sci_fi_subgenre": "post-apocalyptic identity twist",
+  "why_overlooked": "Treated as a generic Tom Cruise blockbuster, even though its central twist is closer to classic 1970s sci-fi.",
+  "my_thesis": "Oblivion hides a story about memory and identity inside a clean, minimalist vision of a ruined Earth.",
+  "my_notes": [
+    "Joseph Kosinski adapted it from his own unpublished graphic novel.",
+    "The sky tower and drones use a clean white design language.",
+    "Scenes were lit with large projected sky images instead of green screen.",
+    "The mystery is built around what the main character is allowed to remember."
+  ],
+  "overview": "Jack Harper is one of the last few drone repairmen stationed on Earth. Part of a massive operation to extract vital resources after decades of war with a terrifying threat known as the Scavs, Jack’s mission is nearly complete. His existence is brought crashing down when he rescues a beautiful  stranger from a downed spacecraft. Her arrival triggers a chain of events that  forces him to question everything he knows and puts the fate of humanity in his hands.",
+  "tmdb_rating": 6.7,
+  "runtime": 124,
+  "tagline": "Earth is a memory worth fighting for.",
+  "budget": 120000000,
+  "revenue": 286168572,
+  "cast": [
+    {
+      "name": "Tom Cruise",
+      "character": "Jack"
+    },
+    {
+      "name": "Morgan Freeman",
+      "character": "Beech"
+    },
+    {
+      "name": "Olga Kurylenko",
+      "character": "Julia"
+    },
+    {
+      "name": "Andrea Riseborough",
+      "character": "Victoria"
+    }
+  ],
+  "cinematographer": "Claudio Miranda",
+  "composer": "Joseph Trapanese",
+  "keywords": [
+    "spacecraft",
+    "dystopia",
+    "post-apocalyptic future",
+    "based on comic",
+    "space",
+    "drone"
+  ],
+  "similar_titles": [
+    "Guardians of the Galaxy",
+    "Valerian and the City of a Thousand Planets",
+    "Star Trek Into Darkness"
+  ],
+  "wikipedia": {
+    "extract": "Oblivion is a 2013 American epic post-apocalyptic science fiction action film produced and directed by Joseph Kosinski from a screenplay by Karl Gajdusek and Michael deBruyn, starring Tom Cruise in the main role alongside Morgan Freeman, Olga Kurylenko, Andrea Riseborough, Nikolaj Coster-Waldau, and Melissa Leo in supporting roles. Based on Kosinski's unpublished Radical Comics graphic novel of the same name, the film pays homage to 1970s sci-fi, and is a \"love story\" set in 2077 on a post-apocalyptic Earth desolated by an alien war. A maintenance technician (Cruise) on the verge of completing his mission recovers a woman (Kurylenko) who survived a space pod crash, leading him to question his purpose and discover the truth about the war.",
+    "url": "https://en.wikipedia.org/wiki/Oblivion_(2013_film)"
+  },
+  "created_at": "2027-01-02T14:00:55.934976+00:00"
+}

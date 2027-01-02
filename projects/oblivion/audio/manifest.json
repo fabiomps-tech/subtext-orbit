@@ -1,0 +1,214 @@
+{
+  "slug": "oblivion",
+  "engine": "edge-tts",
+  "total_duration_sec": 418.608,
+  "segments": [
+    {
+      "id": "seg_01",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_01.mp3",
+      "duration_sec": 16.8,
+      "start_sec": 0.0,
+      "end_sec": 16.8
+    },
+    {
+      "id": "seg_02",
+      "block": "hook",
+      "block_title": "Intro & Why You Missed It",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_02.mp3",
+      "duration_sec": 13.728,
+      "start_sec": 16.8,
+      "end_sec": 30.528
+    },
+    {
+      "id": "seg_03",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_03.mp3",
+      "duration_sec": 33.336,
+      "start_sec": 30.528,
+      "end_sec": 63.864
+    },
+    {
+      "id": "seg_04",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_04.mp3",
+      "duration_sec": 8.544,
+      "start_sec": 63.864,
+      "end_sec": 72.408
+    },
+    {
+      "id": "seg_05",
+      "block": "premise_no_spoilers",
+      "block_title": "Premise (No Spoilers)",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_05.mp3",
+      "duration_sec": 19.008,
+      "start_sec": 72.408,
+      "end_sec": 91.416
+    },
+    {
+      "id": "seg_06",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_06.mp3",
+      "duration_sec": 20.808,
+      "start_sec": 91.416,
+      "end_sec": 112.224
+    },
+    {
+      "id": "seg_07",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_07.mp3",
+      "duration_sec": 22.104,
+      "start_sec": 112.224,
+      "end_sec": 134.328
+    },
+    {
+      "id": "seg_08",
+      "block": "why_it_was_overlooked",
+      "block_title": "Why It Was Overlooked",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_08.mp3",
+      "duration_sec": 14.016,
+      "start_sec": 134.328,
+      "end_sec": 148.344
+    },
+    {
+      "id": "seg_09",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_09.mp3",
+      "duration_sec": 28.512,
+      "start_sec": 148.344,
+      "end_sec": 176.856
+    },
+    {
+      "id": "seg_10",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_10.mp3",
+      "duration_sec": 12.696,
+      "start_sec": 176.856,
+      "end_sec": 189.552
+    },
+    {
+      "id": "seg_11",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_11.mp3",
+      "duration_sec": 12.312,
+      "start_sec": 189.552,
+      "end_sec": 201.864
+    },
+    {
+      "id": "seg_12",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_12.mp3",
+      "duration_sec": 18.192,
+      "start_sec": 201.864,
+      "end_sec": 220.056
+    },
+    {
+      "id": "seg_13",
+      "block": "concept_breakdown",
+      "block_title": "Sci-Fi Concept Breakdown",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_13.mp3",
+      "duration_sec": 20.712,
+      "start_sec": 220.056,
+      "end_sec": 240.768
+    },
+    {
+      "id": "seg_14",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_14.mp3",
+      "duration_sec": 22.128,
+      "start_sec": 240.768,
+      "end_sec": 262.896
+    },
+    {
+      "id": "seg_15",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_15.mp3",
+      "duration_sec": 14.544,
+      "start_sec": 262.896,
+      "end_sec": 277.44
+    },
+    {
+      "id": "seg_16",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_16.mp3",
+      "duration_sec": 12.768,
+      "start_sec": 277.44,
+      "end_sec": 290.208
+    },
+    {
+      "id": "seg_17",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_17.mp3",
+      "duration_sec": 17.832,
+      "start_sec": 290.208,
+      "end_sec": 308.04
+    },
+    {
+      "id": "seg_18",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_18.mp3",
+      "duration_sec": 23.28,
+      "start_sec": 308.04,
+      "end_sec": 331.32
+    },
+    {
+      "id": "seg_19",
+      "block": "craft_and_tension",
+      "block_title": "Craft, Atmosphere & Tension",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_19.mp3",
+      "duration_sec": 13.608,
+      "start_sec": 331.32,
+      "end_sec": 344.928
+    },
+    {
+      "id": "seg_20",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_20.mp3",
+      "duration_sec": 19.152,
+      "start_sec": 344.928,
+      "end_sec": 364.08
+    },
+    {
+      "id": "seg_21",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_21.mp3",
+      "duration_sec": 21.576,
+      "start_sec": 364.08,
+      "end_sec": 385.656
+    },
+    {
+      "id": "seg_22",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_22.mp3",
+      "duration_sec": 20.736,
+      "start_sec": 385.656,
+      "end_sec": 406.392
+    },
+    {
+      "id": "seg_23",
+      "block": "verdict",
+      "block_title": "Final Verdict & Scorecard",
+      "audio_path": "/home/runner/work/subtext-orbit/subtext-orbit/projects/oblivion/audio/seg_23.mp3",
+      "duration_sec": 12.216,
+      "start_sec": 406.392,
+      "end_sec": 418.608
+    }
+  ]
+}
